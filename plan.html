@@ -560,6 +560,10 @@ block(4.98,6.58,1.435,3.435);
 // bedside lamp 55 cm on the 50 cm nightstand: ceramic body, short neck, linen shade Ø28 from 0.83 to 1.05
 lampHit(cyl(4.78,0.64,3.24,0.055,0.28,mat.ceramic),'bedside');lampHit(cyl(4.78,0.805,3.24,0.012,0.05,mat.black,{seg:12}),'bedside');
 lampHit(cyl(4.78,0.94,3.24,0.14,0.22,lampMat('bedside',mat.shade),{rt:0.11,open:true}),'bedside');
+// wall lights over the headboard, 18 cm in from each edge of the bed: round plate, short arm, small linen shade; switch on the fixture
+[[5.16,'bra1'],[6.4,'bra2']].forEach(([x,k])=>{lampHit(cyl(x,1.5,3.425,0.045,0.02,mat.black,{rx:Math.PI/2,seg:20}),k);
+  lampHit(box(x-0.008,x+0.008,1.492,1.508,3.29,3.415,mat.black),k);lampHit(cyl(x,1.5,3.27,0.012,0.04,mat.black,{seg:10}),k);
+  lampHit(cyl(x,1.47,3.27,0.08,0.13,lampMat(k,mat.shade),{rt:0.06,open:true}),k);});
 // desk 55×120 at the outside wall, chair, lamp, laptop
 box(6.03,6.58,0.72,0.75,0.0,1.2,mat.woodL,{block:true});
 [[6.05,0.03],[6.53,0.03],[6.05,1.15],[6.53,1.15]].forEach(([x,z])=>box(x,x+0.025,0,0.72,z,z+0.025,mat.black));
@@ -689,7 +693,7 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
 // room lights: a soft fill by day; at night the real light, with shadows from walls and doors so it stays in its room
 // [circuit, x,y,z, day intensity, day reach, night intensity, night reach, shadow]
 [['living',1.75,2.4,1.4,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.2,0.25,4,0.95,4.5,1],
- ['bed',5.3,2.4,1.8,0.3,6,1.3,5.5,1],['bath',5.3,2.3,4.5,0.38,4,1.0,3.6,1],['bedside',4.78,0.93,3.24,0.18,1.6,0.45,1.4,0],
+ ['bed',5.3,2.4,1.8,0.3,6,1.3,5.5,1],['bath',5.3,2.3,4.5,0.38,4,1.0,3.6,1],['bedside',4.78,0.93,3.24,0.18,1.6,0.45,1.4,0],['bra1',5.16,1.42,3.25,0.1,1.3,0.35,1.6,0],['bra2',6.4,1.42,3.25,0.1,1.3,0.35,1.6,0],
  ['kitchen',2.95,1.44,5.3,0.2,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
  ['ambient',1.75,2.05,1.35,0,3,0.3,4.5,0],['ambient',3.3,1.2,1.4,0,1.2,0.2,1.6,0]]
   .forEach(([k,x,y,z,di,dd,ni,nd,sh])=>{const l=new THREE.PointLight('#ffe9cc',di,dd,2);l.position.set(x,y,z);S.add(l);
@@ -697,8 +701,8 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
     lampOf(k).lights.push({l,di,dd,ni,nd,sh});});
 
 // ---------- light switches at 900 mm: a click on a key switches its light; Вк5 by the entrance is the master for all ceiling lights
-const SW={living:1,ambient:1,kitchen:1,hall:1,bed:1,bath:1,mirror:1,fan:0,floor:1,bedside:1,desk:1};let master=1;
-const MAINS=new Set(['living','ambient','kitchen','hall','bed','bath','mirror','fan']);
+const SW={living:1,ambient:1,kitchen:1,hall:1,bed:1,bath:1,mirror:1,fan:0,floor:1,bedside:1,desk:1,bra1:1,bra2:1};let master=1;
+const MAINS=new Set(['living','ambient','kitchen','hall','bed','bath','mirror','fan','bra1','bra2']);
 const lit=k=>!!SW[k]&&(!MAINS.has(k)||!!master);
 const swM={plate:M('#f4f2ee',0.4),key:M('#fbfaf7',0.35),off:M('#cfc9bf',0.6),glow:M('#ff9a40',0.5,0,{emissive:'#ff7a1a',emissiveIntensity:1.3}),hit:new THREE.MeshBasicMaterial({visible:false})};
 const SWITCHES={};
@@ -730,7 +734,9 @@ const SOCK=[
  ['К4',3.0,5.488,0,-1,1.15,3,0,0,'над столешницей: чайник, тостер'],['К5',4.23,5.492,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
  ['К6',2.6,5.492,0,-1,2.3,0,0,0,'подсветка столешницы: блок питания в верхнем шкафу'],
  ['К8',2.1,5.492,0,-1,2.2,0,0,0,'в шкафу над холодильником: блок питания магнитной линии кухни, от Вк6'],
- ['С1',4.78,3.435,0,-1,0.7,2,0,0,'над тумбой: лампа, зарядка'],['С2',6.58,3.25,-1,0,0.7,1,0,0,'у кровати со стороны стены: зарядка'],
+ ['С1',4.78,3.435,0,-1,0.7,2,0,0,'над тумбой: лампа, зарядка'],
+ ['С5',5.16,3.435,0,-1,1.2,2,0,0,'над изголовьем со стороны тумбы: зарядка, ноутбук'],['С6',6.4,3.435,0,-1,1.2,2,0,0,'над изголовьем со стороны стены: зарядка'],
+ ['С7',5.16,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны тумбы, выключатель на самом бра'],['С8',6.4,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны стены, выключатель на самом бра'],
  ['С3',6.58,0.6,-1,0,0.3,4,0,0,'под столом, у ног: монитор, ноутбук, лампа, зарядка'],['С4',4.48,3.435,0,-1,0.3,1,0,0,'у двери: пылесос, утюг'],
  ['В1',5.28,3.57,0,1,1.0,1,0,1,'стиральная машина'],['В2',5.14,5.495,0,-1,1.15,1,0,1,'у зеркала: фен, бритва']];
 {const sm={plate:M('#f7f5f1',0.35),face:M('#e6e3dd',0.45),hole:M('#2e2c2a',0.7),pin:M('#c9cdd0',0.3,0.8),
@@ -751,7 +757,7 @@ const SOCK=[
   add(W+0.04,0.12,0.03,0,0,0.015,swM.hit);});}
 const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['свет на кухне','включён','выключен'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка в гостиной','включена','выключена'],
   bath:['свет в ванной','включён','выключен'],mirror:['подсветка зеркала','включена','выключена'],fan:['вытяжка в ванной','включена','выключена'],bed:['свет в спальне','включён','выключен'],
-  floor:['торшер','включён','выключен'],bedside:['лампа у кровати','включена','выключена'],desk:['лампа на столе','включена','выключена']};
+  floor:['торшер','включён','выключен'],bedside:['лампа у кровати','включена','выключена'],bra1:['бра над изголовьем со стороны тумбы','включено','выключено'],bra2:['бра над изголовьем со стороны стены','включено','выключено'],desk:['лампа на столе','включена','выключена']};
 function applyLights(){const n=NIGHT.on;
   for(const k in LAMPS){const L=LAMPS[k],on=lit(k);
     L.mats.forEach(m=>{m.emissiveIntensity=on?m.userData.e0*(n?1.7:(m.userData.dk||1)):0;if(m.userData.hideOff)m.visible=on;});
