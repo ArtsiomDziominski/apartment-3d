@@ -253,7 +253,7 @@ wall(3.28,3.38,0,2.735,0,CEIL,true);
 wallSeg(3.295,2.65,3.447,2.802,0.1,0,CEIL,true);
 wallSeg(4.013,3.368,4.165,3.52,0.1,0,CEIL,true);
 wallSeg(3.447,2.802,4.013,3.368,0.1,2.05,CEIL,true);
-wall(4.08,4.365,3.435,3.535,0,CEIL,true);
+wall(4.08,4.365,3.45,3.55,0,CEIL,true);
 wall(4.365,6.58,3.435,3.565,0,CEIL,false);
 wall(4.365,4.495,4.375,5.5,0,CEIL,false);
 wall(4.365,4.495,3.565,4.375,2.05,CEIL,false);
@@ -650,9 +650,18 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
 // ---------- bathroom
 {const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
  tw(4.495,6.58,3.565,3.57,2.085);tw(6.575,6.58,3.565,5.5,1.935);tw(4.495,6.58,5.495,5.5,2.085);tw(4.495,4.5,4.375,5.5,1.125);}
-// toilet
-box(4.67,5.01,0.38,0.8,5.32,5.48,mat.ceramic);cyl(4.84,0.2,5.09,0.15,0.4,mat.ceramic,{rt:0.19,sz:1.2});cyl(4.84,0.415,5.085,0.19,0.03,mat.ceramic,{sz:1.237});
-cyl(4.84,0.805,5.4,0.03,0.01,mat.chrome);block(4.65,5.03,4.85,5.5);
+// wall-hung toilet on a concealed frame; the frame box runs up to the ceiling across the whole wall from the door wall to the vanity:
+// tiled box to 1.2 with the flush plate, an open shelf 1.2-1.45, a storage cabinet with two doors 1.45-2.35, a top panel with the exhaust fan
+{const X1=4.495,X2=5.25,Z1=5.25,Z2=5.5,XM=(X1+X2)/2,tm=mat.wallTile.clone(),P={p:groups.hung},C=mat.upperC,t=0.018;
+ tm.map=rep(wallTileT,(X2-X1)/0.3,1.2/0.6);tm.clippingPlanes=[clip];box(X1,X2,0,1.19,Z1,Z2,tm);box(X1,X2,1.19,1.2,Z1-0.01,Z2,M('#f4f2ee',0.45));
+ box(XM-0.11,XM+0.11,0.95,1.1,Z1-0.006,Z1,M('#eceae6',0.3));box(XM-0.095,XM-0.005,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);box(XM+0.005,XM+0.095,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);
+ cyl(4.6,1.255,5.37,0.055,0.1,M('#f6f4ef',0.9));cyl(4.73,1.255,5.37,0.055,0.1,M('#f6f4ef',0.9));cyl(5.1,1.27,5.38,0.035,0.14,M('#cfd8d6',0.3));
+ box(X1,X1+t,1.45,2.35,Z1,Z2,C,P);box(X2-t,X2,1.45,2.35,Z1,Z2,C,P);box(X1,X2,1.45,1.45+t,Z1,Z2,C,P);box(X1,X2,2.35-t,2.35,Z1,Z2,C,P);box(X1+t,X2-t,1.9,1.9+t,Z1+0.01,Z2,C,P);
+ [[4.6,1.468,0.12,'#e6dccf'],[4.78,1.468,0.16,'#c9d6d6'],[5.0,1.468,0.1,'#f0ece6'],[4.65,1.918,0.14,'#dfe7e8'],[4.95,1.918,0.12,'#e9d9c4']].forEach(([x,y,h,c])=>cyl(x,y+h/2,5.38,0.045,h,M(c,0.5),P));
+ sdoor('wc0',X1,XM,1.45,2.35,Z1,false);sdoor('wc1',XM,X2,1.45,2.35,Z1,true);
+ box(X1,X2,2.352,CEIL,Z1-0.018,Z2,mat.upper,P);
+ box(4.69,5.05,0.2,0.4,4.98,Z1,mat.ceramic);cyl(4.87,0.3,4.94,0.13,0.2,mat.ceramic,{rt:0.19,sz:1.2});cyl(4.87,0.415,4.94,0.19,0.03,mat.ceramic,{sz:1.237});
+ block(X1,X2,Z1,Z2);block(4.68,5.06,4.71,Z1);}
 // wall-hung vanity under the sink: two drawers
 {const m=mat.ward,c=mat.wardC;box(5.27,5.288,0.32,0.78,4.95,5.49,m);box(5.812,5.83,0.32,0.78,4.95,5.49,m);box(5.288,5.812,0.32,0.338,4.95,5.49,m);
  box(5.288,5.812,0.762,0.78,4.95,5.49,m);box(5.288,5.812,0.338,0.762,5.472,5.49,c,{cast:false});
@@ -695,9 +704,9 @@ cyl(4.52,1.22,4.48,0.012,0.68,mat.chrome);cyl(4.52,1.22,4.82,0.012,0.68,mat.chro
 for(let y=0.92;y<1.56;y+=0.1)cyl(4.52,y,4.65,0.01,0.34,mat.chrome,{rx:Math.PI/2,seg:8});
 box(4.5,4.56,1.05,1.5,4.53,4.78,M('#cfd8d6',0.95));
 [[0.92,4.48],[1.52,4.82]].forEach(([y,z])=>{cyl(4.507,y,z,0.01,0.026,mat.chrome,{rz:Math.PI/2});cyl(4.497,y,z,0.022,0.004,mat.chrome,{rz:Math.PI/2});});
-// exhaust fan on the wall behind the toilet, in the corner under the ceiling: right key of Вк3 by the door, cable output В3 behind it; a green dot shows it runs
-{const F=M('#f4f3f0',0.35),G=M('#d6d5d1',0.5),P={p:groups.hung,cast:false},x=4.6,y=2.5,z=5.5,
-   info='В3 · вытяжной вентилятор Ø100 в углу за унитазом, центр на 250 см — правая клавиша Вк3 у двери',mk=o=>{o.userData.sock=info;return o;};
+// exhaust fan on the top panel of the toilet frame box: right key of Вк3 by the door, cable output В3 in the wall behind the box, duct inside the box; a green dot shows it runs
+{const F=M('#f4f3f0',0.35),G=M('#d6d5d1',0.5),P={p:groups.hung,cast:false},x=4.87,y=2.52,z=5.232,
+   info='В3 · вытяжной вентилятор Ø100 на панели короба над шкафчиком, центр на 252 см — правая клавиша Вк3 у двери',mk=o=>{o.userData.sock=info;return o;};
  mk(box(x-0.08,x+0.08,y-0.08,y+0.08,z-0.012,z,F,P));
  for(let i=-3;i<=3;i++)mk(box(x-0.058,x+0.058,y+i*0.018-0.003,y+i*0.018+0.003,z-0.016,z-0.012,G,P));
  mk(cyl(x+0.066,y-0.066,z-0.0125,0.0035,0.002,lampMat('fan',M('#8fd19e',0.4,0,{emissive:'#39d46a',emissiveIntensity:1.4})),{rx:Math.PI/2,...P}));}
@@ -779,7 +788,7 @@ const SOCK=[
  ['С5',5.16,3.435,0,-1,1.2,2,0,0,'над изголовьем со стороны тумбы: зарядка, ноутбук'],['С6',6.4,3.435,0,-1,1.2,2,0,0,'над изголовьем со стороны стены: зарядка'],
  ['С7',5.16,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны тумбы, выключатель на самом бра'],['С8',6.4,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны стены, выключатель на самом бра'],
  ['С3',6.58,0.6,-1,0,0.3,4,0,0,'под столом, у ног: монитор, ноутбук, лампа, зарядка'],['С4',4.48,3.435,0,-1,0.3,1,0,0,'у двери: пылесос, утюг'],
- ['В1',5.28,3.57,0,1,1.0,1,0,1,'стиральная машина'],['В2',5.14,5.495,0,-1,1.15,1,0,1,'у зеркала: фен, бритва']];
+ ['В1',5.28,3.57,0,1,1.0,1,0,1,'стиральная машина'],['В2',5.25,5.4,1,0,1.15,1,0,1,'на боковой стенке короба у зеркала: фен, бритва']];
 {const sm={plate:M('#f7f5f1',0.35),face:M('#e6e3dd',0.45),hole:M('#2e2c2a',0.7),pin:M('#c9cdd0',0.3,0.8),
    lid:new THREE.MeshStandardMaterial({color:'#eef3f5',roughness:0.1,transparent:true,opacity:0.45,depthWrite:false})},cg=new THREE.CylinderGeometry(1,1,1,28);
  const few=n=>n===1?'розетка':'розетки';
@@ -836,7 +845,7 @@ const VIEWS={
   'spalnya':{name:'Спальня',sub:'кровать 160×200, над изголовьем по бокам бра и розетки; рабочий стол у окна',mode:'walk',p:[4.15,2.95],t:[6.1,0.85,1.2],fov:70},
   'shkaf':{name:'Шкаф в спальне',sub:'у окна заглушка 24 см: крайняя дверь открывается на 90° мимо подоконника',mode:'walk',p:[4.8,2.95],t:[4.3,0.95,0.1],fov:70,flaps:{sd0:1}},
   'polki':{name:'Полки за дверью спальни',sub:'дверь закрыта; открытая дверь встаёт вдоль полок',mode:'walk',p:[4.72,2.78],t:[3.7,1.15,2.35],fov:78,doors:{bed:0}},
-  'vannaya':{name:'Ванная',sub:'ванна 170×70: кран и душ в торце у раковины; у двери полки и стиральная машина',mode:'walk',p:[4.43,3.97],t:[6.3,0.85,4.75],fov:74},
+  'vannaya':{name:'Ванная',sub:'ванна 170×70: кран и душ в торце у раковины; унитаз на инсталляции со шкафчиком до потолка; у двери полки и стиральная машина',mode:'walk',p:[4.43,3.97],t:[6.3,0.85,4.75],fov:74},
 };
 const CHIPS=[['vhod','Вход'],['prihozhaya','Прихожая'],['gostinaya','Гостиная'],['kuhnya','Кухня'],['spalnya','Спальня'],['stol','Рабочее место'],['shkaf','Шкаф у окна'],['polki','Полки за дверью'],['vannaya','Ванная'],['sverhu','Сверху']];
 const LABELS=[['Гостиная',2.55,1.3,1.45],['Кухня',3.0,1.3,4.3],['Прихожая',1.1,1.3,4.25],['Спальня',4.75,1.3,0.9],['Ванная',5.25,1.3,4.25],['Балкон',2.4,1.1,-1.0]];
