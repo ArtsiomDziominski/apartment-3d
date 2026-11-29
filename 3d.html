@@ -614,21 +614,23 @@ box(4.98,6.58,1.1,1.125,3.315,3.435,mat.oak);box(4.98,6.58,1.097,1.1,3.315,3.32,
 [[5.16,'bra1'],[6.4,'bra2']].forEach(([x,k])=>{lampHit(cyl(x,1.5,3.425,0.045,0.02,mat.black,{rx:Math.PI/2,seg:20}),k);
   lampHit(box(x-0.008,x+0.008,1.492,1.508,3.29,3.415,mat.black),k);lampHit(cyl(x,1.5,3.27,0.012,0.04,mat.black,{seg:10}),k);
   lampHit(cyl(x,1.47,3.27,0.08,0.13,lampMat(k,mat.shade),{rt:0.06,open:true}),k);});
-// desk 55×120 at the outside wall, chair, lamp, laptop
-box(6.03,6.58,0.72,0.75,0.0,1.2,mat.woodL,{block:true});
-[[6.05,0.03],[6.53,0.03],[6.05,1.15],[6.53,1.15]].forEach(([x,z])=>box(x,x+0.025,0,0.72,z,z+0.025,mat.black));
+// desk 55×130 at the outside wall, from the window wall to the slatted partition, chair, lamp, laptop
+box(6.03,6.58,0.72,0.75,0.0,1.3,mat.woodL,{block:true});
+[[6.05,0.03],[6.53,0.03],[6.05,1.25],[6.53,1.25]].forEach(([x,z])=>box(x,x+0.025,0,0.72,z,z+0.025,mat.black));
 box(6.2,6.5,0.75,0.765,0.4,0.72,M('#b0b3b6',0.3,0.6));
 {const sc=box(6.47,6.49,0.765,0.98,0.4,0.72,M('#2a2c2f',0.3,0.4));sc.rotation.z=0.25;}
 lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.05,0.01,0.38,mat.black,{seg:8}),'desk');lampHit(cyl(6.38,1.12,1.05,0.07,0.1,lampMat('desk',mat.shade),{rt:0.04,open:true}),'desk');
-// bookshelf between the bed foot and the desk: oak, 128×190, 22 deep, open on both sides, fixed to the outside wall
-{const o=mat.oak,x1=5.3,x2=6.58,z1=1.21,z2=1.43,H=1.9;block(x1,x2,z1,z2);
- [x1,5.94-0.0125,x2-0.025].forEach(x=>box(x,x+0.025,0,H,z1,z2,o));
- [0.06,0.44,0.82,1.2,1.58,H-0.025].forEach(y=>box(x1,x2,y,y+0.025,z1,z2,o));box(x1,x2,0,0.06,z1+0.02,z2-0.02,mat.black);
- let r=7;const rn=()=>(r=(r*16807)%2147483647)/2147483647;const C=['#7d4f3a','#c9b28f','#4f6470','#a8473a','#3d5a4a','#d9cfbf','#2b2b2e','#b98b57','#6b4a6b'];
- [0.085,0.465,0.845,1.225,1.605].forEach((y,i)=>[[x1+0.03,5.927],[5.953,x2-0.03]].forEach(([a,b],j)=>{let x=a+(i+j)%3*0.06;const e=b-((i*2+j)%4)*0.07-0.02;
-   if((i+j)%4===3){cyl((a+b)/2,y+0.1,(z1+z2)/2,0.06,0.2,M(C[(i+j)%9],0.4),{seg:20});return;}
-   while(x<e){const w=0.018+rn()*0.03,h=0.2+rn()*0.12,d=0.15+rn()*0.05;if(x+w>e)break;
-     box(x,x+w,y,y+h,(z1+z2)/2-d/2,(z1+z2)/2+d/2,M(C[Math.floor(rn()*9)],0.8));x+=w+0.002;}}));}
+// slatted partition between the bed foot and the desk: oak slats 20×40 every 60 mm, floor to ceiling, from the outside wall to x 5.3
+{const z1=1.31,z2=1.35;block(5.3,6.58,z1,z2);for(let x=5.3;x<6.57;x+=0.06)box(x,Math.min(x+0.02,6.58),0,CEIL,z1,z2,mat.oak);}
+// wall bookshelf on the pier right of the window, over the left end of the desk: oak, 55×25, from 0.95 to 2.2 m, open towards the room
+{const o=mat.oak,x1=6.03,x2=6.58,z1=0,z2=0.25;
+ [x1,x2-0.02].forEach(x=>box(x,x+0.02,0.95,2.2,z1,z2,o,{p:groups.hung}));
+ [0.95,1.27,1.59,1.91,2.18].forEach(y=>box(x1,x2,y,y+0.02,z1,z2,o,{p:groups.hung}));
+ let r=11;const rn=()=>(r=(r*16807)%2147483647)/2147483647;const C=['#7d4f3a','#c9b28f','#4f6470','#a8473a','#3d5a4a','#d9cfbf','#2b2b2e','#b98b57','#6b4a6b'];
+ [0.97,1.29,1.61,1.93].forEach((y,i)=>{let x=x1+0.025+(i%2)*0.05;const e=x2-0.025-((i+1)%3)*0.06;
+   if(i===2){cyl(x1+0.12,y+0.09,0.12,0.055,0.18,M('#a8473a',0.4),{seg:20,p:groups.hung});x=x1+0.2;}
+   while(x<e){const w=0.018+rn()*0.028,h=0.19+rn()*0.09,d=0.15+rn()*0.06;if(x+w>e)break;
+     box(x,x+w,y,y+h,0.02,0.02+d,M(C[Math.floor(rn()*9)],0.8),{p:groups.hung});x+=w+0.002;}});}
 // office chair facing the desk: five-star base on castors, gas lift, upholstered seat, mesh back with lumbar support, armrests
 {const cx=5.8,cz=0.6,blk=M('#1e1f22',0.45,0.2),fab=M('#3a3d42',0.95),net=M('#2b2d31',0.85,0,{transparent:true,opacity:0.86});
  for(let i=0;i<5;i++){const a=i/5*Math.PI*2+0.31,ex=cx+Math.cos(a)*0.31,ez=cz+Math.sin(a)*0.31;
@@ -660,8 +662,8 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
    g.fillStyle='rgba(0,0,0,.15)';g.fillRect(64,262,130,64);g.fillStyle='#fbfaf6';g.fillRect(60,258,130,64);g.strokeStyle='rgba(50,50,70,.6)';g.lineWidth=2;
    for(let i=0;i<3;i++){g.beginPath();g.moveTo(72,278+i*14);g.lineTo(72+60+r()*50,278+i*14);g.stroke();}pin(125,264,'#5d6b4a');});
  const P={p:groups.hung},fr=mat.oak;
- box(6.562,6.58,1.12,1.72,0.1,1.0,new THREE.MeshStandardMaterial({map:cork,roughness:0.95}),{p:groups.hung,cast:false});
- box(6.55,6.58,1.705,1.72,0.1,1.0,fr,P);box(6.55,6.58,1.12,1.135,0.1,1.0,fr,P);box(6.55,6.58,1.12,1.72,0.1,0.115,fr,P);box(6.55,6.58,1.12,1.72,0.985,1.0,fr,P);}
+ box(6.562,6.58,1.12,1.72,0.3,1.2,new THREE.MeshStandardMaterial({map:cork,roughness:0.95}),{p:groups.hung,cast:false});
+ box(6.55,6.58,1.705,1.72,0.3,1.2,fr,P);box(6.55,6.58,1.12,1.135,0.3,1.2,fr,P);box(6.55,6.58,1.12,1.72,0.3,0.315,fr,P);box(6.55,6.58,1.12,1.72,1.185,1.2,fr,P);}
 
 // ---------- bathroom
 {const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
@@ -729,7 +731,10 @@ box(4.5,4.56,1.05,1.5,4.53,4.78,M('#cfd8d6',0.95));
 
 // ---------- ceiling lights (hidden with the ceiling in the overview)
 const disk=(x,z,r,k)=>cyl(x,CEIL-0.02,z,r,0.035,lampMat(k,mat.bulb),{p:groups.ceil,cast:false});
-disk(1.75,1.4,0.28,'living');disk(5.78,2.435,0.25,'bed');disk(5.25,4.5,0.16,'bath');
+disk(1.75,1.4,0.28,'living');disk(5.78,2.435,0.25,'bed');
+// bathroom: six recessed spots Ø80 on Вк3 — four IP44 over the room, two IP65 over the bath
+[[4.95,4.1],[5.6,4.1],[4.95,5.0],[5.6,5.0],[6.23,4.1],[6.23,5.0]].forEach(([x,z])=>{cyl(x,CEIL-0.003,z,0.048,0.006,M('#f4f2ee',0.5),{p:groups.ceil,cast:false});lampHit(cyl(x,CEIL-0.007,z,0.034,0.003,lampMat('bath',mat.led),{p:groups.ceil,cast:false}),'bath');});
+
 // magnetic track: black surface profile 22×45 mm on the ceiling; modules snap on anywhere along it —
 // ['line',s1,s2] a diffused linear module from s1 to s2 metres along the track, ['spot',s,tx,ty,tz] a spot aimed at a point
 // magnetic tracks recessed flush into the stretch ceiling and filled with linear modules end to end: one continuous strip of light, no spots
@@ -771,7 +776,7 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
 // room lights: a soft fill by day; at night the real light, with shadows from walls and doors so it stays in its room
 // [circuit, x,y,z, day intensity, day reach, night intensity, night reach, shadow]
 [['living',1.75,2.4,1.4,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.2,0.25,4,0.95,4.5,1],
- ['bed',5.78,2.4,2.43,0.3,6,1.3,5.5,1],['bath',5.3,2.3,4.5,0.38,4,1.0,3.6,1],['bra1',5.16,1.42,3.25,0.1,1.3,0.35,1.6,0],['bra2',6.4,1.42,3.25,0.1,1.3,0.35,1.6,0],
+ ['bed',5.78,2.4,2.43,0.3,6,1.3,5.5,1],['bath',5.27,2.3,4.55,0.38,4,1.15,3.8,1],['bath',6.23,2.35,4.55,0.1,2,0.6,2.6,0],['bra1',5.16,1.42,3.25,0.1,1.3,0.35,1.6,0],['bra2',6.4,1.42,3.25,0.1,1.3,0.35,1.6,0],
  ['kitchen',2.95,1.44,5.3,0.2,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
  ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0]]
   .forEach(([k,x,y,z,di,dd,ni,nd,sh])=>{const l=new THREE.PointLight('#ffe9cc',di,dd,2);l.position.set(x,y,z);S.add(l);
@@ -867,8 +872,8 @@ const VIEWS={
   'podsvetka':{name:'Гостиная вечером',sub:'люстра выключена, горит подсветка: лента в нише карниза над шторами и за телевизором',mode:'walk',p:[1.74,3.45],t:[1.74,1.35,0],fov:66,off:['living','kitchen','hall'],night:true},
   'kuhnya':{name:'Кухня из гостиной',sub:'над мойкой сушка для посуды, выше хранение; под мойкой фильтр для питьевой воды; стыки верхних и нижних шкафов совпадают; под индукцией духовка с СВЧ',mode:'walk',p:[1.6,2.75],t:[3.5,1.15,5.25],fov:66,flaps:{u0:1}},
   'kuhnya-sboku':{name:'Кухня сбоку',sub:'от двери ванной: индукция, под ней духовка 60×45 и ящик, ящики выдвигаются, посудомойка, мойка, холодильник',mode:'walk',p:[4.2,3.75],t:[2.4,0.9,5.25],fov:70,flaps:{dr2:1}},
-  'stol':{name:'Рабочее место',sub:'офисный стул, над столом доска для заметок 90×60, под столом у ног 4 розетки; от кровати отделяет книжный стеллаж; окно с низким подоконником и батарея под ним',mode:'walk',p:[4.6,1.0],t:[6.4,1.0,0.45],fov:70},
-  'spalnya':{name:'Спальня',sub:'кровать 160×200, на изголовье полка для телефона, над ней по бокам розетки и бра; рабочий стол у окна за книжным стеллажом',mode:'walk',p:[4.15,2.95],t:[6.1,0.85,1.2],fov:70},
+  'stol':{name:'Рабочее место',sub:'офисный стул, над столом доска для заметок 90×60, под столом у ног 4 розетки; слева на простенке навесная книжная полка, от кровати отделяет реечная перегородка; окно с низким подоконником и батарея под ним',mode:'walk',p:[4.6,1.0],t:[6.4,1.0,0.45],fov:70},
+  'spalnya':{name:'Спальня',sub:'кровать 160×200, на изголовье полка для телефона, над ней по бокам розетки и бра; рабочий стол у окна за реечной перегородкой',mode:'walk',p:[4.15,2.95],t:[6.1,0.85,1.2],fov:70},
   'shkaf':{name:'Шкаф в спальне',sub:'у окна заглушка 24 см: крайняя дверь открывается на 90° мимо подоконника',mode:'walk',p:[4.8,2.95],t:[4.3,0.95,0.1],fov:70,flaps:{sd0:1}},
   'polki':{name:'Полки за дверью спальни',sub:'дверь закрыта; открытая дверь встаёт вдоль полок',mode:'walk',p:[4.72,2.78],t:[3.7,1.15,2.35],fov:78,doors:{bed:0}},
   'vannaya':{name:'Ванная',sub:'ванна 170×70: кран и душ в торце у раковины; унитаз на инсталляции со шкафчиком до потолка; у двери полки и стиральная машина',mode:'walk',p:[4.43,3.97],t:[6.3,0.85,4.75],fov:74},
