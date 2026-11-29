@@ -733,6 +733,16 @@ function track(k,ax,az,bx,bz){const P={p:groups.ceil,cast:false},L=Math.hypot(bx
 track('kitchen',1.9,4.62,4.25,4.62);
 // hall: 2.1 m down the middle
 track('hall',1.1,3.15,1.1,5.25);
+// bedroom: magnetic track Т3 across the room, 1.15 m from the window, from the wardrobe to the desk; a diffused linear module
+// in the middle and swivel spots at the ends (on the wardrobe and on the desk) — spots move if the desk gives way to a wardrobe
+{const P={p:groups.ceil,cast:false},z=1.15;
+ seg(4.1,z,6.3,z,0.034,CEIL-0.004,CEIL-0.001,mat.black,P);
+ lampHit(seg(4.55,z,5.75,z,0.022,CEIL-0.006,CEIL-0.004,lampMat('bedtrack',mat.led),P),'bedtrack');
+ [[4.25,-1],[5.98,1],[6.18,1]].forEach(([x,d])=>{const g=new THREE.Group();g.position.set(x,CEIL-0.004,z);g.rotation.z=d*0.45;groups.ceil.add(g);
+   const b=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.09,20),mat.black);b.position.y=-0.045;g.add(b);
+   const f=new THREE.Mesh(new THREE.CylinderGeometry(0.021,0.021,0.003,20),lampMat('bedtrack',mat.led));f.position.y=-0.091;g.add(f);lampHit(f,'bedtrack');});
+ [[5.15,2.45,1.15,0.8,0.12],[6.2,2.1,0.75,1.0,0],[4.2,2.3,1.15,0.45,0]].forEach(([x,y,zz,ni,di])=>{const l=new THREE.PointLight('#ffe9cc',di,3,2);l.position.set(x,y,zz);S.add(l);
+   lampOf('bedtrack').lights.push({l,di,dd:3,ni,nd:3.4,sh:0});});}
 
 // ---------- outdoors (walk mode only)
 {const sky=new THREE.Mesh(new THREE.SphereGeometry(180,32,16),new THREE.MeshBasicMaterial({map:tex(8,512,skyDraw),side:THREE.BackSide,fog:false}));
@@ -762,8 +772,8 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
     lampOf(k).lights.push({l,di,dd,ni,nd,sh});});
 
 // ---------- light switches at 900 mm: a click on a key switches its light; Вк5 by the entrance is the master for all ceiling lights
-const SW={living:1,ambient:1,tvled:1,balcony:0,kitchen:1,hall:1,bed:1,bath:1,mirror:1,fan:0,floor:1,desk:1,bra1:1,bra2:1};let master=1;
-const MAINS=new Set(['living','kitchen','hall','bed','bath','fan']);
+const SW={living:1,ambient:1,tvled:1,balcony:0,kitchen:1,hall:1,bed:1,bedtrack:1,bath:1,mirror:1,fan:0,floor:1,desk:1,bra1:1,bra2:1};let master=1;
+const MAINS=new Set(['living','kitchen','hall','bed','bedtrack','bath','fan']);
 const lit=k=>!!SW[k]&&(!MAINS.has(k)||!!master);
 const swM={plate:M('#f4f2ee',0.4),key:M('#fbfaf7',0.35),off:M('#cfc9bf',0.6),glow:M('#ff9a40',0.5,0,{emissive:'#ff7a1a',emissiveIntensity:1.3}),hit:new THREE.MeshBasicMaterial({visible:false})};
 const SWITCHES={};
@@ -780,7 +790,7 @@ makeSwitch('Вк5',0.48,5.5,0,-1,['master'],0.115);
 makeSwitch('Вк2',0,2.88,1,0,['living']);
 makeSwitch('Вк3',4.365,4.5,-1,0,['bath','fan'],0.115);
 makeSwitch('Вк6',4.365,4.62,-1,0,['kitchen'],0.115);   // kitchen light: next to Вк3 at the end of the run, on the kitchen side
-makeSwitch('Вк4',4.48,3.435,0,-1,['bed']);
+makeSwitch('Вк4',4.48,3.435,0,-1,['bed','bedtrack']);
 makeSwitch('Вк7',3.05,0,0,1,['balcony','ambient']);   // living room by the window, over socket Г5: balcony light and the strip over the curtains
 // ---------- sockets and cable outputs: numbers, places and heights as on the electrics board; a tap tells what each one is for
 // id, x, z, wall normal x, z, centre height, sockets, aerial + LAN inserts, IP44 lid, what for. Inside cabinets they sit on the back panel.
@@ -815,7 +825,7 @@ const SOCK=[
   if(lid)add(W-0.006,0.074,0.016,0,0.002,0.017,sm.lid);
   add(W+0.04,0.12,0.03,0,0,0.015,swM.hit);});}
 const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['свет на кухне','включён','выключен'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка карниза в гостиной','включена','выключена'],tvled:['подсветка за телевизором','включена','выключена'],balcony:['свет на балконе','включён','выключен'],
-  bath:['свет в ванной','включён','выключен'],mirror:['подсветка зеркала','включена','выключена'],fan:['вытяжка в ванной','включена','выключена'],bed:['свет в спальне','включён','выключен'],
+  bath:['свет в ванной','включён','выключен'],mirror:['подсветка зеркала','включена','выключена'],fan:['вытяжка в ванной','включена','выключена'],bed:['люстра в спальне','включена','выключена'],bedtrack:['трек в спальне','включён','выключен'],
   floor:['торшер','включён','выключен'],bra1:['бра над изголовьем со стороны тумбы','включено','выключено'],bra2:['бра над изголовьем со стороны стены','включено','выключено'],desk:['лампа на столе','включена','выключена']};
 function applyLights(){const n=NIGHT.on;
   for(const k in LAMPS){const L=LAMPS[k],on=lit(k);
