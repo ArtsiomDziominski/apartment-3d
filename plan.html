@@ -367,8 +367,6 @@ block(1.31,1.81,0.95,1.85);
    else[0,1,2,3,4,5].forEach(k=>box(2.95,3.17,0.197,0.33,a+0.05+k*0.03,a+0.075+k*0.03,M(['#7d4f3a','#c9b28f','#4f6470','#a8473a','#d8cdb8','#5d6b4a'][k],0.8),P));}));}
 box(3.2,3.23,0.85,1.55,0.78,2.0,mat.tv,{p:groups.hung});box(3.23,3.27,1.16,1.36,1.29,1.49,mat.black,{p:groups.hung});
 cyl(3.09,0.58,0.85,0.05,0.22,M('#c9b8a2',0.6));box(2.97,3.21,0.47,0.55,1.75,1.95,M('#7d6a5a',0.8));
-cyl(2.99,0.19,0.3,0.16,0.38,mat.pot,{rt:0.19});sph(2.99,0.75,0.3,0.24,0.38,0.24,mat.green);sph(2.91,1.0,0.25,0.16,0.22,0.16,mat.greenD);
-blockCircle(3,0.3,0.2);
 lampHit(cyl(0.3,0.01,0.21,0.15,0.02,mat.black),'floor');lampHit(cyl(0.3,0.8,0.21,0.012,1.58,mat.black,{seg:12}),'floor');lampHit(cyl(0.3,1.55,0.21,0.2,0.26,lampMat('floor',mat.shade),{rt:0.15,open:true}),'floor');
 blockCircle(0.3,0.21,0.16);
 // robot vacuum garage: a cabinet 50×50 at the sofa end, as high as the armrest (62) so the switch Вк2 at 90 stays free;
@@ -580,6 +578,15 @@ box(6.03,6.58,0.72,0.75,0.0,1.2,mat.woodL,{block:true});
 box(6.2,6.5,0.75,0.765,0.4,0.72,M('#b0b3b6',0.3,0.6));
 {const sc=box(6.47,6.49,0.765,0.98,0.4,0.72,M('#2a2c2f',0.3,0.4));sc.rotation.z=0.25;}
 lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.05,0.01,0.38,mat.black,{seg:8}),'desk');lampHit(cyl(6.38,1.12,1.05,0.07,0.1,lampMat('desk',mat.shade),{rt:0.04,open:true}),'desk');
+// bookshelf between the bed foot and the desk: oak, 128×190, 22 deep, open on both sides, fixed to the outside wall
+{const o=mat.oak,x1=5.3,x2=6.58,z1=1.21,z2=1.43,H=1.9;block(x1,x2,z1,z2);
+ [x1,5.94-0.0125,x2-0.025].forEach(x=>box(x,x+0.025,0,H,z1,z2,o));
+ [0.06,0.44,0.82,1.2,1.58,H-0.025].forEach(y=>box(x1,x2,y,y+0.025,z1,z2,o));box(x1,x2,0,0.06,z1+0.02,z2-0.02,mat.black);
+ let r=7;const rn=()=>(r=(r*16807)%2147483647)/2147483647;const C=['#7d4f3a','#c9b28f','#4f6470','#a8473a','#3d5a4a','#d9cfbf','#2b2b2e','#b98b57','#6b4a6b'];
+ [0.085,0.465,0.845,1.225,1.605].forEach((y,i)=>[[x1+0.03,5.927],[5.953,x2-0.03]].forEach(([a,b],j)=>{let x=a+(i+j)%3*0.06;const e=b-((i*2+j)%4)*0.07-0.02;
+   if((i+j)%4===3){cyl((a+b)/2,y+0.1,(z1+z2)/2,0.06,0.2,M(C[(i+j)%9],0.4),{seg:20});return;}
+   while(x<e){const w=0.018+rn()*0.03,h=0.2+rn()*0.12,d=0.15+rn()*0.05;if(x+w>e)break;
+     box(x,x+w,y,y+h,(z1+z2)/2-d/2,(z1+z2)/2+d/2,M(C[Math.floor(rn()*9)],0.8));x+=w+0.002;}}));}
 // office chair facing the desk: five-star base on castors, gas lift, upholstered seat, mesh back with lumbar support, armrests
 {const cx=5.8,cz=0.6,blk=M('#1e1f22',0.45,0.2),fab=M('#3a3d42',0.95),net=M('#2b2d31',0.85,0,{transparent:true,opacity:0.86});
  for(let i=0;i<5;i++){const a=i/5*Math.PI*2+0.31,ex=cx+Math.cos(a)*0.31,ez=cz+Math.sin(a)*0.31;
@@ -680,7 +687,7 @@ box(4.5,4.56,1.05,1.5,4.53,4.78,M('#cfd8d6',0.95));
 
 // ---------- ceiling lights (hidden with the ceiling in the overview)
 const disk=(x,z,r,k)=>cyl(x,CEIL-0.02,z,r,0.035,lampMat(k,mat.bulb),{p:groups.ceil,cast:false});
-disk(1.75,1.4,0.28,'living');disk(5.3,1.7,0.25,'bed');disk(5.25,4.5,0.16,'bath');
+disk(1.75,1.4,0.28,'living');disk(5.78,2.435,0.25,'bed');disk(5.25,4.5,0.16,'bath');
 // magnetic track: black surface profile 22×45 mm on the ceiling; modules snap on anywhere along it —
 // ['line',s1,s2] a diffused linear module from s1 to s2 metres along the track, ['spot',s,tx,ty,tz] a spot aimed at a point
 // magnetic tracks recessed flush into the stretch ceiling and filled with linear modules end to end: one continuous strip of light, no spots
@@ -691,15 +698,15 @@ function track(k,ax,az,bx,bz){const P={p:groups.ceil,cast:false},L=Math.hypot(bx
 track('kitchen',1.9,4.62,4.25,4.62);
 // hall: 2.1 m down the middle
 track('hall',1.1,3.15,1.1,5.25);
-// bedroom: magnetic track Т3 across the room, 1.15 m from the window, from the wardrobe to the desk; a diffused linear module
+// bedroom: magnetic track Т3 across the room, in the middle between the window wall and the bed foot (0.72 m from the window), from the wardrobe to the desk; a diffused linear module
 // in the middle and swivel spots at the ends (on the wardrobe and on the desk) — spots move if the desk gives way to a wardrobe
-{const P={p:groups.ceil,cast:false},z=1.15;
+{const P={p:groups.ceil,cast:false},z=0.72;
  seg(4.1,z,6.3,z,0.034,CEIL-0.004,CEIL-0.001,mat.black,P);
  lampHit(seg(4.55,z,5.75,z,0.022,CEIL-0.006,CEIL-0.004,lampMat('bedtrack',mat.led),P),'bedtrack');
  [[4.25,-1],[5.98,1],[6.18,1]].forEach(([x,d])=>{const g=new THREE.Group();g.position.set(x,CEIL-0.004,z);g.rotation.z=d*0.45;groups.ceil.add(g);
    const b=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.09,20),mat.black);b.position.y=-0.045;g.add(b);
    const f=new THREE.Mesh(new THREE.CylinderGeometry(0.021,0.021,0.003,20),lampMat('bedtrack',mat.led));f.position.y=-0.091;g.add(f);lampHit(f,'bedtrack');});
- [[5.15,2.45,1.15,0.8,0.12],[6.2,2.1,0.75,1.0,0],[4.2,2.3,1.15,0.45,0]].forEach(([x,y,zz,ni,di])=>{const l=new THREE.PointLight('#ffe9cc',di,3,2);l.position.set(x,y,zz);S.add(l);
+ [[5.15,2.45,0.72,0.8,0.12],[6.2,2.1,0.6,1.0,0],[4.2,2.3,0.72,0.45,0]].forEach(([x,y,zz,ni,di])=>{const l=new THREE.PointLight('#ffe9cc',di,3,2);l.position.set(x,y,zz);S.add(l);
    lampOf('bedtrack').lights.push({l,di,dd:3,ni,nd:3.4,sh:0});});}
 
 // ---------- outdoors (walk mode only)
@@ -722,7 +729,7 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
 // room lights: a soft fill by day; at night the real light, with shadows from walls and doors so it stays in its room
 // [circuit, x,y,z, day intensity, day reach, night intensity, night reach, shadow]
 [['living',1.75,2.4,1.4,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.2,0.25,4,0.95,4.5,1],
- ['bed',5.3,2.4,1.8,0.3,6,1.3,5.5,1],['bath',5.3,2.3,4.5,0.38,4,1.0,3.6,1],['bra1',5.16,1.42,3.25,0.1,1.3,0.35,1.6,0],['bra2',6.4,1.42,3.25,0.1,1.3,0.35,1.6,0],
+ ['bed',5.78,2.4,2.43,0.3,6,1.3,5.5,1],['bath',5.3,2.3,4.5,0.38,4,1.0,3.6,1],['bra1',5.16,1.42,3.25,0.1,1.3,0.35,1.6,0],['bra2',6.4,1.42,3.25,0.1,1.3,0.35,1.6,0],
  ['kitchen',2.95,1.44,5.3,0.2,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
  ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0]]
   .forEach(([k,x,y,z,di,dd,ni,nd,sh])=>{const l=new THREE.PointLight('#ffe9cc',di,dd,2);l.position.set(x,y,z);S.add(l);
