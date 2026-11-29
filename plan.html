@@ -201,7 +201,7 @@ plane(4.365,6.58,3.565,5.5,0.002,tileM(2.215,1.935));
 wall(-0.2,0,-0.4,5.75,0,CEIL,false); wall(6.58,6.78,-0.4,5.75,0,CEIL,false);
 wall(-0.2,0.6,5.5,5.75,0,CEIL,false); wall(1.62,6.78,5.5,5.75,0,CEIL,false); wall(0.6,1.62,5.5,5.75,2.1,CEIL,false);
 wall(-0.2,1.2,-0.4,0,0,CEIL,false); wall(1.2,2.0,-0.4,0,2.2,CEIL,false);
-wall(2.0,2.8,-0.4,0,0,0.425,false); wall(2.0,2.8,-0.4,0,2.2,CEIL,false);
+wall(2.0,2.8,-0.4,0,2.2,CEIL,false);
 wall(2.8,4.33,-0.4,0,0,CEIL,false);
 wall(4.33,5.93,-0.4,0,0,0.425,false); wall(4.33,5.93,-0.4,0,2.2,CEIL,false);
 wall(5.93,6.78,-0.4,0,0,CEIL,false);
@@ -226,16 +226,17 @@ function win(x1,x2,y1,y2,o={}){const z1=-0.14,z2=-0.07,f=0.065;
   (o.handles||[]).forEach(([hx,hy])=>box(hx-0.012,hx+0.012,hy-0.07,hy+0.03,-0.07,-0.045,mat.pvc));
   if(o.sill)box(x1-0.05,x2+0.05,y1-0.025,y1,-0.08,0.2,mat.pvc);}
 win(1.2,2.0,0,2.2,{handles:[[1.93,1.05]]});
-win(2.0,2.8,0.425,2.2,{sill:true,handles:[[2.73,1.4]]});
+win(2.0,2.8,0,2.2,{handles:[[2.73,1.05]]});box(2.0,2.8,0,0.02,-0.4,0,mat.pvc);
 win(4.33,5.93,0.425,2.2,{sill:true,mull:[5.13],handles:[[5.07,1.4],[5.19,1.4]]});
-// low panel radiators 20 cm high under the sills: 10 cm off the floor, 10 cm under the sill, valves and pipes from the floor at one end
+// panel radiators 10 cm off the floor, valves and pipes from the floor at one end: bedroom — low, 20 cm, under the sill;
+// living room — 60×50 on the pier left of the balcony door (the window and the door go down to the floor)
 {const rm=new THREE.MeshStandardMaterial({color:'#f4f4f2',roughness:0.35,map:tex(512,16,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);g.fillStyle='#d9d9d5';for(let x=0;x<w;x+=32)g.fillRect(x,0,3,h);})}),wh=M('#f4f4f2',0.35);
- const radiator=(x1,x2)=>{const m=rm.clone();m.map=rep(rm.map,(x2-x1)/0.5,1);
-   box(x1,x2,0.1,0.3,0.075,0.095,m);box(x1,x2,0.1,0.3,0.035,0.055,m);box(x1,x2,0.297,0.3,0.055,0.075,M('#cfcfcb',0.6),{cast:false});
-   box(x1,x1+0.006,0.1,0.3,0.035,0.095,wh);box(x2-0.006,x2,0.1,0.3,0.035,0.095,wh);
+ const radiator=(x1,x2,y2=0.3)=>{const m=rm.clone();m.map=rep(rm.map,(x2-x1)/0.5,1);
+   box(x1,x2,0.1,y2,0.075,0.095,m);box(x1,x2,0.1,y2,0.035,0.055,m);box(x1,x2,y2-0.003,y2,0.055,0.075,M('#cfcfcb',0.6),{cast:false});
+   box(x1,x1+0.006,0.1,y2,0.035,0.095,wh);box(x2-0.006,x2,0.1,y2,0.035,0.095,wh);
    [x2-0.035,x2-0.085].forEach(x=>{cyl(x,0.05,0.065,0.008,0.1,mat.chrome,{seg:10});cyl(x,0.085,0.065,0.014,0.03,wh,{seg:12});});
-   cyl(x2+0.028,0.255,0.065,0.024,0.05,wh,{rz:Math.PI/2});block(x1,x2,0,0.1);};
- radiator(2.06,2.74);radiator(4.48,5.78);}
+   cyl(x2+0.028,y2-0.045,0.065,0.024,0.05,wh,{rz:Math.PI/2});block(x1,x2,0,0.1);};
+ radiator(0.5,1.1,0.6);radiator(4.48,5.78);}
 box(1.2,2.0,0,0.02,-0.4,0,mat.pvc);
 box(0.9,3.9,-0.14,-0.04,-1.65,-0.4,M('#cbc6bd',0.9));
 plane(0.9,3.9,-1.65,-0.4,-0.038,tileM(3,1.25));
@@ -702,7 +703,7 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
 
 // ---------- light switches at 900 mm: a click on a key switches its light; Вк5 by the entrance is the master for all ceiling lights
 const SW={living:1,ambient:1,kitchen:1,hall:1,bed:1,bath:1,mirror:1,fan:0,floor:1,bedside:1,desk:1,bra1:1,bra2:1};let master=1;
-const MAINS=new Set(['living','ambient','kitchen','hall','bed','bath','mirror','fan','bra1','bra2']);
+const MAINS=new Set(['living','ambient','kitchen','hall','bed','bath','fan','bra1','bra2']);
 const lit=k=>!!SW[k]&&(!MAINS.has(k)||!!master);
 const swM={plate:M('#f4f2ee',0.4),key:M('#fbfaf7',0.35),off:M('#cfc9bf',0.6),glow:M('#ff9a40',0.5,0,{emissive:'#ff7a1a',emissiveIntensity:1.3}),hit:new THREE.MeshBasicMaterial({visible:false})};
 const SWITCHES={};
@@ -728,12 +729,10 @@ const SOCK=[
  ['Г3',0,0.19,1,0,0.3,2,0,0,'у дивана со стороны окна: торшер, зарядка'],['Г4',0,2.6,1,0,0.3,2,0,0,'в тумбе у торца дивана: зарядка робота-пылесоса'],
  ['Г5',3.05,0,0,1,0.3,1,0,0,'у окна: пылесос, гирлянда, обогреватель'],
  ['П1',0.018,5.35,1,0,0.3,1,0,0,'в тумбе в нише: сушилка для обуви, пылесос'],['П2',0.018,3.33,1,0,2.0,1,0,0,'в шкафу под верхней полкой: роутер'],
- ['П3',0.018,4.86,1,0,2.2,0,0,0,'на антресоли: блок питания магнитной линии прихожей, от Вк1'],
  ['К1',1.8,5.5,0,-1,0.6,1,0,0,'за холодильником'],['К2',3.27,5.482,0,-1,0.3,1,0,0,'посудомойка: в тумбе с ящиками, за нижним ящиком; одна линия с духовкой К7'],
  ['К3',3.62,5.482,0,-1,0.6,0,0,0,'индукционная панель, клеммник за ящиками'],['К7',3.43,5.482,0,-1,0.3,1,0,0,'духовка: в тумбе с ящиками, за нижним ящиком; одна линия с посудомойкой К2'],
  ['К4',3.0,5.488,0,-1,1.15,3,0,0,'над столешницей: чайник, тостер'],['К5',4.23,5.492,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
  ['К6',2.6,5.492,0,-1,2.3,0,0,0,'подсветка столешницы: блок питания в верхнем шкафу'],
- ['К8',2.1,5.492,0,-1,2.2,0,0,0,'в шкафу над холодильником: блок питания магнитной линии кухни, от Вк6'],
  ['С1',4.78,3.435,0,-1,0.7,2,0,0,'над тумбой: лампа, зарядка'],
  ['С5',5.16,3.435,0,-1,1.2,2,0,0,'над изголовьем со стороны тумбы: зарядка, ноутбук'],['С6',6.4,3.435,0,-1,1.2,2,0,0,'над изголовьем со стороны стены: зарядка'],
  ['С7',5.16,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны тумбы, выключатель на самом бра'],['С8',6.4,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны стены, выключатель на самом бра'],
