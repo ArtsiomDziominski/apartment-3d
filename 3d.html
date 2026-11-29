@@ -282,7 +282,7 @@ win(4.33,5.93,0.425,2.2,{sill:true,mull:[5.13],handles:[[5.07,1.4],[5.19,1.4]]})
 box(1.2,2.0,0,0.02,-0.4,0,mat.pvc);
 box(0.9,3.9,-0.14,-0.04,-1.65,-0.4,M('#cbc6bd',0.9));
 plane(0.9,3.9,-1.65,-0.4,-0.038,tileM(3,1.25));
-// balcony light Л9 on the facade right of the door, over the switch, IP44; its switch Вк7 right of the door (both from box РК5а)
+// balcony light Л9 on the facade right of the door, IP44; its switch is the left key of Вк7 in the living room, over socket Г5 (both from box РК5а)
 lampHit(box(3.02,3.2,2.33,2.47,-0.47,-0.4,M('#3a3a3c',0.5)),'balcony');lampHit(box(3.04,3.18,2.35,2.45,-0.476,-0.47,lampMat('balcony',mat.led),{cast:false}),'balcony');
 {const rail=M('#4a4a4c',0.5,0.5);
   box(0.9,3.9,1.0,1.04,-1.65,-1.61,rail);box(0.9,0.94,1.0,1.04,-1.65,-0.4,rail);box(3.86,3.9,1.0,1.04,-1.65,-0.4,rail);
@@ -441,7 +441,7 @@ blockCircle(0.3,0.21,0.16);
    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv.flat(),2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();
    const me=new THREE.Mesh(g,m);me.renderOrder=3;me.raycast=()=>{};p.add(me);return me;};
  const yc=CEIL-0.003,P={p:groups.hung,cast:false};
- const wash=k=>glowBase(glowTex(16,256,(u,v)=>Math.pow(v,3)),0.55,k),W={ambient:wash('ambient'),cornice:wash('cornice')};
+ const wash=k=>glowBase(glowTex(16,256,(u,v)=>Math.pow(v,3)),0.55,k),W={ambient:wash('ambient')};
  const slotM=M('#d4cfc6',0.9,0,{emissive:'#ffd29a',emissiveIntensity:1.5});slotM.userData={dk:0.35};
  const edgeM=M('#f4f2ee',0.6),trackM=M('#e6e6e4',0.4,0.2);
  const tul=M('#fbf9f4',0.95,0,{transparent:true,opacity:0.2,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:[clip]});
@@ -453,16 +453,16 @@ blockCircle(0.3,0.21,0.16);
  const wallWash=(x1,x2,y0,k)=>quad([[x1,y0,0.002],[x2,y0,0.002],[x2,yc,0.002],[x1,yc,0.002]],[[0,0],[1,0],[1,1],[0,1]],W[k],groups.hung);
  // niche x1..x2, depth d; tulle x t1..t2 on the track at zt, curtains t1..l and r..t2 on the second track 5 cm further in
  const niche=(k,x1,x2,d,t1,t2,zt,l,r)=>{
-   lampHit(box(x1,x2,yc,yc+0.002,0.004,d-0.012,lampMat(k,slotM),P),k);
+   if(k)lampHit(box(x1,x2,yc,yc+0.002,0.004,d-0.012,lampMat(k,slotM),P),k);else box(x1,x2,yc,yc+0.002,0.004,d-0.012,M('#d4cfc6',0.9),P);
    box(x1,x2,CEIL-0.012,CEIL,d-0.012,d,edgeM,P);
    box(x1+0.01,x2-0.01,CEIL-0.034,CEIL-0.003,zt-0.008,zt+0.008,trackM,P);box(x1+0.01,x2-0.01,CEIL-0.034,CEIL-0.003,zt+0.042,zt+0.058,trackM,P);
    sheet(t1,t2,zt,tul,0.012,0.08);sheet(t1-0.02,l,zt+0.05,drM,0.022,0.12);sheet(r,t2+0.02,zt+0.05,drM,0.022,0.12);
    block(t1-0.02,l,zt+0.02,zt+0.08);block(r,t2+0.02,zt+0.02,zt+0.08);
-   quad([[t1-0.02,0.45,zt+0.085],[t2+0.02,0.45,zt+0.085],[t2+0.02,yc,zt+0.085],[t1-0.02,yc,zt+0.085]],[[0,0],[1,0],[1,1],[0,1]],W[k],groups.hung);};
+   if(k)quad([[t1-0.02,0.45,zt+0.085],[t2+0.02,0.45,zt+0.085],[t2+0.02,yc,zt+0.085],[t1-0.02,yc,zt+0.085]],[[0,0],[1,0],[1,1],[0,1]],W[k],groups.hung);};
  // living room: balcony door and window 1.2..2.8; the radiator (to 1.1) and the floor lamp stay left of the curtains
- niche('ambient',0,3.27,0.23,1.15,3.03,0.13,1.45,2.6);wallWash(0,1.13,1.0,'ambient');wallWash(3.05,3.27,0.6,'ambient');
- // bedroom: window 4.33..5.93 over a sill 20 cm deep; the first wardrobe door opens to x 4.35, the desk starts at 6.03
- niche('cornice',3.99,6.58,0.36,4.39,6.0,0.27,4.62,5.74);wallWash(3.99,4.37,0.6,'cornice');wallWash(6.02,6.58,0.8,'cornice');
+ niche('ambient',0,3.27,0.23,1.15,2.98,0.13,1.45,2.6);wallWash(0,1.13,1.0,'ambient');wallWash(3.0,3.27,0.6,'ambient');   // the curtains stop short of Вк7 and Г5
+ // bedroom, niche without a strip: window 4.33..5.93 over a sill 20 cm deep; the first wardrobe door opens to x 4.35, the desk starts at 6.03
+ niche(null,3.99,6.58,0.36,4.39,6.0,0.27,4.62,5.74);   // no strip in the bedroom niche
  // halo on the wall around the TV (TV z 0.78..2.0, y 0.85..1.55; the strip runs 6 cm in from its edges)
  const z0=0.49,z1=2.29,y0=0.56,y1=1.84,cut=0.35;
  const halo=glowBase(glowTex(256,180,(u,v)=>{const z=z0+u*(z1-z0),y=y0+v*(y1-y0),dz=Math.max(0.84-z,0,z-1.94),dy=Math.max(0.91-y,0,y-1.49),d=Math.hypot(dz,dy);
@@ -756,13 +756,13 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
 [['living',1.75,2.4,1.4,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.2,0.25,4,0.95,4.5,1],
  ['bed',5.3,2.4,1.8,0.3,6,1.3,5.5,1],['bath',5.3,2.3,4.5,0.38,4,1.0,3.6,1],['bra1',5.16,1.42,3.25,0.1,1.3,0.35,1.6,0],['bra2',6.4,1.42,3.25,0.1,1.3,0.35,1.6,0],
  ['kitchen',2.95,1.44,5.3,0.2,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
- ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['cornice',5.2,2.5,0.5,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0]]
+ ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0]]
   .forEach(([k,x,y,z,di,dd,ni,nd,sh])=>{const l=new THREE.PointLight('#ffe9cc',di,dd,2);l.position.set(x,y,z);S.add(l);
     if(sh){l.shadow.mapSize.set(coarse?256:512,coarse?256:512);l.shadow.camera.near=0.05;l.shadow.bias=-0.004;}
     lampOf(k).lights.push({l,di,dd,ni,nd,sh});});
 
 // ---------- light switches at 900 mm: a click on a key switches its light; Вк5 by the entrance is the master for all ceiling lights
-const SW={living:1,ambient:1,cornice:1,tvled:1,balcony:0,kitchen:1,hall:1,bed:1,bath:1,mirror:1,fan:0,floor:1,desk:1,bra1:1,bra2:1};let master=1;
+const SW={living:1,ambient:1,tvled:1,balcony:0,kitchen:1,hall:1,bed:1,bath:1,mirror:1,fan:0,floor:1,desk:1,bra1:1,bra2:1};let master=1;
 const MAINS=new Set(['living','kitchen','hall','bed','bath','fan']);
 const lit=k=>!!SW[k]&&(!MAINS.has(k)||!!master);
 const swM={plate:M('#f4f2ee',0.4),key:M('#fbfaf7',0.35),off:M('#cfc9bf',0.6),glow:M('#ff9a40',0.5,0,{emissive:'#ff7a1a',emissiveIntensity:1.3}),hit:new THREE.MeshBasicMaterial({visible:false})};
@@ -781,7 +781,7 @@ makeSwitch('Вк2',0,2.88,1,0,['living']);
 makeSwitch('Вк3',4.365,4.5,-1,0,['bath','fan'],0.115);
 makeSwitch('Вк6',4.365,4.62,-1,0,['kitchen'],0.115);   // kitchen light: next to Вк3 at the end of the run, on the kitchen side
 makeSwitch('Вк4',4.48,3.435,0,-1,['bed']);
-makeSwitch('Вк7',2.95,-0.4,0,-1,['balcony'],0.115);   // on the balcony, right of the door, IP44
+makeSwitch('Вк7',3.05,0,0,1,['balcony','ambient']);   // living room by the window, over socket Г5: balcony light and the strip over the curtains
 // ---------- sockets and cable outputs: numbers, places and heights as on the electrics board; a tap tells what each one is for
 // id, x, z, wall normal x, z, centre height, sockets, aerial + LAN inserts, IP44 lid, what for. Inside cabinets they sit on the back panel.
 const SOCK=[
@@ -814,7 +814,7 @@ const SOCK=[
    else add(0.016,0.013,0.003,cx,0,0.0105,sm.hole);}                                             // LAN
   if(lid)add(W-0.006,0.074,0.016,0,0.002,0.017,sm.lid);
   add(W+0.04,0.12,0.03,0,0,0.015,swM.hit);});}
-const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['свет на кухне','включён','выключен'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка карниза в гостиной','включена','выключена'],cornice:['подсветка карниза в спальне','включена','выключена'],tvled:['подсветка за телевизором','включена','выключена'],balcony:['свет на балконе','включён','выключен'],
+const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['свет на кухне','включён','выключен'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка карниза в гостиной','включена','выключена'],tvled:['подсветка за телевизором','включена','выключена'],balcony:['свет на балконе','включён','выключен'],
   bath:['свет в ванной','включён','выключен'],mirror:['подсветка зеркала','включена','выключена'],fan:['вытяжка в ванной','включена','выключена'],bed:['свет в спальне','включён','выключен'],
   floor:['торшер','включён','выключен'],bra1:['бра над изголовьем со стороны тумбы','включено','выключено'],bra2:['бра над изголовьем со стороны стены','включено','выключено'],desk:['лампа на столе','включена','выключена']};
 function applyLights(){const n=NIGHT.on;
