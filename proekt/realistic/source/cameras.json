@@ -1,0 +1,46 @@
+{
+  "base": "3d.html",
+  "shots": [
+    "vhod",
+    "gostinaya",
+    "kuhnya",
+    "kuhnya-sboku",
+    "prihozhaya",
+    "spalnya",
+    "bed-head",
+    "stol",
+    "vannaya",
+    "bath-reverse",
+    "podsvetka"
+  ],
+  "extra": {
+    "bed-head": {
+      "name": "Спальня. Изголовье",
+      "mode": "walk",
+      "p": [
+        4.35,
+        1.15
+      ],
+      "t": [
+        5.8,
+        1.1,
+        3.38
+      ],
+      "fov": 74
+    },
+    "bath-reverse": {
+      "name": "Ванная. Обратный вид",
+      "mode": "walk",
+      "p": [
+        5.7,
+        4.7
+      ],
+      "t": [
+        5.1,
+        1.15,
+        3.6
+      ],
+      "fov": 86
+    }
+  }
+}
