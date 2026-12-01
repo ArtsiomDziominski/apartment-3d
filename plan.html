@@ -685,20 +685,29 @@ cyl(5.55,0.46,4.021,0.17,0.012,mat.chrome,{rx:Math.PI/2});cyl(5.55,0.46,4.028,0.
 box(5.26,5.84,0.74,0.8,4.015,4.021,M('#dedfdc',0.4));cyl(5.77,0.77,4.023,0.018,0.01,mat.black,{rx:Math.PI/2});
 box(5.33,5.5,0.755,0.785,4.021,4.024,M('#2b3237',0.2));
 box(5.25,5.85,0.78,0.86,4.9,5.5,mat.ceramic,{block:true});cyl(5.55,0.862,5.17,0.19,0.004,M('#e6ecee',0.15),{sz:0.7});
-cyl(5.55,0.98,5.42,0.014,0.14,mat.chrome,{rx:Math.PI/2});cyl(5.55,1.02,5.47,0.02,0.05,mat.chrome);
+// deck-mounted basin mixer behind the bowl: body, spout over the bowl, lever on top
+{const ch=mat.chrome;cyl(5.55,0.866,5.4,0.03,0.012,ch);cyl(5.55,0.95,5.4,0.021,0.17,ch);cyl(5.55,1.018,5.335,0.012,0.13,ch,{rx:Math.PI/2});
+ cyl(5.55,1.0,5.275,0.013,0.03,ch);box(5.542,5.558,1.035,1.046,5.38,5.46,ch);}
 // mirror with its own light: the LED bar on top is switched by a touch button on the glass (cable output В4 behind the mirror)
 lampHit(box(5.3,5.8,1.05,1.8,5.485,5.495,mat.mirror,{cast:false,p:groups.hung}),'mirror');lampHit(box(5.3,5.8,1.81,1.83,5.47,5.495,lampMat('mirror',mat.led),{cast:false,p:groups.hung}),'mirror');
 lampHit(cyl(5.74,1.1,5.4835,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:false,p:groups.hung}),'mirror');lampHit(cyl(5.74,1.1,5.4825,0.004,0.001,lampMat('mirror',mat.led),{rx:Math.PI/2,cast:false,p:groups.hung}),'mirror');
-// bathtub 170×70 along the far wall, with a screen; mixer and hand shower on its end wall by the sink
+// bathtub 170×70 along the far wall, with a screen; a shower system with a rain head on its end wall by the sink
 {const T=mat.ceramic,x1=5.88,x2=6.58,z1=3.8,z2=5.5,top=0.6,r=0.07,bot=0.2;
  box(x1,x1+r,0,top,z1,z2,T);box(x2-r,x2,bot,top,z1,z2,T);
  box(x1+r,x2-r,bot,top,z1,z1+r,T);box(x1+r,x2-r,bot,top,z2-r,z2,T);
  box(x1+r,x2-r,0,bot,z1+r,z2-r,M('#dce8ee',0.12));
  box(x1-0.004,x1,0,0.07,z1,z2,M('#d9dcdd',0.5));
  cyl(6.23,bot+0.002,5.32,0.024,0.004,mat.chrome);cyl(6.23,0.5,z2-r-0.002,0.024,0.006,mat.chrome,{rx:Math.PI/2});
- box(6.15,6.31,0.7,0.8,5.475,5.5,mat.chrome);cyl(6.23,0.72,5.41,0.013,0.13,mat.chrome,{rx:Math.PI/2});
- [6.17,6.29].forEach(x=>cyl(x,0.775,5.45,0.018,0.05,mat.chrome,{rx:Math.PI/2}));
- cyl(6.45,1.4,5.48,0.011,0.9,mat.chrome,{p:groups.hung});cyl(6.45,1.72,5.45,0.04,0.025,mat.chrome,{rx:Math.PI/2,p:groups.hung});
+ // shower system: thermostatic bar mixer h 85 on two eccentrics 15 cm apart (temperature knob, diverter knob), bath spout under it;
+ // a riser to a rain head Ø25 on a 35 cm arm, head at 2.25; a hand shower in a holder on the riser
+ {const ch=mat.chrome,PI=Math.PI,H={p:groups.hung};
+  [6.155,6.305].forEach(x=>{cyl(x,0.85,5.47,0.016,0.06,ch,{rx:PI/2});cyl(x,0.85,5.497,0.032,0.006,ch,{rx:PI/2});});
+  cyl(6.23,0.85,5.44,0.028,0.29,ch,{rz:PI/2});[6.072,6.388].forEach(x=>cyl(x,0.85,5.44,0.034,0.032,ch,{rz:PI/2}));
+  cyl(6.23,0.81,5.44,0.016,0.05,ch);cyl(6.23,0.795,5.36,0.015,0.17,ch,{rx:PI/2});cyl(6.23,0.783,5.282,0.017,0.026,ch);
+  cyl(6.23,1.575,5.44,0.012,1.39,ch,H);box(6.218,6.242,1.9,1.92,5.44,5.5,ch,H);
+  cyl(6.23,2.27,5.268,0.01,0.345,ch,{rx:PI/2,p:groups.hung});cyl(6.23,2.262,5.095,0.014,0.016,ch,H);
+  cyl(6.23,2.248,5.095,0.125,0.012,ch,H);cyl(6.23,2.2415,5.095,0.112,0.002,M('#9a9c9e',0.5,0.6),H);
+  box(6.215,6.245,1.29,1.32,5.4,5.432,ch);cyl(6.23,1.36,5.39,0.014,0.19,ch,{rx:-0.12});cyl(6.23,1.47,5.375,0.045,0.02,ch,{rx:PI/2-0.12});}
  block(x1,x2,3.565,5.5);}
 // open shelves in the 23.5 cm at the other end, by the door: a tiled base as high as the tub, wall-hung shelves above
 {const S2=M('#f4f2ee',0.45),tile=M('#eef0ef',0.55),x1=5.88,x2=6.58,z1=3.565,z2=3.8;
