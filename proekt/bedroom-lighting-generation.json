@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "method": "built-in image_gen",
+  "approvedConcept": "compact black cylinder, upper uplight and hinged adjustable lower spotlight",
+  "socket": {
+    "brand": "Schneider Electric Sedna Design",
+    "finish": "anthracite",
+    "mechanism": "SDD114021",
+    "frame": "SDD314801",
+    "manufacturer": "https://www.se.com/mk/en/product/SDD114021/socketoutlet-sedna-design-elements-16a-250v-side-earth-with-shutter-anthracite/",
+    "shop": "https://www.elektrika.lv/en/installation/switches-and-sockets/sockets/sedna-design?tabular=t"
+  },
+  "edits": [
+    {
+      "variant": "original",
+      "key": "bedroom-head",
+      "prompt": "Edit target: attached bedroom image with approved compact black up/down articulated cylinder sconces. Preserve the entire image, camera, room, colors, fixture shape/size/angles, headboard, furniture and lighting. ONLY replace the TWO WHITE SOCKETS on the DARK ACCENT WALL directly below the two lamps with realistic anthracite Schneider Electric Sedna Design Schuko outlets: mechanism SDD114021 in matching single-gang SDD314801 cover frame. Real commercial European product style: softly rounded square dark charcoal frame, recessed circular round Schuko socket cup, two round pin holes, small metallic side earth contacts. Matte painted anthracite near RAL7021; both frame AND inner socket anthracite, not white. Keep each existing position, visible size and perspective exactly. Leave white switch and low outlet on LIGHT SIDE WALL white. No new sockets, no relocated electrical points, no text/logos/collage. Photorealistic AI visualization of existing commercially manufactured socket appearance, not an exact product drawing."
+    },
+    {
+      "variant": "light",
+      "key": "bedroom-head",
+      "prompt": "Edit target is FIRST attached bedroom image. SECOND image is reference ONLY for the approved compact bedside lamp design and size, NOT the room palette. Replace BOTH old fabric-shade sconces in first image with matching compact matte black cylindrical up-down fixtures exactly like reference: fixed upper cylinder with warm upward glow, small hinge, lower spotlight cylinder tilted downward for reading. Copy their small slender proportions relative to bed/headboard, no enlargement. Preserve first image's exact palette, wall textures, furniture, bed, framing and exposure. Keep all white outlets unchanged. No new objects, moved electrical points, text, watermark or collage. Photorealistic AI edit."
+    },
+    {
+      "variant": "dark",
+      "key": "bedroom-head",
+      "prompt": "Edit target is FIRST attached bedroom image. SECOND image is reference ONLY for the approved compact bedside lamp design and size, NOT the room palette. Replace BOTH old fabric-shade sconces in first image with matching compact matte black cylindrical up-down fixtures exactly like reference: fixed upper cylinder with warm upward glow, small hinge, lower spotlight cylinder tilted downward for reading. Copy their small slender proportions relative to bed/headboard, no enlargement. Preserve first image's exact palette, wall textures, furniture, bed, framing and exposure. Change only TWO outlets on the dark headboard wall to anthracite Schneider Sedna Design style, soft square dark frame and circular recessed Schuko outlet, dark inner face. Leave the light side wall switch and low outlet white. No new objects, moved electrical points, text, watermark or collage. Photorealistic AI edit."
+    },
+    {
+      "variant": "original",
+      "key": "kitchen-front",
+      "prompt": "First image is EDIT TARGET kitchen view. Second image is approved compact wall lamp DESIGN REFERENCE only. In first image ONLY replace the old fabric lampshade wall sconces visible at the far LEFT EDGE in the bedroom alcove with compact matte black cylindrical up-down sconces like second reference, fixed upper cylinder shining up, small hinge and adjustable lower short cylinder tipped down. Keep same electrical centres and scale the new fitting modestly, noticeably smaller/narrower than old shade. Do not retain old horizontal projecting arm or lampshade. Any partially off-frame sconce should stay naturally cropped. Keep all geometry, camera, entire kitchen cabinetry, appliances, doors, bed, colors, sockets, switches and lighting unchanged, except realistic local warm light around replaced fixtures. No text/logos/collage. Photorealistic AI edit."
+    },
+    {
+      "variant": "light",
+      "key": "kitchen-front",
+      "prompt": "First image is EDIT TARGET kitchen view. Second image is approved compact wall lamp DESIGN REFERENCE only. In first image ONLY replace the old fabric lampshade wall sconces visible at the far LEFT EDGE in the bedroom alcove with compact matte black cylindrical up-down sconces like second reference, fixed upper cylinder shining up, small hinge and adjustable lower short cylinder tipped down. Keep same electrical centres and scale the new fitting modestly, noticeably smaller/narrower than old shade. Do not retain old horizontal projecting arm or lampshade. Any partially off-frame sconce should stay naturally cropped. Keep all geometry, camera, entire kitchen cabinetry, appliances, doors, bed, colors, sockets, switches and lighting unchanged, except realistic local warm light around replaced fixtures. No text/logos/collage. Photorealistic AI edit."
+    },
+    {
+      "variant": "dark",
+      "key": "kitchen-front",
+      "prompt": "First image is EDIT TARGET kitchen view. Second image is approved compact wall lamp DESIGN REFERENCE only. In first image ONLY replace the old fabric lampshade wall sconces visible at the far LEFT EDGE in the bedroom alcove with compact matte black cylindrical up-down sconces like second reference, fixed upper cylinder shining up, small hinge and adjustable lower short cylinder tipped down. Keep same electrical centres and scale the new fitting modestly, noticeably smaller/narrower than old shade. Do not retain old horizontal projecting arm or lampshade. Any partially off-frame sconce should stay naturally cropped. Keep all geometry, camera, entire kitchen cabinetry, appliances, doors, bed, colors, sockets, switches and lighting unchanged, except realistic local warm light around replaced fixtures. No text/logos/collage. Photorealistic AI edit."
+    }
+  ]
+}

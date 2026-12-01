@@ -610,10 +610,23 @@ block(4.98,6.58,1.435,3.435);
    box(4.66,4.8,0.327,0.345,3.12,3.32,M('#7d4f3a',0.8),P);box(4.83,4.9,0.327,0.34,3.1,3.2,M('#2b2b2e',0.4),P);});}
 // shelf on the headboard for the phone: oak 160×12, 2.5 cm thick, top at 1.125; С5 and С6 (centre 1.2) just above it
 box(4.98,6.58,1.1,1.125,3.315,3.435,mat.oak);box(4.98,6.58,1.097,1.1,3.315,3.32,M('#8a6a4c',0.8));
-// wall lights over the headboard, 18 cm in from each edge of the bed: round plate, short arm, small linen shade; switch on the fixture
-[[5.16,'bra1'],[6.4,'bra2']].forEach(([x,k])=>{lampHit(cyl(x,1.5,3.425,0.045,0.02,mat.black,{rx:Math.PI/2,seg:20}),k);
-  lampHit(box(x-0.008,x+0.008,1.492,1.508,3.29,3.415,mat.black),k);lampHit(cyl(x,1.5,3.27,0.012,0.04,mat.black,{seg:10}),k);
-  lampHit(cyl(x,1.47,3.27,0.08,0.13,lampMat(k,mat.shade),{rt:0.06,open:true}),k);});
+// Approved compact up/down sconces. Dimensions below are visual model values, not a product specification.
+// Existing electrical connection centres stay at y=1.5 m. Tap upper body to switch, lower head to tilt.
+const BRA={};
+[[5.16,'bra1'],[6.4,'bra2']].forEach(([x,k])=>{
+  lampHit(box(x-0.017,x+0.017,1.485,1.56,3.396,3.435,mat.black),k);
+  lampHit(cyl(x,1.542,3.37,0.022,0.084,mat.black,{seg:24}),k);
+  lampHit(cyl(x,1.585,3.37,0.017,0.002,lampMat(k,mat.led),{cast:false}),k);
+  lampHit(cyl(x,1.495,3.37,0.009,0.054,mat.black,{rz:Math.PI/2,seg:16}),k);
+  const pivot=new THREE.Group();pivot.position.set(x,1.495,3.37);pivot.rotation.x=0.55;S.add(pivot);
+  const head=cyl(0,-0.041,0,0.022,0.074,mat.black,{p:pivot,seg:24});head.userData.braTilt=k;
+  const lens=cyl(0,-0.079,0,0.017,0.002,lampMat(k,mat.led),{p:pivot,cast:false});lens.userData.braTilt=k;
+  BRA[k]={pivot,step:1};
+  const up=new THREE.SpotLight('#ffe9cc',0.12,1.35,0.5,0.7,1.5);up.position.set(x,1.59,3.37);up.target.position.set(x,1.96,3.434);S.add(up,up.target);
+  const down=new THREE.SpotLight('#ffe9cc',0.14,1.8,0.43,0.65,1.5);down.position.set(0,-0.083,0);down.target.position.set(0,-0.85,0);pivot.add(down,down.target);
+  lampOf(k).lights.push({l:up,di:0.12,dd:1.35,ni:0.48,nd:1.55,sh:0},{l:down,di:0.14,dd:1.8,ni:0.65,nd:2.1,sh:0});
+});
+function tiltBra(k){const b=BRA[k];b.step=(b.step+1)%3;b.pivot.rotation.x=[0.2,0.55,0.95][b.step];R.shadowMap.needsUpdate=true;dirty=true;flash('Бра: наклон нижней части '+['вниз','средний','к кровати'][b.step]+'; верхний корпус — включить/выключить');}
 // desk 55×130 at the outside wall, from the window wall to the slatted partition, chair, lamp, laptop
 box(6.03,6.58,0.72,0.75,0.0,1.3,mat.woodL,{block:true});
 [[6.05,0.03],[6.53,0.03],[6.05,1.25],[6.53,1.25]].forEach(([x,z])=>box(x,x+0.025,0,0.72,z,z+0.025,mat.black));
@@ -776,7 +789,7 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
 // room lights: a soft fill by day; at night the real light, with shadows from walls and doors so it stays in its room
 // [circuit, x,y,z, day intensity, day reach, night intensity, night reach, shadow]
 [['living',1.75,2.4,1.4,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.2,0.25,4,0.95,4.5,1],
- ['bed',5.285,2.4,1.72,0.3,6,1.3,5.5,1],['bath',5.19,2.3,4.65,0.38,3.2,1.1,3.6,1],['bath',6.23,2.35,4.65,0.1,2,0.6,2.6,0],['bra1',5.16,1.42,3.25,0.1,1.3,0.35,1.6,0],['bra2',6.4,1.42,3.25,0.1,1.3,0.35,1.6,0],
+ ['bed',5.285,2.4,1.72,0.3,6,1.3,5.5,1],['bath',5.19,2.3,4.65,0.38,3.2,1.1,3.6,1],['bath',6.23,2.35,4.65,0.1,2,0.6,2.6,0],
  ['kitchen',2.95,1.44,5.3,0.2,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
  ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0]]
   .forEach(([k,x,y,z,di,dd,ni,nd,sh])=>{const l=new THREE.PointLight('#ffe9cc',di,dd,2);l.position.set(x,y,z);S.add(l);
@@ -875,6 +888,7 @@ const VIEWS={
   'kuhnya-sboku':{name:'Кухня сбоку',sub:'от двери ванной: индукция, под ней духовка 60×45 и ящик, ящики выдвигаются, посудомойка, мойка, холодильник',mode:'walk',p:[4.2,3.75],t:[2.4,0.9,5.25],fov:70,flaps:{dr2:1}},
   'stol':{name:'Рабочее место',sub:'офисный стул, над столом доска для заметок 90×60, под столом у ног 4 розетки; слева на простенке навесная книжная полка, от кровати отделяет реечная перегородка; окно с низким подоконником и батарея под ним',mode:'walk',p:[4.6,1.0],t:[6.4,1.0,0.45],fov:70},
   'spalnya':{name:'Спальня',sub:'кровать 160×200, на изголовье полка для телефона, над ней по бокам розетки и бра; рабочий стол у окна за реечной перегородкой',mode:'walk',p:[4.15,2.95],t:[6.1,0.85,1.2],fov:70},
+  'bra':{name:'Бра в спальне',sub:'Нажмите на нижнюю головку — изменить наклон; на верхний корпус — включить или выключить свет.',mode:'walk',p:[4.35,1.15],t:[5.8,1.35,3.38],fov:74},
   'shkaf':{name:'Шкаф в спальне',sub:'у окна заглушка 24 см: крайняя дверь открывается на 90° мимо подоконника',mode:'walk',p:[4.8,2.95],t:[4.3,0.95,0.1],fov:70,flaps:{sd0:1}},
   'polki':{name:'Полки за дверью спальни',sub:'дверь закрыта; открытая дверь встаёт вдоль полок',mode:'walk',p:[4.72,2.78],t:[3.7,1.15,2.35],fov:78,doors:{bed:0}},
   'vannaya':{name:'Ванная',sub:'ванна 170×70: кран и душ в торце у раковины; унитаз на инсталляции со шкафчиком до потолка; у двери полки и стиральная машина',mode:'walk',p:[4.43,3.97],t:[6.3,0.85,4.75],fov:74},
@@ -1074,6 +1088,7 @@ function onTap(cx,cy){const h=pick(cx,cy);if(!h)return;
   if(u.dog){dog.pet();return;}
   if(u.sw){const s=SWITCHES[u.sw.id];let i=u.sw.i;if(i<0)i=s.keys.length>1&&s.g.worldToLocal(h.point.clone()).x>0?1:0;toggleLight(s.keys[i].k,s.id);return;}
   if(u.sock){flash(u.sock);return;}
+  if(u.braTilt){tiltBra(u.braTilt);return;}
   if(u.lamp){toggleLight(u.lamp);return;}
   if(h.object.userData.door){const d=doors[h.object.userData.door];d.goal=d.goal>0.5?0:1;dirty=true;return;}
   if(h.object.userData.flap){const f=flaps[h.object.userData.flap];f.goal=f.goal>0.5?0:1;dirty=true;return;}const x=h.point.x,z=h.point.z;

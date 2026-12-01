@@ -161,5 +161,6 @@
       "geometryImage": "source/podsvetka.jpg",
       "stylePage": 2
     }
-  ]
+  ],
+  "lightingRevision": "../bedroom-lighting-generation.json"
 }

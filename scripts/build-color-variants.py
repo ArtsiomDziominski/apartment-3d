@@ -135,7 +135,8 @@ section{scroll-margin-top:20px}section>h2{font-size:22px;margin-bottom:12px}
 <body><main><a class="back" href="./">Меню</a><h1>Все варианты отделки</h1>
 <p class="lead">Одна квартира, три палитры: дуб и грейж, светлая и тёмная отделка. В каждом PDF по 11 визуализаций с одинаковых ракурсов, страница материалов и план квартиры. По 15 страниц в альбомном формате А4.</p>
 <div class="variants">{''.join(cards)}</div>
-<p class="small" style="margin-top:20px">Варианты отделки · ИИ-визуализации. Мелкие детали могут отличаться; размеры и устройство квартиры смотрите в <a href="proekt.html">техническом проекте</a>. Все три PDF сохранены без изменений. <a href="visual.html">Альбом исходной модели</a>.</p>
+<p class="small" style="margin-top:20px">Варианты отделки · ИИ-визуализации. Мелкие детали могут отличаться; размеры и устройство квартиры смотрите в <a href="proekt.html">техническом проекте</a>. Во всех вариантах — выбранные компактные бра с поворотной нижней частью. <a href="3d.html#bra">Проверить бра в 3D</a>. <a href="visual.html">Альбом исходной модели</a>.</p>
+<p class="small">На тёмной стене спальни — антрацитовые розетки Schneider Electric Sedna Design: SDD114021 и рамка SDD314801. <a href="https://www.elektrika.lv/en/installation/switches-and-sockets/sockets/sedna-design?tabular=t" target="_blank" rel="noopener">Посмотреть серию в магазине</a>. Внешний вид в ИИ-визуализации приблизительный.</p>
 <nav class="jump" aria-label="Перейти к ракурсу">{jumps}</nav>
 {''.join(sections)}
 </main></body></html>''',encoding='utf-8')
