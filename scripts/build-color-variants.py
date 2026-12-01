@@ -8,6 +8,7 @@ from html import escape
 import importlib.util
 import json
 import subprocess
+import sys
 from PIL import Image
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
@@ -88,9 +89,20 @@ def build_pdf(name, data):
 
 
 def build_site():
+    variants = {
+        'original': {
+            'title': 'Дуб, грейж и графит',
+            'summary': 'Тёплый дуб, грейж, тауп, светлые ткани и камень',
+            'palette': {'swatches': base.SWATCHES},
+            'pdf': 'proekt/photoreal-album.pdf', 'assets': 'proekt/realistic',
+            'views': base.VIEWS,
+        },
+        **{name: {**data, 'pdf': f'proekt/photoreal-{name}.pdf',
+                  'assets': f'proekt/variants/{name}'} for name, data in CONFIG.items()},
+    }
     css = (ROOT / 'proekt.html').read_text(encoding='utf-8').split('<style>')[1].split('</style>')[0]
     css += '''
-.variants,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.variants,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .variant,.comparison{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .variant>img{display:block;width:100%;height:auto}.variant .body{padding:18px}
 .variant h2{margin:0 0 6px;font-size:22px}.variant p{margin:0 0 14px;color:var(--muted);font-size:16px}
@@ -100,29 +112,30 @@ def build_site():
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.jump a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:14px}
 .swatches{display:flex;gap:6px;margin:14px 0}.swatches i{width:100%;height:26px;border-radius:4px;border:1px solid var(--line)}
 section{scroll-margin-top:20px}section>h2{font-size:22px;margin-bottom:12px}
-@media(max-width:600px){.variants,.pair{grid-template-columns:1fr}}
+@media(max-width:800px){.variants,.pair{grid-template-columns:1fr}}
 '''
     cards = []
-    for name,data in CONFIG.items():
-        size = f'{(ROOT/f"proekt/photoreal-{name}.pdf").stat().st_size/1e6:.1f}'.replace('.', ',')
+    for name,data in variants.items():
+        size = f'{(ROOT/data['pdf']).stat().st_size/1e6:.1f}'.replace('.', ',')
         swatches = ''.join(f'<i style="background:{color}" title="{title}"></i>' for title,color,_ in data['palette']['swatches'])
-        cards.append(f'''<article class="variant"><img src="proekt/variants/{name}/renders/living-entry.jpg" width="1586" height="992" alt="Гостиная: {data['title'].lower()}"><div class="body"><h2>{data['title']}</h2><p>{data['summary']}</p><div class="swatches" aria-label="Палитра">{swatches}</div><div class="acts"><a class="btn main" href="proekt/photoreal-{name}.pdf" download="Квартира 36,73 м² - {data['title']}.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="proekt/photoreal-{name}.pdf" target="_blank" rel="noopener">Открыть</a></div></div></article>''')
+        cards.append(f'''<article class="variant"><img src="{data['assets']}/renders/living-entry.jpg" width="1586" height="992" alt="Гостиная: {data['title'].lower()}"><div class="body"><h2>{data['title']}</h2><p>{data['summary']}</p><div class="swatches" aria-label="Палитра">{swatches}</div><div class="acts"><a class="btn main" href="{data['pdf']}" download="Квартира 36,73 м² - {data['title']}.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="{data['pdf']}" target="_blank" rel="noopener">Открыть</a></div></div></article>''')
     sections = []
     for num, view in enumerate(CONFIG['light']['views'],5):
         figures = []
-        for name,data in CONFIG.items():
-            figures.append(f'''<figure><a href="proekt/photoreal-{name}.pdf#page={num}" target="_blank" rel="noopener"><img src="proekt/variants/{name}/renders/{view['key']}.jpg" width="1586" height="992" alt="{escape(view['title'])}: {data['title'].lower()}" loading="lazy" decoding="async"></a><figcaption>{data['title']}</figcaption></figure>''')
-        sections.append(f'<section id="{view["key"]}"><h2>{view["title"]}</h2><div class="pair">{"".join(figures)}</div></section>')
+        for name,data in variants.items():
+            figures.append(f'''<figure><a href="{data['pdf']}#page={num}" target="_blank" rel="noopener"><img src="{data['assets']}/renders/{view['key']}.jpg" width="1586" height="992" alt="{escape(view['title'])}: {data['title'].lower()}" loading="lazy" decoding="async"></a><figcaption>{data['title']}</figcaption></figure>''')
+        source = base.VIEWS[num - 5]['geometryImage']
+        sections.append(f'<section id="{view["key"]}"><h2>{view["title"]}</h2><div class="pair">{"".join(figures)}</div><details><summary>Сравнить с исходной моделью</summary><img src="proekt/realistic/{source}" width="2560" height="1600" alt="Исходный скриншот: {escape(view["title"])}" loading="lazy" style="display:block;width:100%;height:auto;margin-top:12px"></details></section>')
     jumps = ''.join(f'<a href="#{v["key"]}">{v["title"]}</a>' for v in CONFIG['light']['views'])
     (ROOT / 'color-variants.html').write_text(f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Светлый и тёмный варианты · квартира 36,73 м²</title>
-<meta name="description" content="Два отдельных PDF квартиры: светлая и тёмная отделка. По 11 фотореалистичных видов и 15 страниц в каждом. Сравнение одинаковых ракурсов.">
+<title>Все варианты отделки · квартира 36,73 м²</title>
+<meta name="description" content="Три отдельных PDF квартиры: дуб и грейж, светлая и тёмная отделка. По 11 фотореалистичных видов и 15 страниц в каждом. Сравнение одинаковых ракурсов.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;display=swap"><style>{css}</style></head>
-<body><main><a class="back" href="./">Меню</a><h1>Светлый и тёмный варианты</h1>
-<p class="lead">Одна квартира, две палитры. В каждом PDF по 11 визуализаций с одинаковых ракурсов, страница материалов и план квартиры. По 15 страниц в альбомном формате А4.</p>
+<body><main><a class="back" href="./">Меню</a><h1>Все варианты отделки</h1>
+<p class="lead">Одна квартира, три палитры: дуб и грейж, светлая и тёмная отделка. В каждом PDF по 11 визуализаций с одинаковых ракурсов, страница материалов и план квартиры. По 15 страниц в альбомном формате А4.</p>
 <div class="variants">{''.join(cards)}</div>
-<p class="small" style="margin-top:20px">Варианты отделки · ИИ-визуализации. Мелкие детали могут отличаться; размеры и устройство квартиры смотрите в <a href="proekt.html">техническом проекте</a>. <a href="realistic.html">Предыдущий альбом в палитре дуба, грейжа и графита</a> сохранён отдельно.</p>
+<p class="small" style="margin-top:20px">Варианты отделки · ИИ-визуализации. Мелкие детали могут отличаться; размеры и устройство квартиры смотрите в <a href="proekt.html">техническом проекте</a>. Все три PDF сохранены без изменений. <a href="visual.html">Альбом исходной модели</a>.</p>
 <nav class="jump" aria-label="Перейти к ракурсу">{jumps}</nav>
 {''.join(sections)}
 </main></body></html>''',encoding='utf-8')
@@ -131,6 +144,7 @@ section{scroll-margin-top:20px}section>h2{font-size:22px;margin-bottom:12px}
 if __name__ == '__main__':
     pdfmetrics.registerFont(TTFont('Album', 'C:/Windows/Fonts/segoeui.ttf'))
     pdfmetrics.registerFont(TTFont('Album-Bold', 'C:/Windows/Fonts/segoeuib.ttf'))
-    for name,data in CONFIG.items():
-        build_pdf(name,data)
+    if '--site-only' not in sys.argv:
+        for name,data in CONFIG.items():
+            build_pdf(name,data)
     build_site()

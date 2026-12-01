@@ -152,7 +152,7 @@ def build_site():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;display=swap">
 <style>{css}</style></head><body><main>
 <a class="back" href="./">Меню</a><h1>Визуальный альбом</h1>
-<p><a class="btn alt" href="realistic.html">Новый вариант: фотореалистичные виды в палитре дуба, грейжа и графита</a></p>
+<p><a class="btn alt" href="color-variants.html">Все варианты отделки: дуб и грейж, светлый и тёмный</a></p>
 <p class="lead">Ваша квартира в 19 страницах: общие виды, планировка, прихожая, кухня-гостиная, спальня, рабочее место, ванная и вечерний свет. Чистые кадры текущей 3D-модели без интерфейса и логотипов.</p>
 <div class="acts"><a class="btn main" href="proekt/visual-album.pdf" download="Квартира 36,73 м² - Визуальная часть.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="proekt/visual-album.pdf" target="_blank" rel="noopener">Открыть PDF</a><a class="btn alt" href="proekt.html">Чертежи и технический альбом</a></div>
 <p class="small">А4, альбомная ориентация · 01.12.2026. Нажмите на страницу, чтобы открыть её в PDF. Планировка и мебель по проекту квартиры; мебель показана условно.</p>

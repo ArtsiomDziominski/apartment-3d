@@ -133,44 +133,12 @@ def build_pdf():
 def build_site():
     subprocess.run(['pdftoppm', '-scale-to', '1100', '-jpeg', '-jpegopt', 'quality=88',
                     str(PDF), str(ASSETS / 'page')], check=True)
-    css = (ROOT / 'proekt.html').read_text(encoding='utf-8').split('<style>')[1].split('</style>')[0]
-    css += '''
-.hero{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;border-radius:12px;margin:24px 0}
-.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:24px 0}
-.swatches i{display:block;height:56px;border-radius:6px;border:1px solid var(--line)}
-.swatches span{display:block;font-size:14px;margin-top:6px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.view-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.view-card>a img,.view-card details img{display:block;width:100%;height:auto}
-.view-card h3{margin:12px 16px 4px;font-size:18px}.view-card p{margin:0 16px 12px;color:var(--muted);font-size:14px}
-.view-card details{border-top:1px solid var(--line)}.view-card summary{padding:12px 16px;cursor:pointer;font-size:14px}
-.lead{font-size:16px}.small{max-width:90ch}
-@media(max-width:600px){.gallery{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(3,1fr)}}
-'''
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('color_variants', ROOT / 'scripts/build-color-variants.py')
+    variants = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(variants)
+    variants.build_site()
     size = f'{PDF.stat().st_size / 1e6:.1f}'.replace('.', ',')
-    sections = []
-    for group in dict.fromkeys(v['group'] for v in VIEWS):
-        cards = []
-        for num, view in enumerate(VIEWS, 5):
-            if view['group'] != group:
-                continue
-            cards.append(f'''<article class="view-card"><a href="proekt/photoreal-album.pdf#page={num}" target="_blank" rel="noopener"><img src="proekt/realistic/{view['image']}" width="1586" height="992" alt="{escape(view['title'])}: вариант отделки" loading="lazy" decoding="async"></a><h3>{escape(view['title'])}</h3><p>{escape(view['note'])}</p><details><summary>Сравнить с исходной моделью</summary><img src="proekt/realistic/{view['geometryImage']}" width="2560" height="1600" alt="Исходный скриншот: {escape(view['title'])}" loading="lazy" decoding="async"></details></article>''')
-        sections.append(f'<section><h2>{group}</h2><div class="gallery">{"".join(cards)}</div></section>')
-    swatches = ''.join(f'<div><i style="background:{color}"></i><span>{name}</span></div>' for name,color,_ in SWATCHES)
-    (ROOT / 'realistic.html').write_text(f'''<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Фотореалистичные визуализации · квартира 36,73 м²</title>
-<meta name="description" content="11 фотореалистичных видов квартиры в палитре тёплого дуба, грейжа и графита. Альбом PDF на 15 страниц и сравнение с исходной 3D-моделью.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;display=swap"><style>{css}</style></head>
-<body><main><a class="back" href="./">Меню</a><h1>Фотореалистичные визуализации</h1>
-<p class="lead">Ваша квартира в новой палитре: тёплый дуб, грейж, тауп, светлые ткани и графит. 11 видов с разных ракурсов: гостиная, кухня, прихожая, спальня, рабочее место, ванная и вечерний свет.</p>
-<div class="acts"><a class="btn main" href="proekt/photoreal-album.pdf" download="Квартира 36,73 м² - Фотореалистичные визуализации.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="proekt/photoreal-album.pdf" target="_blank" rel="noopener">Открыть PDF · 15 страниц</a><a class="btn alt" href="color-variants.html">Светлый и тёмный варианты</a><a class="btn alt" href="visual.html">Альбом исходной модели</a></div>
-<p class="small">Вариант отделки · ИИ-визуализации по скриншотам вашей модели, в палитре визуального примера. Мелкие детали могут отличаться; размеры и устройство квартиры смотрите в <a href="proekt.html">собственном техническом проекте</a>.</p>
-<img class="hero" src="proekt/realistic/renders/living-entry.jpg" width="1586" height="992" alt="Гостиная в палитре дуба, грейжа и графита">
-<div class="swatches" aria-label="Палитра варианта">{swatches}</div>
-{''.join(sections)}
-<section><h2>Палитра и планировка в альбоме</h2><ul class="pages"><li><a href="proekt/photoreal-album.pdf#page=3" target="_blank" rel="noopener"><img src="proekt/realistic/page-03.jpg" width="1100" height="778" alt="Палитра цветов и материалов" loading="lazy"><span>Цвета и материалы</span></a></li><li><a href="proekt/photoreal-album.pdf#page=4" target="_blank" rel="noopener"><img src="proekt/realistic/page-04.jpg" width="1100" height="778" alt="План квартиры из собственного проекта" loading="lazy"><span>Планировка квартиры</span></a></li></ul></section>
-</main></body></html>''', encoding='utf-8')
     (ASSETS / 'pages.json').write_text(json.dumps([
         {'page':i,'title':t} for i,t in enumerate(['Обложка','Содержание','Цвета и материалы','Планировка квартиры']+[v['title'] for v in VIEWS],1)
     ],ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
