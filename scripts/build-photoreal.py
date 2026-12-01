@@ -164,7 +164,7 @@ def build_site():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;display=swap"><style>{css}</style></head>
 <body><main><a class="back" href="./">Меню</a><h1>Фотореалистичные визуализации</h1>
 <p class="lead">Ваша квартира в новой палитре: тёплый дуб, грейж, тауп, светлые ткани и графит. 11 видов с разных ракурсов: гостиная, кухня, прихожая, спальня, рабочее место, ванная и вечерний свет.</p>
-<div class="acts"><a class="btn main" href="proekt/photoreal-album.pdf" download="Квартира 36,73 м² - Фотореалистичные визуализации.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="proekt/photoreal-album.pdf" target="_blank" rel="noopener">Открыть PDF · 15 страниц</a><a class="btn alt" href="visual.html">Альбом исходной модели</a></div>
+<div class="acts"><a class="btn main" href="proekt/photoreal-album.pdf" download="Квартира 36,73 м² - Фотореалистичные визуализации.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="proekt/photoreal-album.pdf" target="_blank" rel="noopener">Открыть PDF · 15 страниц</a><a class="btn alt" href="color-variants.html">Светлый и тёмный варианты</a><a class="btn alt" href="visual.html">Альбом исходной модели</a></div>
 <p class="small">Вариант отделки · ИИ-визуализации по скриншотам вашей модели, в палитре визуального примера. Мелкие детали могут отличаться; размеры и устройство квартиры смотрите в <a href="proekt.html">собственном техническом проекте</a>.</p>
 <img class="hero" src="proekt/realistic/renders/living-entry.jpg" width="1586" height="992" alt="Гостиная в палитре дуба, грейжа и графита">
 <div class="swatches" aria-label="Палитра варианта">{swatches}</div>

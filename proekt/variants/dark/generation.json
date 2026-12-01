@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-01",
+  "method": "built-in image_gen",
+  "title": "Тёмный вариант",
+  "summary": "Графит, тёмный орех, глубокий тауп и дымчатый камень",
+  "palette": {
+    "title": "Тёмный вариант",
+    "summary": "Графит, тёмный орех, глубокий тауп и дымчатый камень",
+    "common": "DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter.",
+    "living": "Walls medium-dark warm graphite, accent wall deep charcoal mineral plaster. Sofa charcoal woven fabric, cushions deep taupe and warm gray. Floor, coffee table, TV cabinet top and wardrobe fronts smoked dark walnut. TV cabinet fronts charcoal matte. Rug smoky taupe, curtains dark taupe; sheers white translucent. Ceiling light warm-gray for contrast. Bedroom visible through doorway follows same dark scheme.",
+    "kitchen": "Upper/lower kitchen fronts matte warm graphite, side panel and hallway wardrobe smoked dark walnut. Countertop and backsplash dark gray stone with restrained warm light veins. Kitchen floor smoky stone, corridor floor dark walnut. Same refrigerator now graphite/brushed dark-steel exterior; oven/hob black, dishwasher graphite. Faucet and handles black metal. Preserve all exact appliance models, footprints, and open drawer/door positions.",
+    "hall": "Wardrobe and niche back smoked dark walnut, lower niche fronts charcoal and bench dark walnut. Walls warm graphite, entrance door deep warm gray, walnut floor. Black handles and hooks remain visible under warm lighting.",
+    "bed": "Walls warm graphite; headboard accent deep charcoal mineral plaster. Headboard, slats, desk and shelves dark walnut. Bed deep taupe upholstery, bedding smoky warm-gray cotton, charcoal/taupe throw; a restrained ivory pillow accent allowed only if same existing pillow. Bedside cabinet charcoal. Curtains dark taupe, white translucent sheers. Dark walnut floor, existing black mesh chair. Ceiling light warm-gray, not pitch black.",
+    "bath": "Walls medium-dark warm gray stone, floor deep graphite stone. Bathtub apron and toilet installation box dark smoky slate with subtle warm-gray veining, no bright blue-green pattern. Vanity fronts smoked walnut, upper cabinet charcoal, shelves charcoal. Tub, basin and toilet stay white ceramic. Washer same model with graphite-gray enamel exterior. Dark brushed metal hardware. Well-lit bathroom, all surfaces legible.",
+    "swatches": [
+      [
+        "Графит",
+        "#4A4B47",
+        "Стены и фасады"
+      ],
+      [
+        "Тёмный орех",
+        "#614C3A",
+        "Пол и мебель"
+      ],
+      [
+        "Глубокий тауп",
+        "#71665D",
+        "Текстиль"
+      ],
+      [
+        "Угольный",
+        "#30332F",
+        "Акцентные поверхности"
+      ],
+      [
+        "Дымчатый камень",
+        "#555955",
+        "Ванная и столешницы"
+      ],
+      [
+        "Тёплый серый",
+        "#9B948A",
+        "Контрастные детали"
+      ]
+    ]
+  },
+  "views": [
+    {
+      "variant": "dark",
+      "key": "living-entry",
+      "title": "Гостиная. От входа",
+      "group": "Гостиная",
+      "note": "Дневной свет, вид к окну и ТВ",
+      "room": "living",
+      "inputImage": "proekt/realistic/renders/living-entry.jpg",
+      "image": "renders/living-entry.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls medium-dark warm graphite, accent wall deep charcoal mineral plaster. Sofa charcoal woven fabric, cushions deep taupe and warm gray. Floor, coffee table, TV cabinet top and wardrobe fronts smoked dark walnut. TV cabinet fronts charcoal matte. Rug smoky taupe, curtains dark taupe; sheers white translucent. Ceiling light warm-gray for contrast. Bedroom visible through doorway follows same dark scheme. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "living-sofa",
+      "title": "Гостиная. Диванная зона",
+      "group": "Гостиная",
+      "note": "Обратный ракурс, стена за диваном",
+      "room": "living",
+      "inputImage": "proekt/realistic/renders/living-sofa.jpg",
+      "image": "renders/living-sofa.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls medium-dark warm graphite, accent wall deep charcoal mineral plaster. Sofa charcoal woven fabric, cushions deep taupe and warm gray. Floor, coffee table, TV cabinet top and wardrobe fronts smoked dark walnut. TV cabinet fronts charcoal matte. Rug smoky taupe, curtains dark taupe; sheers white translucent. Ceiling light warm-gray for contrast. Bedroom visible through doorway follows same dark scheme. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "kitchen-front",
+      "title": "Кухня. Основной вид",
+      "group": "Кухня",
+      "note": "Фасады, техника и рабочая поверхность",
+      "room": "kitchen",
+      "inputImage": "proekt/realistic/renders/kitchen-front.jpg",
+      "image": "renders/kitchen-front.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Upper/lower kitchen fronts matte warm graphite, side panel and hallway wardrobe smoked dark walnut. Countertop and backsplash dark gray stone with restrained warm light veins. Kitchen floor smoky stone, corridor floor dark walnut. Same refrigerator now graphite/brushed dark-steel exterior; oven/hob black, dishwasher graphite. Faucet and handles black metal. Preserve all exact appliance models, footprints, and open drawer/door positions. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "kitchen-side",
+      "title": "Кухня. Боковой ракурс",
+      "group": "Кухня",
+      "note": "Вид вдоль рабочей поверхности",
+      "room": "kitchen",
+      "inputImage": "proekt/realistic/renders/kitchen-side.jpg",
+      "image": "renders/kitchen-side.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Upper/lower kitchen fronts matte warm graphite, side panel and hallway wardrobe smoked dark walnut. Countertop and backsplash dark gray stone with restrained warm light veins. Kitchen floor smoky stone, corridor floor dark walnut. Same refrigerator now graphite/brushed dark-steel exterior; oven/hob black, dishwasher graphite. Faucet and handles black metal. Preserve all exact appliance models, footprints, and open drawer/door positions. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "hall",
+      "title": "Прихожая",
+      "group": "Прихожая",
+      "note": "Шкаф и открытая ниша у входа",
+      "room": "hall",
+      "inputImage": "proekt/realistic/renders/hall.jpg",
+      "image": "renders/hall.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Wardrobe and niche back smoked dark walnut, lower niche fronts charcoal and bench dark walnut. Walls warm graphite, entrance door deep warm gray, walnut floor. Black handles and hooks remain visible under warm lighting. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "bedroom-window",
+      "title": "Спальня. Вид к окну",
+      "group": "Спальня",
+      "note": "Кровать и реечная перегородка",
+      "room": "bed",
+      "inputImage": "proekt/realistic/renders/bedroom-window.jpg",
+      "image": "renders/bedroom-window.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls warm graphite; headboard accent deep charcoal mineral plaster. Headboard, slats, desk and shelves dark walnut. Bed deep taupe upholstery, bedding smoky warm-gray cotton, charcoal/taupe throw; a restrained ivory pillow accent allowed only if same existing pillow. Bedside cabinet charcoal. Curtains dark taupe, white translucent sheers. Dark walnut floor, existing black mesh chair. Ceiling light warm-gray, not pitch black. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "bedroom-head",
+      "title": "Спальня. Изголовье",
+      "group": "Спальня",
+      "note": "Обратный ракурс кровати",
+      "room": "bed",
+      "inputImage": "proekt/realistic/renders/bedroom-head.jpg",
+      "image": "renders/bedroom-head.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls warm graphite; headboard accent deep charcoal mineral plaster. Headboard, slats, desk and shelves dark walnut. Bed deep taupe upholstery, bedding smoky warm-gray cotton, charcoal/taupe throw; a restrained ivory pillow accent allowed only if same existing pillow. Bedside cabinet charcoal. Curtains dark taupe, white translucent sheers. Dark walnut floor, existing black mesh chair. Ceiling light warm-gray, not pitch black. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "desk",
+      "title": "Рабочее место",
+      "group": "Спальня",
+      "note": "Стол у окна, кресло и полки",
+      "room": "bed",
+      "inputImage": "proekt/realistic/renders/desk.jpg",
+      "image": "renders/desk.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls warm graphite; headboard accent deep charcoal mineral plaster. Headboard, slats, desk and shelves dark walnut. Bed deep taupe upholstery, bedding smoky warm-gray cotton, charcoal/taupe throw; a restrained ivory pillow accent allowed only if same existing pillow. Bedside cabinet charcoal. Curtains dark taupe, white translucent sheers. Dark walnut floor, existing black mesh chair. Ceiling light warm-gray, not pitch black. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "bath-main",
+      "title": "Ванная. Основной вид",
+      "group": "Ванная",
+      "note": "Ванна, умывальник и хранение",
+      "room": "bath",
+      "inputImage": "proekt/realistic/renders/bath-main.jpg",
+      "image": "renders/bath-main.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls medium-dark warm gray stone, floor deep graphite stone. Bathtub apron and toilet installation box dark smoky slate with subtle warm-gray veining, no bright blue-green pattern. Vanity fronts smoked walnut, upper cabinet charcoal, shelves charcoal. Tub, basin and toilet stay white ceramic. Washer same model with graphite-gray enamel exterior. Dark brushed metal hardware. Well-lit bathroom, all surfaces legible. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "bath-reverse",
+      "title": "Ванная. Обратный ракурс",
+      "group": "Ванная",
+      "note": "Вид к двери и стиральной машине",
+      "room": "bath",
+      "inputImage": "proekt/realistic/renders/bath-reverse.jpg",
+      "image": "renders/bath-reverse.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls medium-dark warm gray stone, floor deep graphite stone. Bathtub apron and toilet installation box dark smoky slate with subtle warm-gray veining, no bright blue-green pattern. Vanity fronts smoked walnut, upper cabinet charcoal, shelves charcoal. Tub, basin and toilet stay white ceramic. Washer same model with graphite-gray enamel exterior. Dark brushed metal hardware. Well-lit bathroom, all surfaces legible. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "dark",
+      "key": "living-evening",
+      "title": "Гостиная вечером",
+      "group": "Вечерний свет",
+      "note": "Подсветка штор и телевизора",
+      "room": "living",
+      "inputImage": "proekt/realistic/renders/living-evening.jpg",
+      "image": "renders/living-evening.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls medium-dark warm graphite, accent wall deep charcoal mineral plaster. Sofa charcoal woven fabric, cushions deep taupe and warm gray. Floor, coffee table, TV cabinet top and wardrobe fronts smoked dark walnut. TV cabinet fronts charcoal matte. Rug smoky taupe, curtains dark taupe; sheers white translucent. Ceiling light warm-gray for contrast. Bedroom visible through doorway follows same dark scheme. Keep evening outside, ceiling main light off and warm curtain/TV accent lighting; do not turn it into daytime. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    }
+  ]
+}

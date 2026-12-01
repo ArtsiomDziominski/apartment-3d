@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-01",
+  "method": "built-in image_gen",
+  "title": "Светлый вариант",
+  "summary": "Молочный, песочный, светлый дуб и мягкий грейж",
+  "palette": {
+    "title": "Светлый вариант",
+    "summary": "Молочный, песочный, светлый дуб и мягкий грейж",
+    "common": "LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white.",
+    "living": "All walls warm off-white or pale mineral greige, no dark accent wall. Sofa ivory linen, cushions light sand. Floor, coffee table, TV cabinet top and wardrobe fronts pale white oak. TV cabinet fronts soft warm white. Rug cream. Curtains light linen beige; sheers white. Visible bedroom follows same light scheme.",
+    "kitchen": "Kitchen upper and lower cabinet fronts matte warm ivory, pale oak side panel and hallway wardrobe. Countertop and backsplash light ivory stone with subtle beige veins. Floor light stone in kitchen and pale oak in corridor. Refrigerator and dishwasher remain white, oven/hob black, faucet brushed nickel. Existing open drawer/door preserved.",
+    "hall": "Wardrobe, niche back and bench pale white oak; lower niche cabinet warm white, entrance door pale warm-gray. Pale oak floor, warm off-white walls. Keep black handles and hooks.",
+    "bed": "Walls warm off-white; previously dark headboard accent becomes very light warm-gray plaster. Pale oak headboard, slats, desk and shelves. Bed ivory upholstery, bedding white cotton, throw sand linen. Bedside cabinet warm white, black mesh chair unchanged. Curtains natural light linen; sheers white. Pale oak floor.",
+    "bath": "Walls ivory limestone, floor pale greige stone. Replace blue-green and dark stone on bathtub apron and toilet box with light cream stone with subtle beige-gray veining. Vanity and upper cabinet fronts matte warm ivory, shelves light sand. White bathtub, basin, toilet and washer. Faucets and hardware brushed nickel or original dark accents, no green stone.",
+    "swatches": [
+      [
+        "Молочный",
+        "#F1EEE6",
+        "Стены и фасады"
+      ],
+      [
+        "Песочный",
+        "#D5C6AE",
+        "Текстиль"
+      ],
+      [
+        "Светлый дуб",
+        "#CDBA98",
+        "Пол и мебель"
+      ],
+      [
+        "Мягкий грейж",
+        "#C8C3B9",
+        "Минеральные поверхности"
+      ],
+      [
+        "Светлый камень",
+        "#E1DCD1",
+        "Ванная и столешницы"
+      ],
+      [
+        "Чёрный акцент",
+        "#343632",
+        "Ручки и тонкие детали"
+      ]
+    ]
+  },
+  "views": [
+    {
+      "variant": "light",
+      "key": "living-entry",
+      "title": "Гостиная. От входа",
+      "group": "Гостиная",
+      "note": "Дневной свет, вид к окну и ТВ",
+      "room": "living",
+      "inputImage": "proekt/realistic/renders/living-entry.jpg",
+      "image": "renders/living-entry.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. All walls warm off-white or pale mineral greige, no dark accent wall. Sofa ivory linen, cushions light sand. Floor, coffee table, TV cabinet top and wardrobe fronts pale white oak. TV cabinet fronts soft warm white. Rug cream. Curtains light linen beige; sheers white. Visible bedroom follows same light scheme. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "living-sofa",
+      "title": "Гостиная. Диванная зона",
+      "group": "Гостиная",
+      "note": "Обратный ракурс, стена за диваном",
+      "room": "living",
+      "inputImage": "proekt/realistic/renders/living-sofa.jpg",
+      "image": "renders/living-sofa.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. All walls warm off-white or pale mineral greige, no dark accent wall. Sofa ivory linen, cushions light sand. Floor, coffee table, TV cabinet top and wardrobe fronts pale white oak. TV cabinet fronts soft warm white. Rug cream. Curtains light linen beige; sheers white. Visible bedroom follows same light scheme. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "kitchen-front",
+      "title": "Кухня. Основной вид",
+      "group": "Кухня",
+      "note": "Фасады, техника и рабочая поверхность",
+      "room": "kitchen",
+      "inputImage": "proekt/realistic/renders/kitchen-front.jpg",
+      "image": "renders/kitchen-front.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Kitchen upper and lower cabinet fronts matte warm ivory, pale oak side panel and hallway wardrobe. Countertop and backsplash light ivory stone with subtle beige veins. Floor light stone in kitchen and pale oak in corridor. Refrigerator and dishwasher remain white, oven/hob black, faucet brushed nickel. Existing open drawer/door preserved. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "kitchen-side",
+      "title": "Кухня. Боковой ракурс",
+      "group": "Кухня",
+      "note": "Вид вдоль рабочей поверхности",
+      "room": "kitchen",
+      "inputImage": "proekt/realistic/renders/kitchen-side.jpg",
+      "image": "renders/kitchen-side.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Kitchen upper and lower cabinet fronts matte warm ivory, pale oak side panel and hallway wardrobe. Countertop and backsplash light ivory stone with subtle beige veins. Floor light stone in kitchen and pale oak in corridor. Refrigerator and dishwasher remain white, oven/hob black, faucet brushed nickel. Existing open drawer/door preserved. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "hall",
+      "title": "Прихожая",
+      "group": "Прихожая",
+      "note": "Шкаф и открытая ниша у входа",
+      "room": "hall",
+      "inputImage": "proekt/realistic/renders/hall.jpg",
+      "image": "renders/hall.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Wardrobe, niche back and bench pale white oak; lower niche cabinet warm white, entrance door pale warm-gray. Pale oak floor, warm off-white walls. Keep black handles and hooks. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "bedroom-window",
+      "title": "Спальня. Вид к окну",
+      "group": "Спальня",
+      "note": "Кровать и реечная перегородка",
+      "room": "bed",
+      "inputImage": "proekt/realistic/renders/bedroom-window.jpg",
+      "image": "renders/bedroom-window.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Walls warm off-white; previously dark headboard accent becomes very light warm-gray plaster. Pale oak headboard, slats, desk and shelves. Bed ivory upholstery, bedding white cotton, throw sand linen. Bedside cabinet warm white, black mesh chair unchanged. Curtains natural light linen; sheers white. Pale oak floor. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "bedroom-head",
+      "title": "Спальня. Изголовье",
+      "group": "Спальня",
+      "note": "Обратный ракурс кровати",
+      "room": "bed",
+      "inputImage": "proekt/realistic/renders/bedroom-head.jpg",
+      "image": "renders/bedroom-head.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Walls warm off-white; previously dark headboard accent becomes very light warm-gray plaster. Pale oak headboard, slats, desk and shelves. Bed ivory upholstery, bedding white cotton, throw sand linen. Bedside cabinet warm white, black mesh chair unchanged. Curtains natural light linen; sheers white. Pale oak floor. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "desk",
+      "title": "Рабочее место",
+      "group": "Спальня",
+      "note": "Стол у окна, кресло и полки",
+      "room": "bed",
+      "inputImage": "proekt/realistic/renders/desk.jpg",
+      "image": "renders/desk.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Walls warm off-white; previously dark headboard accent becomes very light warm-gray plaster. Pale oak headboard, slats, desk and shelves. Bed ivory upholstery, bedding white cotton, throw sand linen. Bedside cabinet warm white, black mesh chair unchanged. Curtains natural light linen; sheers white. Pale oak floor. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "bath-main",
+      "title": "Ванная. Основной вид",
+      "group": "Ванная",
+      "note": "Ванна, умывальник и хранение",
+      "room": "bath",
+      "inputImage": "proekt/realistic/renders/bath-main.jpg",
+      "image": "renders/bath-main.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Walls ivory limestone, floor pale greige stone. Replace blue-green and dark stone on bathtub apron and toilet box with light cream stone with subtle beige-gray veining. Vanity and upper cabinet fronts matte warm ivory, shelves light sand. White bathtub, basin, toilet and washer. Faucets and hardware brushed nickel or original dark accents, no green stone. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "bath-reverse",
+      "title": "Ванная. Обратный ракурс",
+      "group": "Ванная",
+      "note": "Вид к двери и стиральной машине",
+      "room": "bath",
+      "inputImage": "proekt/realistic/renders/bath-reverse.jpg",
+      "image": "renders/bath-reverse.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Walls ivory limestone, floor pale greige stone. Replace blue-green and dark stone on bathtub apron and toilet box with light cream stone with subtle beige-gray veining. Vanity and upper cabinet fronts matte warm ivory, shelves light sand. White bathtub, basin, toilet and washer. Faucets and hardware brushed nickel or original dark accents, no green stone. Keep original daytime/indoor lighting and natural exposure, avoid blown whites or crushed blacks. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    },
+    {
+      "variant": "light",
+      "key": "living-evening",
+      "title": "Гостиная вечером",
+      "group": "Вечерний свет",
+      "note": "Подсветка штор и телевизора",
+      "room": "living",
+      "inputImage": "proekt/realistic/renders/living-evening.jpg",
+      "image": "renders/living-evening.jpg",
+      "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. All walls warm off-white or pale mineral greige, no dark accent wall. Sofa ivory linen, cushions light sand. Floor, coffee table, TV cabinet top and wardrobe fronts pale white oak. TV cabinet fronts soft warm white. Rug cream. Curtains light linen beige; sheers white. Visible bedroom follows same light scheme. Keep evening outside, ceiling main light off and warm curtain/TV accent lighting; do not turn it into daytime. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
+    }
+  ]
+}
