@@ -62,7 +62,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <h1>План квартиры</h1>
   <p class="view" id="sub">36,73 м² · вид сверху, стены срезаны на 1,2 м</p>
   <p class="hint" id="hint"></p>
-  <p class="hint" id="units">Стены — в мм; мебель и проходы (оранжевым) — в см.</p>
+  <p class="hint" id="units">Стены — в мм; мебель и проходы (оранжевым) — в см. Тёмные стены — существующие, терракотовые — новые (перегородка спальни и стенка 5 см у двери ванной); красный пунктир — снесённые 5 см стены: проём ванной сдвинут к кухне.</p>
 </header>
 <nav class="dock" aria-label="Управление планом">
   <div class="scale" id="scale" aria-hidden="true"><i id="scaleBar"></i><span id="scaleTxt">1 м</span></div>
@@ -214,7 +214,7 @@ wallSeg(3.447,2.802,4.013,3.368,0.12,2.05,CEIL,true);
 wall(4.08,4.365,3.44,3.56,0,CEIL,true);
 wall(4.365,6.58,3.435,3.565,0,CEIL,false);
 wall(4.365,4.495,4.425,5.5,0,CEIL,false);
-wall(4.365,4.495,3.565,3.615,0,2.05,false);wall(4.365,4.495,3.565,4.425,2.05,CEIL,false);
+wall(4.365,4.495,3.565,3.615,0,2.05,true);   // new 5 cm stub: the doorway shifted toward the kitchenwall(4.365,4.495,3.565,4.425,2.05,CEIL,false);
 // stretch ceiling, white satin film (casts the shadow that keeps daylight to the windows)
 box(-0.2,6.78,CEIL,CEIL+0.1,-0.4,5.75,mat.ceil,{p:groups.ceil});
 
@@ -264,11 +264,12 @@ function makeDoor(key,hx,hz,aClosed,aOpen,len,lm=mat.door){const g=new THREE.Gro
  makeDoor('bed',A[0]+u[0]*0.035+n[0]*0.03,A[1]+u[1]*0.035+n[1]*0.03,Math.PI/4,-Math.PI/4,0.77);
  [A,B].forEach(([px,pz],i)=>{const s=i?-1:1;const cx=px+u[0]*0.02*s,cz=pz+u[1]*0.02*s;seg(cx-n[0]*0.065,cz-n[1]*0.065,cx+n[0]*0.065,cz+n[1]*0.065,0.04,0,2.05,mat.door);});
  seg(A[0],A[1],B[0],B[1],0.13,2.0,2.05,mat.door);}
-// bathroom door: concealed frame, no casings — only a 5 cm wall stub between the opening and the bedroom wall. Reverse opening: inward,
-// to the wall shared with the bedroom; the leaf is flush with the kitchen face of the wall and painted with it, concealed hinges
-makeDoor('bath',4.385,3.637,Math.PI/2,0,0.775,mat.wall);   // opening 3615..4425 (810), leaf 775
-box(4.365,4.495,0,2.003,3.615,3.635,mat.wall);box(4.365,4.495,0,2.003,4.414,4.425,mat.wall);box(4.365,4.495,2.003,2.05,3.615,4.425,mat.wall);
-box(4.402,4.495,0,2.003,3.583,3.586,M('#b9b4ad',0.6),{cast:false});
+// bathroom door: a regular door with a frame and casings, like the bedroom one. Opening 810×2050 (z 3.615..4.425), 5 cm stub to the
+// bedroom wall; frame jambs 30 mm, leaf 700×2000 opening inward to the bedroom wall, hinge on the bath side;
+// casings 60×10 on both faces, 10 mm over the jambs — the north one fits the stub up to the corner
+makeDoor('bath',4.47,3.67,Math.PI/2,0,0.7);   // leaf 700
+box(4.365,4.495,0,2.033,3.637,3.667,mat.door);box(4.365,4.495,0,2.033,4.373,4.403,mat.door);box(4.365,4.495,2.003,2.033,3.667,4.373,mat.door);
+[[4.355,4.365],[4.5,4.51]].forEach(([a,b])=>{box(a,b,0,2.083,3.597,3.657,mat.door);box(a,b,0,2.083,4.383,4.443,mat.door);box(a,b,2.023,2.083,3.657,4.383,mat.door);});
 // entrance door (opens outward, closed)
 box(0.66,1.56,0,2.05,5.47,5.5,mat.doorEnt);box(0.6,0.66,0,2.1,5.46,5.5,mat.door);box(1.56,1.62,0,2.1,5.46,5.5,mat.door);box(0.6,1.62,2.05,2.1,5.46,5.5,mat.door);
 box(0.72,0.84,1.0,1.02,5.44,5.47,mat.chrome);cyl(1.11,1.55,5.468,0.012,0.006,mat.chrome,{rx:Math.PI/2});
@@ -897,6 +898,11 @@ const TS=TOPC+0.001;
 [0.24,0.62,1.0,1.5].forEach(z=>box(3.39,4.01,TS,TS+0.003,z-0.006,z+0.006,seam,{cast:false}));
 function arc(cx,cz,r,a0,a1){const pts=[];for(let i=0;i<=48;i++){const a=a0+(a1-a0)*i/48;pts.push(new THREE.Vector3(cx+Math.cos(a)*r,0.02,cz+Math.sin(a)*r));}
   const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),dashM);l.computeLineDistances();S.add(l);}
+// demolished: 5 cm cut from the existing bathroom wall for the shifted doorway, red dashed outline on the floor
+{const dm=new THREE.LineDashedMaterial({color:new THREE.Color('#c0392b').convertSRGBToLinear(),dashSize:0.025,gapSize:0.015,toneMapped:false});
+ plane(4.365,4.495,4.375,4.425,0.012,flat('#f6d5cc'));
+ const pts=[[4.365,4.375],[4.495,4.375],[4.495,4.425],[4.365,4.425],[4.365,4.375]].map(([x,z])=>new THREE.Vector3(x,0.02,z));
+ const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),dm);l.computeLineDistances();S.add(l);}
 // room doors: leaf drawn at the cut, swing as a dashed arc
 for(const k in doors){const d=doors[k];setDoor(k,1);
   const m=new THREE.Mesh(new THREE.BoxGeometry(d.len,0.008,0.04),ink);m.position.set(d.len/2,YS,0);d.g.add(m);
