@@ -669,21 +669,21 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
 // ---------- bathroom
 {const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
  tw(4.495,6.58,3.565,3.57,2.085);tw(6.575,6.58,3.565,5.5,1.935);tw(4.495,6.58,5.495,5.5,2.085);tw(4.495,4.5,4.375,5.5,1.125);}
-// wall-hung toilet on a concealed frame; the frame box runs up to the ceiling across the whole wall from the door wall to the vanity:
-// tiled box to 1.2 with the flush plate, above it an open niche 1.2-2.35 with the water towel warmer, a top panel with the exhaust fan
+// wall-hung toilet on a concealed frame: a tiled frame box to 1.2 with the flush plate across the whole wall from the door wall to the vanity;
+// above it the tiled wall with the water towel warmer
 {const X1=4.495,X2=5.25,Z1=5.25,Z2=5.5,XM=(X1+X2)/2,tm=mat.wallTile.clone(),P={p:groups.hung},C=mat.upperC,t=0.018;
  tm.map=rep(wallTileT,(X2-X1)/0.3,1.2/0.6);tm.clippingPlanes=[clip];box(X1,X2,0,1.19,Z1,Z2,tm);box(X1,X2,1.19,1.2,Z1-0.01,Z2,M('#f4f2ee',0.45));
  box(XM-0.11,XM+0.11,0.95,1.1,Z1-0.006,Z1,M('#eceae6',0.3));box(XM-0.095,XM-0.005,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);box(XM+0.005,XM+0.095,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);
  cyl(4.6,1.255,5.37,0.055,0.1,M('#f6f4ef',0.9));cyl(4.73,1.255,5.37,0.055,0.1,M('#f6f4ef',0.9));cyl(5.1,1.27,5.38,0.035,0.14,M('#cfd8d6',0.3));
- // water towel warmer in the niche: chrome ladder 500×800 from 1.5 to 2.3 on the back wall, 7 cm off it; side connection into the side wall
- // in the corner at 1.55 and 2.25 (700 apart), a towel on it
+ // water towel warmer over the box: chrome ladder 500×800 from 1.5 to 2.3 on the back wall, 7 cm off it; side connection into the side wall
+ // in the corner at 1.55 and 2.25 (700 apart); two hooks on each upright, a towel on the bars
  {const ch=mat.chrome,zt=5.43,xa=4.58,xb=5.05,PI=Math.PI;
   [xa,xb].forEach(x=>cyl(x,1.9,zt,0.0125,0.8,ch,P));
   for(let y=1.56;y<2.25;y+=0.085)cyl((xa+xb)/2,y,zt,0.008,xb-xa,ch,{rz:PI/2,seg:8,...P});
   [1.6,2.2].forEach(y=>cyl(xb,y,5.4625,0.006,0.065,ch,{rx:PI/2,...P}));
   [1.55,2.25].forEach(y=>{cyl((X1+xa)/2,y,zt,0.0125,xa-X1,ch,{rz:PI/2,...P});cyl(X1+0.002,y,zt,0.022,0.004,ch,{rz:PI/2,...P});});
-  box(4.68,4.95,1.86,2.1,zt-0.014,zt+0.014,M('#cfd8d6',0.95),P);}
- box(X1,X2,2.352,CEIL,Z1-0.018,Z2,mat.upper,P);
+  box(4.68,4.95,1.86,2.1,zt-0.014,zt+0.014,M('#cfd8d6',0.95),P);
+  [xa,xb].forEach(x=>[1.72,2.08].forEach(y=>{cyl(x,y,zt-0.03,0.004,0.045,ch,{rx:PI/2,...P});cyl(x,y+0.014,zt-0.052,0.004,0.03,ch,P);}));}
  box(4.69,5.05,0.2,0.4,4.98,Z1,mat.ceramic);cyl(4.87,0.3,4.94,0.13,0.2,mat.ceramic,{rt:0.19,sz:1.2});cyl(4.87,0.415,4.94,0.19,0.03,mat.ceramic,{sz:1.237});
  block(X1,X2,Z1,Z2);block(4.68,5.06,4.71,Z1);}
 // wall-hung vanity under the sink: two drawers
@@ -732,12 +732,13 @@ lampHit(cyl(5.74,1.1,5.4835,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:fals
  box(6.3,6.52,1.3,1.42,3.595,3.765,M('#b89b78',0.9));
  box(5.95,6.5,0.95,1.06,3.595,3.765,M('#f3efe8',0.95));
  [6.05,6.3].forEach(x=>cyl(x,1.71,3.685,0.05,0.12,M('#dfe7e8',0.3)));}
-// exhaust fan on the top panel of the toilet frame box: right key of Вк3 by the door, cable output В3 in the wall behind the box, duct inside the box; a green dot shows it runs
-{const F=M('#f4f3f0',0.35),G=M('#d6d5d1',0.5),P={p:groups.hung,cast:false},x=4.87,y=2.52,z=5.232,
-   info='В3 · вытяжной вентилятор Ø100 на панели короба над полотенцесушителем, центр на 252 см — правая клавиша Вк3 у двери',mk=o=>{o.userData.sock=info;return o;};
- mk(box(x-0.08,x+0.08,y-0.08,y+0.08,z-0.012,z,F,P));
- for(let i=-3;i<=3;i++)mk(box(x-0.058,x+0.058,y+i*0.018-0.003,y+i*0.018+0.003,z-0.016,z-0.012,G,P));
- mk(cyl(x+0.066,y-0.066,z-0.0125,0.0035,0.002,lampMat('fan',M('#8fd19e',0.4,0,{emissive:'#39d46a',emissiveIntensity:1.4})),{rx:Math.PI/2,...P}));}
+// exhaust fan in the corner on the kitchen wall, over the towel warmer: right key of Вк3 by the door, cable output В3 behind it;
+// the duct goes through the wall into the kitchen top cabinets and with the hood duct to the vent shaft; a green dot shows it runs
+{const F=M('#f4f3f0',0.35),G=M('#d6d5d1',0.5),P={p:groups.hung,cast:false},x=4.495,y=2.52,z=5.35,
+   info='В3 · вытяжной вентилятор Ø100 в углу на стене у кухни, центр на 252 см — правая клавиша Вк3 у двери; воздуховод через стену в верхние шкафы кухни к вентканалу',mk=o=>{o.userData.sock=info;return o;};
+ mk(box(x,x+0.012,y-0.08,y+0.08,z-0.08,z+0.08,F,P));
+ for(let i=-3;i<=3;i++)mk(box(x+0.012,x+0.016,y+i*0.018-0.003,y+i*0.018+0.003,z-0.058,z+0.058,G,P));
+ mk(cyl(x+0.0125,y-0.066,z+0.066,0.0035,0.002,lampMat('fan',M('#8fd19e',0.4,0,{emissive:'#39d46a',emissiveIntensity:1.4})),{rz:Math.PI/2,...P}));}
 
 // ---------- ceiling lights (hidden with the ceiling in the overview)
 const disk=(x,z,r,k)=>cyl(x,CEIL-0.02,z,r,0.035,lampMat(k,mat.bulb),{p:groups.ceil,cast:false});
@@ -832,7 +833,7 @@ const SOCK=[
  ['С5',5.16,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны тумбы: зарядка телефона'],['С6',6.4,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны стены: зарядка телефона'],
  ['С7',5.16,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны тумбы, выключатель на самом бра'],['С8',6.4,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны стены, выключатель на самом бра'],
  ['С3',6.58,0.6,-1,0,0.3,4,0,0,'под столом, у ног: монитор, ноутбук, лампа, зарядка'],['С4',4.48,3.435,0,-1,0.3,1,0,0,'у двери: пылесос, утюг'],
- ['В1',5.28,3.57,0,1,1.0,1,0,1,'стиральная машина'],['В2',5.25,5.4,1,0,1.15,1,0,1,'на боковой стенке короба у зеркала: фен, бритва']];
+ ['В1',5.28,3.57,0,1,0.3,1,0,1,'стиральная машина: за её левым углом, внизу'],['В2',5.25,5.4,1,0,1.15,1,0,1,'на боковой стенке короба у зеркала: фен, бритва']];
 {const sm={plate:M('#f7f5f1',0.35),face:M('#e6e3dd',0.45),hole:M('#2e2c2a',0.7),pin:M('#c9cdd0',0.3,0.8),
    lid:new THREE.MeshStandardMaterial({color:'#eef3f5',roughness:0.1,transparent:true,opacity:0.45,depthWrite:false})},cg=new THREE.CylinderGeometry(1,1,1,28);
  const few=n=>n===1?'розетка':'розетки';
