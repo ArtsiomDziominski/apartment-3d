@@ -214,7 +214,7 @@ wallSeg(3.447,2.802,4.013,3.368,0.12,2.05,CEIL,true);
 wall(4.08,4.365,3.44,3.56,0,CEIL,true);
 wall(4.365,6.58,3.435,3.565,0,CEIL,false);
 wall(4.365,4.495,4.425,5.5,0,CEIL,false);
-wall(4.365,4.495,3.565,4.425,2.05,CEIL,false);
+wall(4.365,4.495,3.565,3.615,0,2.05,false);wall(4.365,4.495,3.565,4.425,2.05,CEIL,false);
 // stretch ceiling, white satin film (casts the shadow that keeps daylight to the windows)
 box(-0.2,6.78,CEIL,CEIL+0.1,-0.4,5.75,mat.ceil,{p:groups.ceil});
 
@@ -264,10 +264,10 @@ function makeDoor(key,hx,hz,aClosed,aOpen,len,lm=mat.door){const g=new THREE.Gro
  makeDoor('bed',A[0]+u[0]*0.035+n[0]*0.03,A[1]+u[1]*0.035+n[1]*0.03,Math.PI/4,-Math.PI/4,0.77);
  [A,B].forEach(([px,pz],i)=>{const s=i?-1:1;const cx=px+u[0]*0.02*s,cz=pz+u[1]*0.02*s;seg(cx-n[0]*0.065,cz-n[1]*0.065,cx+n[0]*0.065,cz+n[1]*0.065,0.04,0,2.05,mat.door);});
  seg(A[0],A[1],B[0],B[1],0.13,2.0,2.05,mat.door);}
-// bathroom door: concealed frame, no casings — the bedroom-wall stub stands right against the opening. Reverse opening: inward,
+// bathroom door: concealed frame, no casings — only a 5 cm wall stub between the opening and the bedroom wall. Reverse opening: inward,
 // to the wall shared with the bedroom; the leaf is flush with the kitchen face of the wall and painted with it, concealed hinges
-makeDoor('bath',4.385,3.587,Math.PI/2,0,0.8,mat.wall);   // opening 860, leaf 800
-box(4.365,4.495,0,2.003,3.565,3.585,mat.wall);box(4.365,4.495,0,2.003,4.414,4.425,mat.wall);box(4.365,4.495,2.003,2.05,3.565,4.425,mat.wall);
+makeDoor('bath',4.385,3.637,Math.PI/2,0,0.775,mat.wall);   // opening 3615..4425 (810), leaf 775
+box(4.365,4.495,0,2.003,3.615,3.635,mat.wall);box(4.365,4.495,0,2.003,4.414,4.425,mat.wall);box(4.365,4.495,2.003,2.05,3.615,4.425,mat.wall);
 box(4.402,4.495,0,2.003,3.583,3.586,M('#b9b4ad',0.6),{cast:false});
 // entrance door (opens outward, closed)
 box(0.66,1.56,0,2.05,5.47,5.5,mat.doorEnt);box(0.6,0.66,0,2.1,5.46,5.5,mat.door);box(1.56,1.62,0,2.1,5.46,5.5,mat.door);box(0.6,1.62,2.05,2.1,5.46,5.5,mat.door);
@@ -668,7 +668,7 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
 
 // ---------- bathroom
 {const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
- tw(4.495,6.58,3.565,3.57,2.085);tw(6.575,6.58,3.565,5.5,1.935);tw(4.495,6.58,5.495,5.5,2.085);tw(4.495,4.5,4.425,5.5,1.075);}
+ tw(4.495,6.58,3.565,3.57,2.085);tw(6.575,6.58,3.565,5.5,1.935);tw(4.495,6.58,5.495,5.5,2.085);tw(4.495,4.5,4.425,5.5,1.075);tw(4.495,4.5,3.565,3.615,0.05);}
 // wall-hung toilet on a concealed frame: a tiled frame box to 1.2 with the flush plate across the whole wall from the door wall to the vanity;
 // above it the tiled wall with the water towel warmer
 {const X1=4.495,X2=5.25,Z1=5.25,Z2=5.5,XM=(X1+X2)/2,tm=mat.wallTile.clone(),P={p:groups.hung},C=mat.upperC,t=0.018;
@@ -1002,7 +1002,7 @@ function drawOverlay(){const svg=$('dims');svg.textContent='';const placed=[];
     [0,6.58].forEach(x=>ext(g,x,-0.45,x,-2.82));[1.2,2.0,2.8,4.33,5.93].forEach(x=>ext(g,x,-0.45,x,-2.02));[3.27,3.39].forEach(x=>ext(g,x,-1.7,x,-2.42));
     chain(g,true,-1.93,[0,1.2,2.0,2.8,3.27,3.39,4.33,5.93,6.58],'a');chain(g,true,-2.33,[0,3.27,3.39,6.58],'a');chain(g,true,-2.73,[0,6.58],'a');
     // door openings: bedroom (on the 45° partition, offset into the living room) and bathroom (from the bedroom wall)
-    adim(g,3.447,2.802,4.013,3.368,0.28,'800');dim(g,4.6,3.565,4.6,4.425,'860','r');
+    adim(g,3.447,2.802,4.013,3.368,0.28,'800');dim(g,4.6,3.615,4.6,4.425,'810','r');
     [0,5.5].forEach(z=>ext(g,6.83,z,7.5,z));[3.435,3.565].forEach(z=>ext(g,6.83,z,7.07,z));
     chain(g,false,7.0,[0,3.435,3.565,5.5],'r');chain(g,false,7.4,[0,5.5],'r');
     [0,0.6,1.62,4.365,4.495,6.58].forEach(x=>ext(g,x,5.8,x,7.02));chain(g,true,6.95,[0,0.6,1.62,4.365,4.495,6.58],'b');
