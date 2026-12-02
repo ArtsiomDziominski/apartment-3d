@@ -670,14 +670,19 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
 {const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
  tw(4.495,6.58,3.565,3.57,2.085);tw(6.575,6.58,3.565,5.5,1.935);tw(4.495,6.58,5.495,5.5,2.085);tw(4.495,4.5,4.375,5.5,1.125);}
 // wall-hung toilet on a concealed frame; the frame box runs up to the ceiling across the whole wall from the door wall to the vanity:
-// tiled box to 1.2 with the flush plate, an open shelf 1.2-1.45, a storage cabinet with two doors 1.45-2.35, a top panel with the exhaust fan
+// tiled box to 1.2 with the flush plate, above it an open niche 1.2-2.35 with the water towel warmer, a top panel with the exhaust fan
 {const X1=4.495,X2=5.25,Z1=5.25,Z2=5.5,XM=(X1+X2)/2,tm=mat.wallTile.clone(),P={p:groups.hung},C=mat.upperC,t=0.018;
  tm.map=rep(wallTileT,(X2-X1)/0.3,1.2/0.6);tm.clippingPlanes=[clip];box(X1,X2,0,1.19,Z1,Z2,tm);box(X1,X2,1.19,1.2,Z1-0.01,Z2,M('#f4f2ee',0.45));
  box(XM-0.11,XM+0.11,0.95,1.1,Z1-0.006,Z1,M('#eceae6',0.3));box(XM-0.095,XM-0.005,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);box(XM+0.005,XM+0.095,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);
  cyl(4.6,1.255,5.37,0.055,0.1,M('#f6f4ef',0.9));cyl(4.73,1.255,5.37,0.055,0.1,M('#f6f4ef',0.9));cyl(5.1,1.27,5.38,0.035,0.14,M('#cfd8d6',0.3));
- box(X1,X1+t,1.45,2.35,Z1,Z2,C,P);box(X2-t,X2,1.45,2.35,Z1,Z2,C,P);box(X1,X2,1.45,1.45+t,Z1,Z2,C,P);box(X1,X2,2.35-t,2.35,Z1,Z2,C,P);box(X1+t,X2-t,1.9,1.9+t,Z1+0.01,Z2,C,P);
- [[4.6,1.468,0.12,'#e6dccf'],[4.78,1.468,0.16,'#c9d6d6'],[5.0,1.468,0.1,'#f0ece6'],[4.65,1.918,0.14,'#dfe7e8'],[4.95,1.918,0.12,'#e9d9c4']].forEach(([x,y,h,c])=>cyl(x,y+h/2,5.38,0.045,h,M(c,0.5),P));
- sdoor('wc0',X1,XM,1.45,2.35,Z1,false);sdoor('wc1',XM,X2,1.45,2.35,Z1,true);
+ // water towel warmer in the niche: chrome ladder 500×800 from 1.5 to 2.3 on the back wall, 7 cm off it; side connection into the side wall
+ // in the corner at 1.55 and 2.25 (700 apart), a towel on it
+ {const ch=mat.chrome,zt=5.43,xa=4.58,xb=5.05,PI=Math.PI;
+  [xa,xb].forEach(x=>cyl(x,1.9,zt,0.0125,0.8,ch,P));
+  for(let y=1.56;y<2.25;y+=0.085)cyl((xa+xb)/2,y,zt,0.008,xb-xa,ch,{rz:PI/2,seg:8,...P});
+  [1.6,2.2].forEach(y=>cyl(xb,y,5.4625,0.006,0.065,ch,{rx:PI/2,...P}));
+  [1.55,2.25].forEach(y=>{cyl((X1+xa)/2,y,zt,0.0125,xa-X1,ch,{rz:PI/2,...P});cyl(X1+0.002,y,zt,0.022,0.004,ch,{rz:PI/2,...P});});
+  box(4.68,4.95,1.86,2.1,zt-0.014,zt+0.014,M('#cfd8d6',0.95),P);}
  box(X1,X2,2.352,CEIL,Z1-0.018,Z2,mat.upper,P);
  box(4.69,5.05,0.2,0.4,4.98,Z1,mat.ceramic);cyl(4.87,0.3,4.94,0.13,0.2,mat.ceramic,{rt:0.19,sz:1.2});cyl(4.87,0.415,4.94,0.19,0.03,mat.ceramic,{sz:1.237});
  block(X1,X2,Z1,Z2);block(4.68,5.06,4.71,Z1);}
@@ -727,14 +732,9 @@ lampHit(cyl(5.74,1.1,5.4835,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:fals
  box(6.3,6.52,1.3,1.42,3.595,3.765,M('#b89b78',0.9));
  box(5.95,6.5,0.95,1.06,3.595,3.765,M('#f3efe8',0.95));
  [6.05,6.3].forEach(x=>cyl(x,1.71,3.685,0.05,0.12,M('#dfe7e8',0.3)));}
-// towel rail heated by hot water (no electrics): two pipe stubs into the wall
-cyl(4.52,1.22,4.48,0.012,0.68,mat.chrome);cyl(4.52,1.22,4.82,0.012,0.68,mat.chrome);
-for(let y=0.92;y<1.56;y+=0.1)cyl(4.52,y,4.65,0.01,0.34,mat.chrome,{rx:Math.PI/2,seg:8});
-box(4.5,4.56,1.05,1.5,4.53,4.78,M('#cfd8d6',0.95));
-[[0.92,4.48],[1.52,4.82]].forEach(([y,z])=>{cyl(4.507,y,z,0.01,0.026,mat.chrome,{rz:Math.PI/2});cyl(4.497,y,z,0.022,0.004,mat.chrome,{rz:Math.PI/2});});
 // exhaust fan on the top panel of the toilet frame box: right key of Вк3 by the door, cable output В3 in the wall behind the box, duct inside the box; a green dot shows it runs
 {const F=M('#f4f3f0',0.35),G=M('#d6d5d1',0.5),P={p:groups.hung,cast:false},x=4.87,y=2.52,z=5.232,
-   info='В3 · вытяжной вентилятор Ø100 на панели короба над шкафчиком, центр на 252 см — правая клавиша Вк3 у двери',mk=o=>{o.userData.sock=info;return o;};
+   info='В3 · вытяжной вентилятор Ø100 на панели короба над полотенцесушителем, центр на 252 см — правая клавиша Вк3 у двери',mk=o=>{o.userData.sock=info;return o;};
  mk(box(x-0.08,x+0.08,y-0.08,y+0.08,z-0.012,z,F,P));
  for(let i=-3;i<=3;i++)mk(box(x-0.058,x+0.058,y+i*0.018-0.003,y+i*0.018+0.003,z-0.016,z-0.012,G,P));
  mk(cyl(x+0.066,y-0.066,z-0.0125,0.0035,0.002,lampMat('fan',M('#8fd19e',0.4,0,{emissive:'#39d46a',emissiveIntensity:1.4})),{rx:Math.PI/2,...P}));}
