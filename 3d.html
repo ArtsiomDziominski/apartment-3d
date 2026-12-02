@@ -365,19 +365,20 @@ box(0.018,0.13,1.88,2.04,4.08,4.35,M('#e9e9e6',0.5));box(0.13,0.134,1.9,2.02,4.1
 [[3.0,3.45,1],[3.45,3.9,0],[3.9,4.35,1],[4.35,4.8,0]].forEach(([a,b,l],i)=>swing('pd'+i,0.58,a,b,l,mat.ward));
 // filler over the wardrobe and the niche, flush with the doors
 box(0,0.6,TOPC,CEIL,3.0,5.5,mat.ward,{p:groups.hung});block(0,0.6,3.0,5.5);
-// open niche by the entrance, 70 cm: a bench h 50 with a small pull-out drawer under the seat, open below for shoes; coat hooks, cabinet on top
-xcarc(0,0.58,0.35,0.48,4.8,5.5);box(0,0.6,0.48,0.5,4.8,5.5,mat.oak);
-slider('nd',-0.36,'x',P=>{const m=mat.wardC;box(0.58,0.598,0.354,0.476,4.804,5.496,mat.ward,P);box(0.598,0.61,0.436,0.448,5.07,5.23,mat.black,P);
-  box(0.08,0.58,0.37,0.382,4.83,5.47,m,P);box(0.08,0.58,0.37,0.455,4.83,4.842,m,P);box(0.08,0.58,0.37,0.455,5.458,5.47,m,P);box(0.08,0.092,0.37,0.455,4.842,5.458,m,P);
-  box(0.14,0.3,0.382,0.405,4.88,5.05,M('#3b3d42',0.8),P);box(0.33,0.5,0.382,0.42,4.9,5.0,M('#c9b28f',0.7),P);box(0.15,0.27,0.382,0.395,5.15,5.35,M('#8a4f3c',0.6),P);
-  cyl(0.43,0.4,5.3,0.025,0.035,M('#e8e2d8',0.5),{seg:16,p:P.p});});
+// open niche by the entrance, 70 cm: a bench h 60 — halfway between П1 (30) and Вк1 (90) — with a small pull-out drawer under the seat,
+// open below for shoes; coat hooks, cabinet on top
+xcarc(0,0.58,0.45,0.58,4.8,5.5);box(0,0.6,0.58,0.6,4.8,5.5,mat.oak);
+slider('nd',-0.36,'x',P=>{const m=mat.wardC;box(0.58,0.598,0.454,0.576,4.804,5.496,mat.ward,P);box(0.598,0.61,0.536,0.548,5.07,5.23,mat.black,P);
+  box(0.08,0.58,0.47,0.482,4.83,5.47,m,P);box(0.08,0.58,0.47,0.555,4.83,4.842,m,P);box(0.08,0.58,0.47,0.555,5.458,5.47,m,P);box(0.08,0.092,0.47,0.555,4.842,5.458,m,P);
+  box(0.14,0.3,0.482,0.505,4.88,5.05,M('#3b3d42',0.8),P);box(0.33,0.5,0.482,0.52,4.9,5.0,M('#c9b28f',0.7),P);box(0.15,0.27,0.482,0.495,5.15,5.35,M('#8a4f3c',0.6),P);
+  cyl(0.43,0.5,5.3,0.025,0.035,M('#e8e2d8',0.5),{seg:16,p:P.p});});
 {const sh=[M('#3b3d42',0.6),M('#8a4f3c',0.7),M('#e8e2d8',0.8),M('#5d6b7b',0.7)];
  [[4.84,0],[5.05,1],[5.26,3]].forEach(([z,k])=>[0,0.1].forEach(d=>box(0.1,0.4,0,0.09,z+d,z+d+0.085,sh[k])));}
 box(0,0.02,0.5,1.9,4.8,5.5,mat.oak);
 [4.93,5.08,5.23,5.38].forEach(z=>{box(0.02,0.075,1.64,1.655,z-0.008,z+0.008,mat.black);box(0.062,0.077,1.64,1.69,z-0.008,z+0.008,mat.black);});
 box(0.04,0.2,0.86,1.63,4.99,5.19,M('#5d6b7b',0.95));box(0.06,0.2,1.56,1.645,5.04,5.14,M('#4f5c6a',0.95));
 box(0.05,0.13,1.2,1.62,5.33,5.43,M('#8a4f3c',0.9));
-box(0.03,0.19,0.5,0.62,5.25,5.42,M('#e8e2d8',0.9));
+box(0.03,0.19,0.6,0.72,5.25,5.42,M('#e8e2d8',0.9));
 xcarc(0,0.58,1.9,TOPC,4.8,5.5);box(0.05,0.45,1.918,2.1,4.84,5.12,M('#cbb89c',0.9));box(0.08,0.5,1.918,2.04,5.2,5.46,M('#8a9aa6',0.9));
 xdoor('na0',0.58,4.8,5.15,1.902,TOPC-0.002,true,1.99);xdoor('na1',0.58,5.15,5.5,1.902,TOPC-0.002,false,1.99,1.25);
 
@@ -480,13 +481,14 @@ box(1.62,1.65,0,2.2,4.8,5.5,mat.panel,{block:true});box(1.62,1.65,2.2,CEIL,4.8,5
 box(1.655,2.245,0,1.85,4.91,5.5,mat.fridge,{block:true});
 box(1.656,2.244,0.735,0.745,4.905,4.912,mat.black,{cast:false});
 box(2.19,2.21,0.3,0.62,4.875,4.905,mat.chrome);box(2.19,2.21,0.95,1.5,4.875,4.905,mat.chrome);
-// upper cabinets run to the ceiling; every front is a door hinged on its side (click to open):
+// upper cabinets run to the ceiling in two tiers: the lower one 32 deep, the top one (and the cabinet over the fridge) 60 deep,
+// fronts in one plane with the worktop edge; every front is a door hinged on its side (click to open):
 // over the fridge it hinges at the end panel; along the wall the doors pair up so free edges meet at x 2.75 and 3.765, right over the joints of the base run below
 function cab(x1,x2,y1,y2,z1,z2,shelves=[],open=false){const P={p:groups.hung},t=0.016;
   box(x1,x1+t,y1,y2,z1,z2,mat.upperC,P);box(x2-t,x2,y1,y2,z1,z2,mat.upperC,P);
   if(open)box(x1+t,x2-t,y1,y1+t,z1,z1+0.04,mat.upperC,P);else box(x1+t,x2-t,y1,y1+t,z1,z2,mat.upperC,P);box(x1+t,x2-t,y2-t,y2,z1,z2,mat.upperC,P);box(x1+t,x2-t,y1+t,y2-t,z2-0.008,z2,mat.upperC,P);
   shelves.forEach(y=>box(x1+t,x2-t,y,y+t,z1+0.02,z2-0.008,mat.upperC,P));}
-cab(1.65,2.25,1.92,TOPC,5.0,5.5,[2.3]);sdoor('f',1.65,2.25,1.92,TOPC,5.0,false);
+cab(1.65,2.25,1.92,TOPC,4.898,5.5,[2.3]);sdoor('f',1.65,2.25,1.92,TOPC,4.898,false);
 // base run: solid where the dishwasher and the oven stand; the sink cabinet and the drawer stacks are hollow and open on click
 box(2.75,3.2,0.16,0.91,4.92,5.5,mat.graph);box(2.25,4.365,0,0.16,4.97,5.5,mat.plinth);
 block(2.25,4.365,4.88,5.5);
@@ -564,8 +566,8 @@ box(3.915,4.215,0.95,0.956,4.96,5.45,mat.hobGlass);
 box(2.25,4.365,0.95,1.51,5.488,5.5,mat.back1,{cast:false});box(4.353,4.365,0.95,1.51,4.9,5.488,mat.back2,{cast:false});
 box(3.765,4.353,1.51,1.65,5.488,5.5,mat.back2,{cast:false});box(4.353,4.365,1.51,1.65,5.18,5.488,mat.back2,{cast:false});
 // over the sink the lower tier is a dish drainer (no bottom, drip tray), the tier above is storage
-[[2.25,2.75],[2.75,3.2],[3.2,3.765]].forEach(([a,b],i)=>{cab(a,b,1.51,2.15,5.18,5.5,i?[1.83]:[],i===0);cab(a,b,2.15,TOPC,5.18,5.5,[2.42]);
-  sdoor('u'+i,a,b,1.51,2.15,5.18,i===1);sdoor('t'+i,a,b,2.15,TOPC,5.18,i===1);});
+[[2.25,2.75],[2.75,3.2],[3.2,3.765]].forEach(([a,b],i)=>{cab(a,b,1.51,2.15,5.18,5.5,i?[1.83]:[],i===0);cab(a,b,2.15,TOPC,4.898,5.5,[2.42]);
+  sdoor('u'+i,a,b,1.51,2.15,5.18,i===1);sdoor('t'+i,a,b,2.15,TOPC,4.898,i===1);});
 box(2.26,3.755,1.503,1.508,5.24,5.26,lampMat('kitchen',mat.led),{cast:false,p:groups.hung});
 // dishes behind the doors
 {const P={p:groups.hung},gl=M('#dfe9ec',0.15,0,{transparent:true,opacity:0.55});
@@ -588,10 +590,10 @@ box(2.26,3.755,1.503,1.508,5.24,5.26,lampMat('kitchen',mat.led),{cast:false,p:gr
 // hood column at the bath wall: built-in hood 60 cm, the duct hidden in the cabinets above
 box(3.767,4.363,1.65,1.78,5.18,5.5,mat.steel,{p:groups.hung});box(3.767,4.363,1.65,1.78,5.16,5.18,M('#2b2b2e',0.3,0.4),{p:groups.hung});
 box(3.8,4.33,1.646,1.65,5.2,5.48,M('#8e9397',0.35,0.7),{cast:false,p:groups.hung});
-cab(3.765,4.365,1.78,2.15,5.18,5.5);cab(3.765,4.365,2.15,TOPC,5.18,5.5);cyl(4.065,(1.78+CEIL)/2,5.34,0.075,CEIL-1.78,mat.steel,{p:groups.hung});
-sdoor('h1',3.765,4.365,1.78,2.15,5.18,true);sdoor('h2',3.765,4.365,2.15,TOPC,5.18,true);
-// filler 10 cm over all wall cabinets, flush with their fronts: the stretch ceiling's profile is fixed to it
-box(1.65,2.25,TOPC,CEIL,4.982,5.5,mat.upper,{p:groups.hung});box(2.25,4.365,TOPC,CEIL,5.162,5.5,mat.upper,{p:groups.hung});
+cab(3.765,4.365,1.78,2.15,5.18,5.5);cab(3.765,4.365,2.15,TOPC,4.898,5.5);cyl(4.065,(1.78+CEIL)/2,5.34,0.075,CEIL-1.78,mat.steel,{p:groups.hung});
+sdoor('h1',3.765,4.365,1.78,2.15,5.18,true);sdoor('h2',3.765,4.365,2.15,TOPC,4.898,true);
+// top tier 60 deep, fronts in one plane with the worktop edge; the 10 cm filler over it, flush: the stretch ceiling's profile is fixed to it
+box(1.65,4.365,TOPC,CEIL,4.88,5.5,mat.upper,{p:groups.hung});
 cyl(3.45,1.052,5.3,0.075,0.2,mat.ceramic);box(3.25,3.58,0.95,0.962,5.2,5.45,mat.oak);cyl(2.95,0.992,5.25,0.12,0.07,mat.ceramic,{rt:0.14});
 sph(2.92,1.042,5.23,0.045,0.045,0.045,M('#d9822b',0.6));sph(2.99,1.042,5.27,0.045,0.045,0.045,M('#c43b2e',0.6));
 cyl(2.69,1.032,5.43,0.03,0.16,M('#e9e4da',0.4));
@@ -834,7 +836,7 @@ const MAINS=new Set(['living','kitchen','hall','bed','bedtrack','bath','fan']);
 const lit=k=>!!SW[k]&&(!MAINS.has(k)||!!master);
 const swM={plate:M('#f4f2ee',0.4),key:M('#fbfaf7',0.35),off:M('#cfc9bf',0.6),glow:M('#ff9a40',0.5,0,{emissive:'#ff7a1a',emissiveIntensity:1.3}),hit:new THREE.MeshBasicMaterial({visible:false})};
 const SWITCHES={};
-function makeSwitch(id,x,z,nx,nz,keys,hw=0.2){const g=new THREE.Group();g.position.set(x,0.9,z);g.rotation.y=Math.atan2(nx,nz);S.add(g);
+function makeSwitch(id,x,z,nx,nz,keys,hw=0.2,y=0.9){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=Math.atan2(nx,nz);S.add(g);
   const add=(w,h,d,px,py,pz,m,p=g)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);me.position.set(px,py,pz);me.receiveShadow=true;p.add(me);return me;};
   add(0.086,0.086,0.01,0,0,0.005,swM.plate).userData.sw={id,i:-1};
   const n=keys.length,kw=(0.066-(n-1)*0.004)/n,s={id,g,keys:[]};
@@ -843,7 +845,7 @@ function makeSwitch(id,x,z,nx,nz,keys,hw=0.2){const g=new THREE.Group();g.positi
     s.keys.push({k,r,ind:add(Math.min(0.014,kw*0.5),0.005,0.002,0,-0.026,0.0035,swM.off,r)});});
   add(hw,0.2,0.05,0,0,0.025,swM.hit).userData.sw={id,i:-1};SWITCHES[id]=s;}
 makeSwitch('Вк1',0.36,5.5,0,-1,['hall'],0.115);
-makeSwitch('Вк5',0.48,5.5,0,-1,['master'],0.115);
+makeSwitch('Вк5',0.36,5.5,0,-1,['master'],0.115,1.0);   // master right above Вк1, one axis
 makeSwitch('Вк2',0,2.88,1,0,['living']);
 makeSwitch('Вк3',4.365,4.5,-1,0,['bath','fan'],0.115);
 makeSwitch('Вк6',4.365,4.62,-1,0,['kitchen'],0.115);   // kitchen light: next to Вк3 at the end of the run, on the kitchen side
@@ -855,7 +857,7 @@ const SOCK=[
  ['Г1',3.27,1.39,-1,0,1.1,3,2,0,'за телевизором — один блок на три розетки: ТВ, приставка и блок питания подсветки (лента — с пульта)'],
  ['Г3',0,0.19,1,0,0.3,2,0,0,'у дивана со стороны окна: торшер, зарядка'],['Г4',0,2.6,1,0,0.3,2,0,0,'в тумбе у торца дивана: зарядка робота-пылесоса'],
  ['Г5',3.05,0,0,1,0.3,1,0,0,'у окна: пылесос, гирлянда, обогреватель'],
- ['П1',0.48,5.5,0,-1,0.3,1,0,0,'под мастер-выключателем Вк5, под скамьёй ниши: сушилка для обуви, пылесос'],
+ ['П1',0.48,5.5,0,-1,0.3,1,0,0,'под скамьёй ниши: сушилка для обуви, пылесос'],
  ['К1',1.8,5.5,0,-1,0.6,1,0,0,'за холодильником'],['К2',3.27,5.482,0,-1,0.3,1,0,0,'посудомойка: в тумбе с ящиками, за нижним ящиком; одна линия с духовкой К7'],
  ['К3',3.62,5.482,0,-1,0.6,0,0,0,'индукционная панель, клеммник за ящиками'],['К7',3.43,5.482,0,-1,0.3,1,0,0,'духовка: в тумбе с ящиками, за нижним ящиком; одна линия с посудомойкой К2'],
  ['К4',3.0,5.488,0,-1,1.15,3,0,0,'над столешницей: чайник, тостер'],['К5',4.23,5.492,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
@@ -912,7 +914,7 @@ const VIEWS={
   'obzor-okna':{name:'Обзор со стороны окон',sub:'гостиная, спальня и балкон',mode:'over',o:{tx:3.3,tz:2.75,theta:Math.PI+0.62,phi:0.88,dist:10.4}},
   'sverhu':{name:'Сверху, как на плане',sub:'',mode:'over',o:{tx:3.29,tz:2.35,theta:0,phi:0.02,dist:13.2}},
   'vhod':{name:'От входной двери',sub:'прихожая, гостиная и кухня',mode:'walk',p:[1.1,5.12],t:[2.4,1.15,2.3]},
-  'prihozhaya':{name:'Прихожая',sub:'ниша у входа: скамья с выдвижным ящиком, под ней обувь, крючки, антресоль; шкаф на 4 дверки',mode:'walk',p:[1.55,5.3],t:[0.0,0.95,4.85],fov:80},
+  'prihozhaya':{name:'Прихожая',sub:'ниша у входа: скамья h 60 с выдвижным ящиком, под ней обувь, крючки, антресоль; шкаф на 4 дверки',mode:'walk',p:[1.55,5.3],t:[0.0,0.95,4.85],fov:80},
   'gostinaya':{name:'Гостиная',sub:'диван с картиной над ним, журнальный стол; у торца дивана тумба: внизу гараж робота-пылесоса, выше полка; торшер у окна',mode:'walk',p:[2.72,0.5],t:[0.5,1.0,2.7]},
   'podsvetka':{name:'Гостиная вечером',sub:'люстра выключена, горит подсветка: лента в нише карниза над шторами и за телевизором',mode:'walk',p:[1.74,3.45],t:[1.74,1.35,0],fov:66,off:['living','kitchen','hall'],night:true},
   'kuhnya':{name:'Кухня из гостиной',sub:'над мойкой сушка для посуды, выше хранение; под мойкой фильтр для питьевой воды; стыки верхних и нижних шкафов совпадают; под индукцией духовка с СВЧ',mode:'walk',p:[1.6,2.75],t:[3.5,1.15,5.25],fov:66,flaps:{u0:1}},
