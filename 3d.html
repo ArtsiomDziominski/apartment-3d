@@ -332,7 +332,7 @@ function swing(key,x0,z1,z2,low,m,max=1.65){const w=z2-z1,s=low?1:-1,g=new THREE
   add(0,0.02,0.02,TOPC-0.02,low?0.002:-w+0.002,low?w-0.002:-0.002,m);
   const fz=s*(w-0.04);add(0.02,0.032,0.95,1.35,fz-0.006,fz+0.006,mat.black);
   flaps[key]={g,t:0,goal:0,max,axis:'y',sign:s};}
-function setFlap(k,t){const f=flaps[k];f.t=t;if(f.slide)f.g.position[f.ax||'z']=-f.max*t;else f.g.rotation[f.axis]=f.sign*f.max*t;}
+function setFlap(k,t){const f=flaps[k];f.t=t;if(f.set)f.set(t);else if(f.slide)f.g.position[f.ax||'z']=-f.max*t;else f.g.rotation[f.axis]=f.sign*f.max*t;}
 // side-hinged door on a face looking along +x: x0 is the back of the door, hinged at z1 (low) or z2; small vertical handle at the free edge, centred on hy
 function xdoor(key,x0,z1,z2,y1,y2,low,hy,max=1.5){const w=z2-z1,s=low?1:-1,g=new THREE.Group();g.position.set(x0,0,low?z1:z2);S.add(g);
   const add=(a,b,c,d,e,f,m)=>{box(a,b,c,d,e,f,m,{p:g}).userData.flap=key;};
@@ -658,8 +658,13 @@ box(6.03,6.58,0.72,0.75,0.0,1.3,mat.woodL,{block:true});
 box(6.2,6.5,0.75,0.765,0.4,0.72,M('#b0b3b6',0.3,0.6));
 {const sc=box(6.47,6.49,0.765,0.98,0.4,0.72,M('#2a2c2f',0.3,0.4));sc.rotation.z=0.25;}
 lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.05,0.01,0.38,mat.black,{seg:8}),'desk');lampHit(cyl(6.38,1.12,1.05,0.07,0.1,lampMat('desk',mat.shade),{rt:0.04,open:true}),'desk');
-// slatted partition between the bed foot and the desk: oak slats 20×40 every 60 mm, floor to ceiling, from the outside wall to x 5.3
-{const z1=1.31,z2=1.35;block(5.3,6.58,z1,z2);for(let x=5.3;x<6.57;x+=0.06)box(x,Math.min(x+0.02,6.58),0,CEIL,z1,z2,mat.oak);}
+// slatted partition between the bed foot and the desk, from the outside wall to the bed edge x 4.99: oak rails 60×40 on the floor and
+// at the ceiling, between them oak slats 20×40 every 60 mm, each on its own pivot; a click on any slat turns them all by 45°
+{const z1=1.30,z2=1.36,zc=1.33,r=0.04,gs=[];block(4.99,6.58,z1,z2);
+ box(4.99,6.58,0,r,z1,z2,mat.oak);box(4.99,6.58,CEIL-r,CEIL,z1,z2,mat.oak);
+ for(let i=0;4.99+i*0.06<6.57;i++){const g=new THREE.Group();g.position.set(4.99+i*0.06+0.01,0,zc);S.add(g);
+  box(-0.01,0.01,r,CEIL-r,-0.02,0.02,mat.oak,{p:g});tagFlap(g,'slats');gs.push(g);}
+ flaps.slats={g:gs[0],t:0,goal:0,set:t=>gs.forEach(g=>g.rotation.y=t*Math.PI/4)};}
 // wall bookshelf on the pier right of the window, over the left end of the desk: oak, 55×25, from 0.95 to 2.2 m, open towards the room
 {const o=mat.oak,x1=6.03,x2=6.58,z1=0,z2=0.25;
  [x1,x2-0.02].forEach(x=>box(x,x+0.02,0.95,2.2,z1,z2,o,{p:groups.hung}));
@@ -860,7 +865,7 @@ const SOCK=[
  ['П1',0.48,5.5,0,-1,0.3,1,0,0,'под скамьёй ниши: сушилка для обуви, пылесос'],
  ['К1',1.8,5.5,0,-1,0.6,1,0,0,'за холодильником'],['К2',3.27,5.482,0,-1,0.3,1,0,0,'посудомойка: в тумбе с ящиками, за нижним ящиком; одна линия с духовкой К7'],
  ['К3',3.62,5.482,0,-1,0.6,0,0,0,'индукционная панель, клеммник за ящиками'],['К7',3.43,5.482,0,-1,0.3,1,0,0,'духовка: в тумбе с ящиками, за нижним ящиком; одна линия с посудомойкой К2'],
- ['К4',3.0,5.488,0,-1,1.15,3,0,0,'над столешницей: чайник, тостер'],['К5',4.23,5.492,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
+ ['К4',3.0,5.488,0,-1,1.15,4,0,0,'над столешницей: чайник, тостер, кофемашина, блендер'],['К5',4.23,5.492,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
  ['К6',2.6,5.492,0,-1,2.3,0,0,0,'подсветка столешницы: блок питания в верхнем шкафу'],
  
  ['С5',5.16,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны тумбы: зарядка телефона'],['С6',6.4,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны стены: зарядка телефона'],
@@ -919,8 +924,8 @@ const VIEWS={
   'podsvetka':{name:'Гостиная вечером',sub:'люстра выключена, горит подсветка: лента в нише карниза над шторами и за телевизором',mode:'walk',p:[1.74,3.45],t:[1.74,1.35,0],fov:66,off:['living','kitchen','hall'],night:true},
   'kuhnya':{name:'Кухня из гостиной',sub:'над мойкой сушка для посуды, выше хранение; под мойкой фильтр для питьевой воды; стыки верхних и нижних шкафов совпадают; под индукцией духовка с СВЧ',mode:'walk',p:[1.6,2.75],t:[3.5,1.15,5.25],fov:66,flaps:{u0:1}},
   'kuhnya-sboku':{name:'Кухня сбоку',sub:'от двери ванной: индукция, под ней духовка 60×45 и ящик; дверца духовки откидывается, ящики выдвигаются; посудомойка, мойка, холодильник',mode:'walk',p:[4.2,3.75],t:[2.4,0.9,5.25],fov:70,flaps:{dr2:1,ov:1}},
-  'stol':{name:'Рабочее место',sub:'офисный стул, над столом доска для заметок 90×60, под столом у ног 4 розетки; слева на простенке навесная книжная полка, от кровати отделяет реечная перегородка; окно с низким подоконником и батарея под ним',mode:'walk',p:[4.6,1.0],t:[6.4,1.0,0.45],fov:70},
-  'spalnya':{name:'Спальня',sub:'кровать 160×200, на изголовье полка для телефона, над ней по бокам розетки и бра; рабочий стол у окна за реечной перегородкой',mode:'walk',p:[4.15,2.95],t:[6.1,0.85,1.2],fov:70},
+  'stol':{name:'Рабочее место',sub:'офисный стул, над столом доска для заметок 90×60, под столом у ног 4 розетки; слева на простенке навесная книжная полка, от кровати отделяет реечная перегородка — нажмите на рейку, и все повернутся на 45°; окно с низким подоконником и батарея под ним',mode:'walk',p:[4.6,1.0],t:[6.4,1.0,0.45],fov:70},
+  'spalnya':{name:'Спальня',sub:'кровать 160×200, на изголовье полка для телефона, над ней по бокам розетки и бра; рабочий стол у окна за реечной перегородкой; рейки поворачиваются на 45° нажатием',mode:'walk',p:[4.15,2.95],t:[6.1,0.85,1.2],fov:70},
   'bra':{name:'Бра в спальне',sub:'Нажмите на нижнюю головку — изменить наклон; на верхний корпус — включить или выключить свет.',mode:'walk',p:[4.35,1.15],t:[5.8,1.35,3.38],fov:74},
   'shkaf':{name:'Шкаф в спальне',sub:'у окна заглушка 24 см: крайняя дверь открывается на 90° мимо подоконника',mode:'walk',p:[4.8,2.95],t:[4.3,0.95,0.1],fov:70,flaps:{sd0:1}},
   'polki':{name:'Полки за дверью спальни',sub:'дверь закрыта; открытая дверь встаёт вдоль полок',mode:'walk',p:[4.72,2.78],t:[3.7,1.15,2.35],fov:78,doors:{bed:0}},
