@@ -537,8 +537,8 @@ box(3.915,4.215,0.95,0.956,4.96,5.45,mat.hobGlass);
 box(2.25,4.365,0.95,1.51,5.488,5.5,mat.back1,{cast:false});box(4.353,4.365,0.95,1.51,4.9,5.488,mat.back2,{cast:false});
 box(3.765,4.353,1.51,1.65,5.488,5.5,mat.back2,{cast:false});box(4.353,4.365,1.51,1.65,5.18,5.488,mat.back2,{cast:false});
 // over the sink the lower tier is a dish drainer (no bottom, drip tray), the tier above is storage
-[[2.25,2.75],[2.75,3.2],[3.2,3.765]].forEach(([a,b],i)=>{cab(a,b,1.51,2.15,5.18,5.5,i?[1.83]:[],i===0);cab(a,b,2.15,TOPC,4.898,5.5,[2.42]);
-  sdoor('u'+i,a,b,1.51,2.15,5.18,i===1);sdoor('t'+i,a,b,2.15,TOPC,4.898,i===1);});
+[[2.25,2.75],[2.75,3.2],[3.2,3.765]].forEach(([a,b],i)=>{cab(a,b,1.51,2.15,5.18,5.5,i?[1.83]:[],i===0);cab(a,b,2.15,TOPC,5.18,5.5,[2.42]);
+  sdoor('u'+i,a,b,1.51,2.15,5.18,i===1);sdoor('t'+i,a,b,2.15,TOPC,5.18,i===1);});
 box(2.26,3.755,1.503,1.508,5.24,5.26,lampMat('kitchen',mat.led),{cast:false,p:groups.hung});
 // dishes behind the doors
 {const P={p:groups.hung},gl=M('#dfe9ec',0.15,0,{transparent:true,opacity:0.55});
@@ -561,10 +561,10 @@ box(2.26,3.755,1.503,1.508,5.24,5.26,lampMat('kitchen',mat.led),{cast:false,p:gr
 // hood column at the bath wall: built-in hood 60 cm, the duct hidden in the cabinets above
 box(3.767,4.363,1.65,1.78,5.18,5.5,mat.steel,{p:groups.hung});box(3.767,4.363,1.65,1.78,5.16,5.18,M('#2b2b2e',0.3,0.4),{p:groups.hung});
 box(3.8,4.33,1.646,1.65,5.2,5.48,M('#8e9397',0.35,0.7),{cast:false,p:groups.hung});
-cab(3.765,4.365,1.78,2.15,5.18,5.5);cab(3.765,4.365,2.15,TOPC,4.898,5.5);cyl(4.065,(1.78+CEIL)/2,5.34,0.075,CEIL-1.78,mat.steel,{p:groups.hung});
-sdoor('h1',3.765,4.365,1.78,2.15,5.18,true);sdoor('h2',3.765,4.365,2.15,TOPC,4.898,true);
-// top tier 60 deep, fronts in one plane with the worktop edge; the 10 cm filler over it, flush: the stretch ceiling's profile is fixed to it
-box(1.65,4.365,TOPC,CEIL,4.88,5.5,mat.upper,{p:groups.hung});
+cab(3.765,4.365,1.78,2.15,5.18,5.5);cab(3.765,4.365,2.15,TOPC,5.18,5.5);cyl(4.065,(1.78+CEIL)/2,5.34,0.075,CEIL-1.78,mat.steel,{p:groups.hung});
+sdoor('h1',3.765,4.365,1.78,2.15,5.18,true);sdoor('h2',3.765,4.365,2.15,TOPC,5.18,true);
+// all wall cabinets over the worktop 32 deep, both tiers in one plane; only the cabinet over the fridge is 60. The 10 cm filler over them, flush: the stretch ceiling's profile is fixed to it
+box(1.65,2.25,TOPC,CEIL,4.88,5.5,mat.upper,{p:groups.hung});box(2.25,4.365,TOPC,CEIL,5.18,5.5,mat.upper,{p:groups.hung});
 cyl(3.45,1.052,5.3,0.075,0.2,mat.ceramic);box(3.25,3.58,0.95,0.962,5.2,5.45,mat.oak);cyl(2.95,0.992,5.25,0.12,0.07,mat.ceramic,{rt:0.14});
 sph(2.92,1.042,5.23,0.045,0.045,0.045,M('#d9822b',0.6));sph(2.99,1.042,5.27,0.045,0.045,0.045,M('#c43b2e',0.6));
 cyl(2.69,1.032,5.43,0.03,0.16,M('#e9e4da',0.4));
