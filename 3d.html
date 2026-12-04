@@ -400,12 +400,12 @@ block(0,0.95,0.39,2.39);
  box(0,0.03,1.12,1.82,0.84,1.94,M('#2f2b27',0.55),{p:groups.hung});
  box(0.03,0.034,1.14,1.8,0.86,1.92,new THREE.MeshStandardMaterial({map:art,roughness:0.85}),{p:groups.hung,cast:false});}
 plane(1.083,2.483,0.592,2.192,0.004,mat.rug);
-// coffee table: rectangular 50x90, wood top, thin black legs, a low shelf
-box(1.308,1.808,0.40,0.43,0.947,1.847,mat.woodL);
-[[1.325,0.964],[1.761,0.964],[1.325,1.8],[1.761,1.8]].forEach(([x,z])=>box(x,x+0.032,0,0.40,z,z+0.032,mat.black));
-box(1.357,1.761,0.12,0.135,0.996,1.8,mat.woodL);
-box(1.45,1.68,0.43,0.47,1.12,1.28,M('#8c6b52',0.8));cyl(1.62,0.47,1.55,0.04,0.09,mat.ceramic);
-block(1.31,1.81,0.95,1.85);
+// narrow side table 20×45 at the sofa end by the window, in front of the floor lamp: wood top, open shelf
+{const m=mat.tvStand,x1=0.48,x2=0.93,z0=0.17,z1=0.37,t=0.018;
+ box(x1,x2,0,0.53,z0,z0+t,m);box(x1,x2,0,0.53,z1-t,z1,m);box(x1,x2,0.53,0.55,z0,z1,mat.woodL);box(x1,x2,0.05,0.068,z0+t,z1-t,m);box(x1+0.01,x1+t+0.01,0.068,0.53,z0+t,z1-t,m);
+ box(x1,x2,0.28,0.298,z0+t,z1-t,m);
+ cyl(0.62,0.6,0.27,0.04,0.09,mat.ceramic);box(0.75,0.88,0.298,0.33,0.2,0.34,M('#8c6b52',0.8));
+ block(x1,x2,z0,z1);}
 // TV stand, floating: two drawers 70 cm, push to open (click), sliding out towards the room
 {const m=mat.tvStand,c=M('#5a524a',0.7);box(2.89,3.27,0.15,0.168,0.692,2.092,m);box(3.252,3.27,0.168,0.45,0.692,2.092,m,{cast:false});
  box(2.89,3.27,0.168,0.45,0.692,0.71,m);box(2.89,3.27,0.168,0.45,2.074,2.092,m);box(2.908,3.252,0.168,0.45,1.383,1.401,m);
@@ -478,14 +478,14 @@ blockCircle(0.3,0.21,0.16);
  const pg=glowBase(glowTex(128,64,(u,v)=>Math.pow(1-u,2.2)*Math.min(1,v/0.06,(1-v)/0.06)),0.9,'plinth');
  quad([[0.53,0.003,3.0],[1.05,0.003,3.0],[1.05,0.003,4.8],[0.53,0.003,4.8]],[[0,0],[1,0],[1,1],[0,1]],pg,S);}
 
-// ---------- dining: table 100×60 for two, long side against the bedroom partition, both chairs on the room side facing the wall
+// ---------- dining: table 100×60 for two, long side against the bedroom partition, both chairs on the room side, pushed in under the table
 box(2.67,3.27,0.72,0.75,2.33,3.33,mat.wood);block(2.67,3.27,2.33,3.33);
 [[2.71,2.37],[3.23,2.37],[2.71,3.29],[3.23,3.29]].forEach(([x,z])=>box(x-0.02,x+0.02,0,0.72,z-0.02,z+0.02,mat.black));
 box(2.70,2.72,0.66,0.72,2.37,3.29,mat.black);box(3.22,3.24,0.66,0.72,2.37,3.29,mat.black);
 function dChair(cx,cz){box(cx-0.2,cx+0.2,0.43,0.48,cz-0.2,cz+0.2,mat.seat);
   [[-0.17,-0.17],[0.17,-0.17],[-0.17,0.17],[0.17,0.17]].forEach(([dx,dz])=>cyl(cx+dx,0.215,cz+dz,0.017,0.43,mat.oak,{seg:12}));
   box(cx-0.22,cx-0.18,0.48,0.88,cz-0.2,cz+0.2,mat.back);block(cx-0.2,cx+0.2,cz-0.2,cz+0.2);}
-dChair(2.52,2.58);dChair(2.52,3.08);
+dChair(2.80,2.58);dChair(2.80,3.08);   // pushed in under the table
 cyl(3.1,0.77,2.83,0.13,0.025,mat.ceramic);sph(3.07,0.81,2.81,0.04,0.04,0.04,M('#d9822b',0.6));sph(3.13,0.81,2.85,0.04,0.04,0.04,M('#9bb03a',0.6));
 
 // ---------- kitchen: panel, fridge, sink, dishwasher, induction hob near the bath wall
@@ -939,7 +939,7 @@ const VIEWS={
   'sverhu':{name:'Сверху, как на плане',sub:'',mode:'over',o:{tx:3.29,tz:2.35,theta:0,phi:0.02,dist:13.2}},
   'vhod':{name:'От входной двери',sub:'прихожая, гостиная, обеденный стол и кухня',mode:'walk',p:[1.1,5.12],t:[2.4,1.15,2.3]},
   'prihozhaya':{name:'Прихожая',sub:'ниша у входа: скамья h 60 с выдвижным ящиком, под ней обувь, крючки, антресоль; шкаф на 4 дверки, под ним подсветка пола от датчика движения',mode:'walk',p:[1.55,5.3],t:[0.0,0.95,4.85],fov:80},
-  'gostinaya':{name:'Гостиная',sub:'диван с картиной над ним, журнальный стол; у торца дивана тумба: внизу гараж робота-пылесоса, выше полка; торшер у окна',mode:'walk',p:[2.72,0.5],t:[0.5,1.0,2.7]},
+  'gostinaya':{name:'Гостиная',sub:'диван с картиной над ним, по краям узкая тумба у окна и тумба у торца дивана: внизу гараж робота-пылесоса, выше полка; торшер у окна',mode:'walk',p:[2.72,0.5],t:[0.5,1.0,2.7]},
   'podsvetka':{name:'Гостиная вечером',sub:'люстра выключена, горит подсветка: лента в нише карниза над шторами и за телевизором',mode:'walk',p:[1.74,3.45],t:[1.74,1.35,0],fov:66,off:['living','kitchen','hall'],night:true},
   'kuhnya':{name:'Кухня из гостиной',sub:'над мойкой сушка для посуды, выше хранение; под мойкой фильтр для питьевой воды; стыки верхних и нижних шкафов совпадают; под индукцией духовка с СВЧ',mode:'walk',p:[1.6,2.75],t:[3.5,1.15,5.25],fov:66,flaps:{u0:1}},
   'kuhnya-sboku':{name:'Кухня сбоку',sub:'от двери ванной: индукция, под ней духовка 60×45 и ящик; дверца духовки откидывается, ящики выдвигаются; посудомойка, мойка, холодильник',mode:'walk',p:[4.2,3.75],t:[2.4,0.9,5.25],fov:70,flaps:{dr2:1,ov:1}},
