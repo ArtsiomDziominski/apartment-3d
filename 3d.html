@@ -249,10 +249,10 @@ wall(4.33,5.93,-0.4,0,0,0.425,false); wall(4.33,5.93,-0.4,0,2.2,CEIL,false);
 wall(5.93,6.78,-0.4,0,0,CEIL,false);
 block(-0.2,6.78,-0.4,0); block(-0.2,6.78,5.5,5.75);
 // new partitions (orange caps) and existing bathroom walls
-wall(3.27,3.39,0,2.495,0,CEIL,true);
-wallSeg(3.295,2.41,3.567,2.682,0.12,0,CEIL,true);
-wallSeg(4.133,3.248,4.407,3.522,0.12,0,CEIL,true);   // the 45° wall runs right into the end of the bathroom wall, no straight piece
-wallSeg(3.567,2.682,4.133,3.248,0.12,2.05,CEIL,true);
+wall(3.27,3.39,0,2.735,0,CEIL,true);
+wallSeg(3.2905,2.6543,3.55,2.8559,0.12,0,CEIL,true);   // the chamfer runs from the end of the straight part right into the end of the bathroom wall: 52° to the partition, 38° to that wall
+wallSeg(4.1818,3.3467,4.4137,3.5268,0.12,0,CEIL,true);
+wallSeg(3.55,2.8559,4.1818,3.3467,0.12,2.05,CEIL,true);
 wall(4.365,6.58,3.435,3.565,0,CEIL,false);
 wall(4.365,4.495,4.425,5.5,0,CEIL,false);
 wall(4.365,4.495,3.565,3.615,0,2.05,true);   // new 5 cm stub: the doorway shifted toward the kitchen
@@ -302,8 +302,8 @@ function makeDoor(key,hx,hz,aClosed,aOpen,len,lm=mat.door){const g=new THREE.Gro
   [-1,1].forEach(s=>{add(0.13,0.018,0.02,len-0.11,0.99,s*(th/2+0.038),mat.black);add(0.02,0.02,0.04,len-0.055,0.99,s*(th/2+0.018),mat.black);});
   doors[key]={g,hx,hz,len,a0:aClosed,a1:aOpen,t:1,goal:1};setDoor(key,1);}
 // bedroom door: hinge on the wardrobe side, open 90° against the shelves
-{const n=[0.7071,-0.7071],u=[0.7071,0.7071],A=[3.567,2.682],B=[4.133,3.248];
- makeDoor('bed',A[0]+u[0]*0.035+n[0]*0.03,A[1]+u[1]*0.035+n[1]*0.03,Math.PI/4,-Math.PI/4,0.77);
+{const n=[0.6129,-0.7902],u=[0.7902,0.6129],A=[3.55,2.8559],B=[4.1818,3.3467];
+ makeDoor('bed',A[0]+u[0]*0.035+n[0]*0.03,A[1]+u[1]*0.035+n[1]*0.03,0.6605,-0.9103,0.77);
  [A,B].forEach(([px,pz],i)=>{const s=i?-1:1;const cx=px+u[0]*0.02*s,cz=pz+u[1]*0.02*s;seg(cx-n[0]*0.065,cz-n[1]*0.065,cx+n[0]*0.065,cz+n[1]*0.065,0.04,0,2.05,mat.door);});
  seg(A[0],A[1],B[0],B[1],0.13,2.0,2.05,mat.door);}
 // bathroom door: a regular door with a frame and casings, like the bedroom one. Opening 810×2050 (z 3.615..4.425), 5 cm stub to the
@@ -612,18 +612,18 @@ box(3.39,3.53,0,CEIL,0,0.14,mat.wall,{cast:true});
 box(3.97,3.988,0.02,TOPC-0.02,0,0.238,mat.ward);
 [[0.24,0.62,1],[0.62,1.0,0],[1.0,1.5,1],[1.5,2.0,0]].forEach(([a,b,l],i)=>swing('sd'+i,3.97,a,b,l,mat.ward,i?1.65:Math.PI/2));
 box(3.39,3.99,TOPC,CEIL,0,2.0,mat.ward,{p:groups.hung});
-// open shelves at the wardrobe end, cut at 45° along the opened door
-{const P=[[3.41,2.0],[3.99,2.0],[3.99,2.128],[3.544,2.574],[3.41,2.44]];   // the back corner follows the 45° wall
- box(3.39,3.41,0,TOPC,2.0,2.42,mat.wardC);
- groups.hung.add(slabPoly([[3.39,2.0],[3.99,2.0],[3.99,2.128],[3.544,2.574],[3.39,2.42]],TOPC,CEIL,mat.ward));
+// open shelves at the wardrobe end, cut along the opened door, the back corner follows the chamfer
+{const P=[[3.41,2.0],[3.99,2.0],[3.99,2.14],[3.514,2.752],[3.41,2.672]];
+ box(3.39,3.41,0,TOPC,2.0,2.656,mat.wardC);
+ groups.hung.add(slabPoly([[3.39,2.0],[3.99,2.0],[3.99,2.14],[3.514,2.752],[3.39,2.656]],TOPC,CEIL,mat.ward));
  slabPoly(P,0,0.06,mat.plinth);
  [0.06,0.46,0.86,1.26,1.66,2.06,TOPC-0.022].forEach(y=>slabPoly(P,y,y+0.022,mat.ward));
  const cols=['#7d4f3a','#c9b28f','#4f6470','#a8473a','#d8cdb8','#5d6b4a','#8c7a68'];
- [0.082,0.482,0.882,1.282,1.682].forEach((y,k)=>{let z=2.03;while(z<2.36){const t=0.025+rnd()*0.025,h=0.2+rnd()*0.12;
+ [0.082,0.482,0.882,1.282,1.682].forEach((y,k)=>{let z=2.03;while(z<2.42){const t=0.025+rnd()*0.025,h=0.2+rnd()*0.12;
    box(3.42,3.42+0.17+rnd()*0.05,y,y+h,z,z+t,M(cols[Math.floor(rnd()*cols.length)],0.8));z+=t+0.004;if(rnd()<0.12)z+=0.05;}
    if(k%2===0){cyl(3.76,y+0.07,2.08,0.05,0.14,mat.ceramic);}else{box(3.66,3.89,y,y+0.18,2.03,2.12,M('#d9cdb7',0.9));}});
  cyl(3.51,2.16,2.1,0.06,0.14,mat.pot);sph(3.51,2.29,2.1,0.09,0.08,0.09,mat.green);
- obst.push([[3.39,2.0],[3.99,2.0],[3.99,2.128],[3.544,2.574],[3.39,2.42]]);}
+ obst.push([[3.39,2.0],[3.99,2.0],[3.99,2.14],[3.514,2.752],[3.39,2.656]]);}
 // bed 160×200, headboard against the bathroom wall
 box(4.99,6.57,0.1,0.34,1.445,3.38,mat.bedBase);box(4.98,6.58,0,1.1,3.38,3.435,mat.head);
 box(5.02,6.54,0.34,0.56,1.47,3.37,mat.sheet);box(5.0,6.56,0.56,0.61,1.455,2.78,mat.duvet);box(5.0,6.56,0.56,0.635,2.7,2.86,M('#e6dccb',0.95));
