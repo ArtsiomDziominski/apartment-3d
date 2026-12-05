@@ -309,8 +309,8 @@ function makeDoor(key,hx,hz,aClosed,aOpen,len,lm=mat.door){const g=new THREE.Gro
 // bedroom wall; frame jambs 30 mm, leaf 700×2000 opening inward to the bedroom wall, hinge on the bath side;
 // casings 60×10 on both faces, 10 mm over the jambs — the north one fits the stub up to the corner
 makeDoor('bath',4.47,3.67,Math.PI/2,0,0.7);   // leaf 700
-box(4.365,4.505,0,2.033,3.637,3.667,mat.door);box(4.365,4.505,0,2.033,4.373,4.403,mat.door);box(4.365,4.505,2.003,2.033,3.667,4.373,mat.door);
-[[4.355,4.365],[4.505,4.515]].forEach(([a,b])=>{box(a,b,0,2.083,3.597,3.657,mat.door);box(a,b,0,2.083,4.383,4.443,mat.door);box(a,b,2.023,2.083,3.657,4.383,mat.door);});
+box(4.355,4.505,0,2.033,3.637,3.667,mat.door);box(4.355,4.505,0,2.033,4.373,4.403,mat.door);box(4.355,4.505,2.003,2.033,3.667,4.373,mat.door);
+[[4.345,4.355],[4.505,4.515]].forEach(([a,b])=>{box(a,b,0,2.083,3.597,3.657,mat.door);box(a,b,0,2.083,4.383,4.443,mat.door);box(a,b,2.023,2.083,3.657,4.383,mat.door);});
 // entrance door (opens outward, closed)
 box(0.66,1.56,0,2.05,5.47,5.5,mat.doorEnt);box(0.6,0.66,0,2.1,5.46,5.5,mat.door);box(1.56,1.62,0,2.1,5.46,5.5,mat.door);box(0.6,1.62,2.05,2.1,5.46,5.5,mat.door);
 box(0.72,0.84,1.0,1.02,5.44,5.47,mat.chrome);cyl(1.11,1.55,5.468,0.012,0.006,mat.chrome,{rx:Math.PI/2});
@@ -489,11 +489,13 @@ dChair(2.80,2.58);dChair(2.80,3.08);   // pushed in under the table
 cyl(3.1,0.77,2.83,0.13,0.025,mat.ceramic);sph(3.07,0.81,2.81,0.04,0.04,0.04,M('#d9822b',0.6));sph(3.13,0.81,2.85,0.04,0.04,0.04,M('#9bb03a',0.6));
 
 // ---------- kitchen: panel, fridge, sink, dishwasher, induction hob near the bath wall
+// plaster 10 mm on the wall behind the run and on the bathroom wall from the kitchen side (the run is 2735 between them)
+box(1.62,4.355,0,CEIL,5.49,5.5,mat.wall,{cast:false});box(4.355,4.365,0,CEIL,4.425,5.49,mat.wall,{cast:false});box(4.355,4.365,2.05,CEIL,3.615,4.425,mat.wall,{cast:false});box(4.355,4.365,0,CEIL,3.56,3.615,mat.wall,{cast:false});
 // end panel between the fridge and the hall, floor to ceiling (the part over 2.2 m hides with the cabinets in the cut view)
-box(1.62,1.65,0,2.2,4.8,5.5,mat.panel,{block:true});box(1.62,1.65,2.2,CEIL,4.8,5.5,mat.panel,{p:groups.hung});
-box(1.655,2.245,0,1.85,4.91,5.5,mat.fridge,{block:true});
-box(1.656,2.244,0.735,0.745,4.905,4.912,mat.black,{cast:false});
-box(2.19,2.21,0.3,0.62,4.875,4.905,mat.chrome);box(2.19,2.21,0.95,1.5,4.875,4.905,mat.chrome);
+box(1.62,1.65,0,2.2,4.79,5.49,mat.panel,{block:true});box(1.62,1.65,2.2,CEIL,4.79,5.49,mat.panel,{p:groups.hung});
+box(1.655,2.245,0,1.85,4.9,5.49,mat.fridge,{block:true});
+box(1.656,2.244,0.735,0.745,4.895,4.902,mat.black,{cast:false});
+box(2.19,2.21,0.3,0.62,4.865,4.895,mat.chrome);box(2.19,2.21,0.95,1.5,4.865,4.895,mat.chrome);
 // upper cabinets run to the ceiling in two tiers: the lower one 32 deep, the top one (and the cabinet over the fridge) 60 deep,
 // fronts in one plane with the worktop edge; every front is a door hinged on its side (click to open):
 // over the fridge it hinges at the end panel; along the wall the doors pair up so free edges meet at x 2.75 and 3.765, right over the joints of the base run below
@@ -501,115 +503,115 @@ function cab(x1,x2,y1,y2,z1,z2,shelves=[],open=false){const P={p:groups.hung},t=
   box(x1,x1+t,y1,y2,z1,z2,mat.upperC,P);box(x2-t,x2,y1,y2,z1,z2,mat.upperC,P);
   if(open)box(x1+t,x2-t,y1,y1+t,z1,z1+0.04,mat.upperC,P);else box(x1+t,x2-t,y1,y1+t,z1,z2,mat.upperC,P);box(x1+t,x2-t,y2-t,y2,z1,z2,mat.upperC,P);box(x1+t,x2-t,y1+t,y2-t,z2-0.008,z2,mat.upperC,P);
   shelves.forEach(y=>box(x1+t,x2-t,y,y+t,z1+0.02,z2-0.008,mat.upperC,P));}
-cab(1.65,2.25,1.92,TOPC,4.898,5.5,[2.3]);sdoor('f',1.65,2.25,1.92,TOPC,4.898,false);
+cab(1.65,2.25,1.92,TOPC,4.888,5.49,[2.3]);sdoor('f',1.65,2.25,1.92,TOPC,4.888,false);
 // base run: solid where the dishwasher and the oven stand; the sink cabinet and the drawer stacks are hollow and open on click
-box(2.75,3.2,0.16,0.91,4.92,5.5,mat.graph);box(2.25,4.365,0,0.16,4.97,5.5,mat.plinth);
-block(2.25,4.365,4.88,5.5);
+box(2.75,3.2,0.16,0.91,4.91,5.49,mat.graph);box(2.25,4.355,0,0.16,4.96,5.49,mat.plinth);
+block(2.25,4.355,4.87,5.49);
 function carc(x1,x2,y1,y2){const t=0.018,m=mat.upperC;
-  box(x1,x1+t,y1,y2,4.92,5.5,m);box(x2-t,x2,y1,y2,4.92,5.5,m);box(x1+t,x2-t,y1,y1+t,4.92,5.5,m);box(x1+t,x2-t,y2-t,y2,4.92,5.5,m);
-  box(x1+t,x2-t,y1+t,y2-t,5.482,5.5,m,{cast:false});}
-carc(2.25,2.75,0.16,0.91);carc(3.2,3.765,0.16,0.91);carc(3.765,4.365,0.16,0.455);
+  box(x1,x1+t,y1,y2,4.91,5.49,m);box(x2-t,x2,y1,y2,4.91,5.49,m);box(x1+t,x2-t,y1,y1+t,4.91,5.49,m);box(x1+t,x2-t,y2-t,y2,4.91,5.49,m);
+  box(x1+t,x2-t,y1+t,y2-t,5.472,5.49,m,{cast:false});}
+carc(2.25,2.75,0.16,0.91);carc(3.2,3.755,0.16,0.91);carc(3.755,4.355,0.16,0.455);
 const tagFlap=(g,key)=>g.traverse(o=>{if(o.isMesh)o.userData.flap=key;});
 // base door on the front plane z 4.92, hinged on x1 or (right) x2; the bar handle sits near the top at hx
-function bdoor(key,x1,x2,y1,y2,right,hx){const px=right?x2:x1,pz=4.902,g=new THREE.Group();g.position.set(px,0,pz);S.add(g);
+function bdoor(key,x1,x2,y1,y2,right,hx){const px=right?x2:x1,pz=4.892,g=new THREE.Group();g.position.set(px,0,pz);S.add(g);
   const add=(a,b,c,d,e,f,m)=>box(a-px,b-px,c,d,e-pz,f-pz,m,{p:g});
-  add(x1+0.002,x2-0.002,y1+0.002,y2-0.002,4.902,4.92,mat.graph);add(hx-0.04,hx+0.04,y2-0.056,y2-0.044,4.885,4.902,mat.black);
+  add(x1+0.002,x2-0.002,y1+0.002,y2-0.002,4.892,4.91,mat.graph);add(hx-0.04,hx+0.04,y2-0.056,y2-0.044,4.875,4.892,mat.black);
   tagFlap(g,key);flaps[key]={g,t:0,goal:0,max:1.5,axis:'y',sign:right?-1:1};}
 // drawer: front, handle, a 48 cm box and whatever is inside slide out together
 function drawer(key,x1,x2,y1,y2,fill){const g=new THREE.Group();S.add(g);const t=0.012,m=mat.upperC,b1=y1+0.03,b2=y2-0.03,xc=(x1+x2)/2;
   const add=(a,b,c,d,e,f,mm)=>box(a,b,c,d,e,f,mm,{p:g});
-  add(x1+0.002,x2-0.002,y1+0.002,y2-0.002,4.902,4.92,mat.graph);add(xc-0.08,xc+0.08,y2-0.041,y2-0.029,4.885,4.902,mat.black);
-  add(x1+0.03,x1+0.03+t,b1,b2,4.92,5.42,m);add(x2-0.03-t,x2-0.03,b1,b2,4.92,5.42,m);add(x1+0.03,x2-0.03,b1,b1+t,4.92,5.42,m);add(x1+0.03+t,x2-0.03-t,b1,b2,5.408,5.42,m);
+  add(x1+0.002,x2-0.002,y1+0.002,y2-0.002,4.892,4.91,mat.graph);add(xc-0.08,xc+0.08,y2-0.041,y2-0.029,4.875,4.892,mat.black);
+  add(x1+0.03,x1+0.03+t,b1,b2,4.91,5.41,m);add(x2-0.03-t,x2-0.03,b1,b2,4.91,5.41,m);add(x1+0.03,x2-0.03,b1,b1+t,4.91,5.41,m);add(x1+0.03+t,x2-0.03-t,b1,b2,5.398,5.41,m);
   if(fill)fill(g,xc,b1+t);tagFlap(g,key);flaps[key]={g,t:0,goal:0,max:0.42,slide:true};}
 // sink cabinet: two doors meeting in the middle; inside the bottle trap, the hoses and a bin
 bdoor('sk0',2.25,2.5,0.16,0.91,false,2.44);bdoor('sk1',2.5,2.75,0.16,0.91,true,2.56);
-{const pl=M('#e9e9e6',0.5);cyl(2.505,0.85,5.19,0.022,0.12,mat.chrome);cyl(2.505,0.71,5.19,0.035,0.16,pl);cyl(2.505,0.68,5.34,0.02,0.3,pl,{rx:Math.PI/2});
- [2.44,2.57].forEach(x=>cyl(x,0.8,5.43,0.008,0.2,mat.chrome,{seg:10}));box(2.29,2.47,0.178,0.58,4.98,5.28,M('#5d5852',0.7));}
+{const pl=M('#e9e9e6',0.5);cyl(2.505,0.85,5.18,0.022,0.12,mat.chrome);cyl(2.505,0.71,5.18,0.035,0.16,pl);cyl(2.505,0.68,5.33,0.02,0.3,pl,{rx:Math.PI/2});
+ [2.44,2.57].forEach(x=>cyl(x,0.8,5.42,0.008,0.2,mat.chrome,{seg:10}));box(2.29,2.47,0.178,0.58,4.97,5.27,M('#5d5852',0.7));}
 // water filter: three-stage flow filter on the right side wall of the sink cabinet, behind the right door;
 // a thin tube takes the clean water up to the drinking-water lever of the 3-in-1 mixer
 {const wp=M('#f2f2ef',0.45),fl=M('#cfe3ea',0.12,0,{transparent:true,opacity:0.7}),cart=M('#e8e2d2',0.9),blu=M('#2f6fb5',0.4);
- box(2.716,2.732,0.2,0.62,5.03,5.41,wp);box(2.62,2.716,0.55,0.61,5.04,5.4,wp);
- [5.1,5.22,5.34].forEach((z,i)=>{cyl(2.665,0.395,z,0.05,0.31,fl);cyl(2.665,0.395,z,0.03,0.27,cart);cyl(2.665,0.57,z,0.054,0.03,blu);});
- cyl(2.62,0.76,5.42,0.005,0.3,M('#3a8fd0',0.4),{seg:8});cyl(2.6,0.585,5.36,0.006,0.1,M('#3a8fd0',0.4),{seg:8,rz:Math.PI/2});}
+ box(2.716,2.732,0.2,0.62,5.02,5.4,wp);box(2.62,2.716,0.55,0.61,5.03,5.39,wp);
+ [5.09,5.21,5.33].forEach((z,i)=>{cyl(2.665,0.395,z,0.05,0.31,fl);cyl(2.665,0.395,z,0.03,0.27,cart);cyl(2.665,0.57,z,0.054,0.03,blu);});
+ cyl(2.62,0.76,5.41,0.005,0.3,M('#3a8fd0',0.4),{seg:8});cyl(2.6,0.585,5.35,0.006,0.1,M('#3a8fd0',0.4),{seg:8,rz:Math.PI/2});}
 // drawer stack 56 cm: cutlery tray on top, plates and bowls in the middle, pots at the bottom
-drawer('dr0',3.2,3.765,0.16,0.44,(g,xc,y)=>{const P={p:g};cyl(xc-0.11,y+0.08,5.15,0.11,0.16,mat.steel,P);cyl(xc-0.11,y+0.165,5.15,0.113,0.01,mat.steel,P);
-  cyl(xc+0.13,y+0.02,5.2,0.105,0.04,mat.black,P);});
-drawer('dr1',3.2,3.765,0.44,0.68,(g,xc,y)=>{const P={p:g};[0,1,2,3,4].forEach(i=>cyl(xc-0.11,y+0.005+i*0.014,5.15,0.11,0.01,mat.ceramic,P));
-  [0,1].forEach(i=>cyl(xc+0.12,y+0.03+i*0.05,5.15,0.075,0.05,mat.ceramic,{p:g,rt:0.085}));});
-drawer('dr2',3.2,3.765,0.68,0.91,(g,xc,y)=>{const P={p:g};box(xc-0.22,xc+0.22,y,y+0.006,4.95,5.32,mat.woodL,P);
-  [-0.22,-0.12,-0.02,0.08,0.22].forEach(x=>box(xc+x-0.004,xc+x+0.004,y,y+0.045,4.95,5.32,mat.woodL,P));box(xc-0.22,xc+0.22,y,y+0.045,5.316,5.32,mat.woodL,P);
-  [-0.17,-0.07,0.03].forEach(x=>[0,1].forEach(k=>box(xc+x+k*0.025-0.006,xc+x+k*0.025+0.006,y+0.006,y+0.014,4.98,5.18,mat.chrome,P)));});
-const front=(x1,x2,y1,y2,m=mat.graph)=>box(x1+0.002,x2-0.002,y1+0.002,y2-0.002,4.902,4.92,m);
-front(2.75,3.2,0.16,0.91,mat.appl);box(2.76,3.19,0.86,0.9,4.898,4.903,M('#d9d9d6',0.4));box(2.9,3.05,0.875,0.885,4.895,4.899,M('#3a8fd0',0.4,0,{emissive:'#2a6fb0',emissiveIntensity:0.6}));
+drawer('dr0',3.2,3.755,0.16,0.44,(g,xc,y)=>{const P={p:g};cyl(xc-0.11,y+0.08,5.14,0.11,0.16,mat.steel,P);cyl(xc-0.11,y+0.165,5.14,0.113,0.01,mat.steel,P);
+  cyl(xc+0.13,y+0.02,5.19,0.105,0.04,mat.black,P);});
+drawer('dr1',3.2,3.755,0.44,0.68,(g,xc,y)=>{const P={p:g};[0,1,2,3,4].forEach(i=>cyl(xc-0.11,y+0.005+i*0.014,5.14,0.11,0.01,mat.ceramic,P));
+  [0,1].forEach(i=>cyl(xc+0.12,y+0.03+i*0.05,5.14,0.075,0.05,mat.ceramic,{p:g,rt:0.085}));});
+drawer('dr2',3.2,3.755,0.68,0.91,(g,xc,y)=>{const P={p:g};box(xc-0.22,xc+0.22,y,y+0.006,4.94,5.31,mat.woodL,P);
+  [-0.22,-0.12,-0.02,0.08,0.22].forEach(x=>box(xc+x-0.004,xc+x+0.004,y,y+0.045,4.94,5.31,mat.woodL,P));box(xc-0.22,xc+0.22,y,y+0.045,5.306,5.31,mat.woodL,P);
+  [-0.17,-0.07,0.03].forEach(x=>[0,1].forEach(k=>box(xc+x+k*0.025-0.006,xc+x+k*0.025+0.006,y+0.006,y+0.014,4.97,5.17,mat.chrome,P)));});
+const front=(x1,x2,y1,y2,m=mat.graph)=>box(x1+0.002,x2-0.002,y1+0.002,y2-0.002,4.892,4.91,m);
+front(2.75,3.2,0.16,0.91,mat.appl);box(2.76,3.19,0.86,0.9,4.888,4.893,M('#d9d9d6',0.4));box(2.9,3.05,0.875,0.885,4.885,4.889,M('#3a8fd0',0.4,0,{emissive:'#2a6fb0',emissiveIntensity:0.6}));
 // compact built-in oven with a microwave mode under the hob: 59.5×45.4×56.8 in a niche 56.2×45×55.5 right under the worktop;
 // below it a 30 cm drawer for baking trays and dishes
-drawer('dro',3.765,4.365,0.16,0.455,(g,xc,y)=>{const P={p:g};[0,0.03,0.06].forEach(d=>box(xc-0.23,xc+0.23,y+d,y+d+0.018,4.97,5.36,mat.steel,P));
-  box(xc-0.17,xc+0.13,y+0.09,y+0.15,5.0,5.25,mat.ceramic,P);});
-{const ov=M('#1f1f21',0.22,0.35),gl=M('#0b0b0c',0.08,0.5),en=M('#2c2e31',0.35,0.15),enL=M('#3a3d41',0.3,0.2),x1=3.765,x2=4.365;
+drawer('dro',3.755,4.355,0.16,0.455,(g,xc,y)=>{const P={p:g};[0,0.03,0.06].forEach(d=>box(xc-0.23,xc+0.23,y+d,y+d+0.018,4.96,5.35,mat.steel,P));
+  box(xc-0.17,xc+0.13,y+0.09,y+0.15,4.99,5.24,mat.ceramic,P);});
+{const ov=M('#1f1f21',0.22,0.35),gl=M('#0b0b0c',0.08,0.5),en=M('#2c2e31',0.35,0.15),enL=M('#3a3d41',0.3,0.2),x1=3.755,x2=4.355;
  // body: shell round the cavity x 3.8..4.33, y 0.5..0.83, z 4.92..5.42
- box(x1,x2,0.455,0.5,4.92,5.5,en);box(x1,x2,0.83,0.91,4.92,5.5,en);box(x1,3.8,0.5,0.83,4.92,5.5,en);box(4.33,x2,0.5,0.83,4.92,5.5,en);box(3.8,4.33,0.5,0.83,5.42,5.5,en);
- box(3.8,4.33,0.5,0.502,4.92,5.42,enL,{cast:false});
+ box(x1,x2,0.455,0.5,4.91,5.49,en);box(x1,x2,0.83,0.91,4.91,5.49,en);box(x1,3.79,0.5,0.83,4.91,5.49,en);box(4.32,x2,0.5,0.83,4.91,5.49,en);box(3.79,4.32,0.5,0.83,5.41,5.49,en);
+ box(3.79,4.32,0.5,0.502,4.91,5.41,enL,{cast:false});
  // fan cover on the back wall, side runners on three levels, a wire rack with a baking dish, an enamel tray below
- cyl(4.065,0.665,5.418,0.11,0.004,enL,{rx:Math.PI/2,seg:40});cyl(4.065,0.665,5.414,0.03,0.004,mat.steel,{rx:Math.PI/2,seg:24});
- [0.57,0.645,0.72].forEach(y=>[3.8,4.322].forEach(x=>box(x,x+0.008,y,y+0.006,4.95,5.4,mat.steel,{cast:false})));
- box(3.806,4.324,0.651,0.657,4.95,5.39,mat.chrome,{cast:false});box(3.806,4.324,0.651,0.657,4.95,4.956,mat.chrome);
- for(let x=3.83;x<4.31;x+=0.03)box(x,x+0.003,0.652,0.656,4.956,5.39,mat.chrome,{cast:false});
- box(3.93,4.2,0.657,0.71,5.05,5.3,mat.ceramic);box(3.945,4.185,0.69,0.708,5.065,5.285,M('#c58a4e',0.8));
- box(3.806,4.324,0.576,0.586,4.95,5.39,M('#1a1b1d',0.3,0.2));
+ cyl(4.055,0.665,5.408,0.11,0.004,enL,{rx:Math.PI/2,seg:40});cyl(4.055,0.665,5.404,0.03,0.004,mat.steel,{rx:Math.PI/2,seg:24});
+ [0.57,0.645,0.72].forEach(y=>[3.79,4.312].forEach(x=>box(x,x+0.008,y,y+0.006,4.94,5.39,mat.steel,{cast:false})));
+ box(3.796,4.314,0.651,0.657,4.94,5.38,mat.chrome,{cast:false});box(3.796,4.314,0.651,0.657,4.94,4.946,mat.chrome);
+ for(let x=3.82;x<4.3;x+=0.03)box(x,x+0.003,0.652,0.656,4.946,5.38,mat.chrome,{cast:false});
+ box(3.92,4.19,0.657,0.71,5.04,5.29,mat.ceramic);box(3.935,4.175,0.69,0.708,5.055,5.275,M('#c58a4e',0.8));
+ box(3.796,4.314,0.576,0.586,4.94,5.38,M('#1a1b1d',0.3,0.2));
  // warm lamp in the top back corner
- box(4.25,4.31,0.81,0.829,5.33,5.4,M('#ffe6b8',0.4,0,{emissive:'#ffcf87',emissiveIntensity:1.2}),{cast:false});
+ box(4.24,4.3,0.81,0.829,5.32,5.39,M('#ffe6b8',0.4,0,{emissive:'#ffcf87',emissiveIntensity:1.2}),{cast:false});
  // fixed control strip with the display
- box(3.7675,4.3625,0.835,0.909,4.89,4.92,ov);box(3.79,4.34,0.85,0.9,4.887,4.89,M('#2b2b2e',0.3,0.3));
- box(4.025,4.105,0.865,0.885,4.885,4.887,M('#3a8fd0',0.4,0,{emissive:'#2a6fb0',emissiveIntensity:0.6}));
+ box(3.7575,4.3525,0.835,0.909,4.88,4.91,ov);box(3.78,4.33,0.85,0.9,4.877,4.88,M('#2b2b2e',0.3,0.3));
+ box(4.015,4.095,0.865,0.885,4.875,4.877,M('#3a8fd0',0.4,0,{emissive:'#2a6fb0',emissiveIntensity:0.6}));
  // door: hinged on its bottom edge, folds down towards the room; outer glass, inner glass, handle on two standoffs
- const py=0.456,pz=4.92,g=new THREE.Group();g.position.set(0,py,pz);S.add(g);
+ const py=0.456,pz=4.91,g=new THREE.Group();g.position.set(0,py,pz);S.add(g);
  const add=(a,b,c,d,e,f,m)=>box(a,b,c-py,d-py,e-pz,f-pz,m,{p:g});
- add(3.7675,4.3625,0.456,0.834,4.89,4.92,ov);add(3.83,4.3,0.5,0.77,4.887,4.89,gl);add(3.82,4.31,0.49,0.79,4.92,4.924,M('#141416',0.1,0.4));
- add(3.85,4.28,0.805,0.821,4.858,4.872,mat.steel);[3.87,4.26].forEach(x=>add(x-0.008,x+0.008,0.807,0.819,4.872,4.89,mat.steel));
+ add(3.7575,4.3525,0.456,0.834,4.88,4.91,ov);add(3.82,4.29,0.5,0.77,4.877,4.88,gl);add(3.81,4.3,0.49,0.79,4.91,4.914,M('#141416',0.1,0.4));
+ add(3.84,4.27,0.805,0.821,4.848,4.862,mat.steel);[3.86,4.25].forEach(x=>add(x-0.008,x+0.008,0.807,0.819,4.862,4.88,mat.steel));
  tagFlap(g,'ov');flaps.ov={g,t:0,goal:0,max:1.48,axis:'x',sign:-1};}
-box(2.25,4.365,0.91,0.95,4.88,5.5,mat.ctop);
-box(2.3,2.71,0.95,0.954,4.97,5.41,mat.steel);box(2.33,2.68,0.9545,0.9555,5.0,5.38,M('#8f9498',0.35,0.7));
-cyl(2.505,1.112,5.43,0.017,0.32,mat.chrome);cyl(2.505,1.262,5.35,0.014,0.16,mat.chrome,{rx:Math.PI/2});cyl(2.505,1.232,5.27,0.013,0.06,mat.chrome);cyl(2.535,1.0,5.43,0.008,0.05,mat.chrome,{rz:Math.PI/2,seg:10});box(2.555,2.565,0.99,1.03,5.425,5.435,mat.chrome);
+box(2.25,4.355,0.91,0.95,4.87,5.49,mat.ctop);
+box(2.3,2.71,0.95,0.954,4.96,5.4,mat.steel);box(2.33,2.68,0.9545,0.9555,4.99,5.37,M('#8f9498',0.35,0.7));
+cyl(2.505,1.112,5.42,0.017,0.32,mat.chrome);cyl(2.505,1.262,5.34,0.014,0.16,mat.chrome,{rx:Math.PI/2});cyl(2.505,1.232,5.26,0.013,0.06,mat.chrome);cyl(2.535,1.0,5.42,0.008,0.05,mat.chrome,{rz:Math.PI/2,seg:10});box(2.555,2.565,0.99,1.03,5.415,5.425,mat.chrome);
 // induction hob, two zones, centred under the hood
-box(3.915,4.215,0.95,0.956,4.96,5.45,mat.hobGlass);
+box(3.905,4.205,0.95,0.956,4.95,5.44,mat.hobGlass);
 {const ring=M('#7a7a7a',0.4,0.2),mark=M('#9a9a9a',0.4,0.2);
- [5.13,5.33].forEach(z=>{cyl(4.065,0.9565,z,0.092,0.001,ring,{cast:false,seg:48});cyl(4.065,0.9572,z,0.087,0.001,mat.hobGlass,{cast:false,seg:48});});
- [3.99,4.03,4.1,4.14].forEach(x=>box(x-0.008,x+0.008,0.9562,0.9572,4.998,5.004,mark,{cast:false}));
- box(4.055,4.075,0.9562,0.9572,4.99,5.012,mark,{cast:false});}
-box(2.25,4.365,0.95,1.51,5.488,5.5,mat.back1,{cast:false});box(4.353,4.365,0.95,1.51,4.9,5.488,mat.back2,{cast:false});
-box(3.765,4.353,1.51,1.65,5.488,5.5,mat.back2,{cast:false});box(4.353,4.365,1.51,1.65,5.18,5.488,mat.back2,{cast:false});
+ [5.12,5.32].forEach(z=>{cyl(4.055,0.9565,z,0.092,0.001,ring,{cast:false,seg:48});cyl(4.055,0.9572,z,0.087,0.001,mat.hobGlass,{cast:false,seg:48});});
+ [3.98,4.02,4.09,4.13].forEach(x=>box(x-0.008,x+0.008,0.9562,0.9572,4.988,4.994,mark,{cast:false}));
+ box(4.045,4.065,0.9562,0.9572,4.98,5.002,mark,{cast:false});}
+box(2.25,4.355,0.95,1.51,5.478,5.49,mat.back1,{cast:false});box(4.343,4.355,0.95,1.51,4.89,5.478,mat.back2,{cast:false});
+box(3.755,4.343,1.51,1.65,5.478,5.49,mat.back2,{cast:false});box(4.343,4.355,1.51,1.65,5.17,5.478,mat.back2,{cast:false});
 // over the sink the lower tier is a dish drainer (no bottom, drip tray), the tier above is storage
-[[2.25,2.75],[2.75,3.2],[3.2,3.765]].forEach(([a,b],i)=>{cab(a,b,1.51,2.15,5.18,5.5,i?[1.83]:[],i===0);cab(a,b,2.15,TOPC,5.18,5.5,[2.42]);
-  sdoor('u'+i,a,b,1.51,2.15,5.18,i===1);sdoor('t'+i,a,b,2.15,TOPC,5.18,i===1);});
-box(2.26,3.755,1.503,1.508,5.24,5.26,lampMat('kitchen',mat.led),{cast:false,p:groups.hung});
+[[2.25,2.75],[2.75,3.2],[3.2,3.755]].forEach(([a,b],i)=>{cab(a,b,1.51,2.15,5.17,5.49,i?[1.83]:[],i===0);cab(a,b,2.15,TOPC,5.17,5.49,[2.42]);
+  sdoor('u'+i,a,b,1.51,2.15,5.17,i===1);sdoor('t'+i,a,b,2.15,TOPC,5.17,i===1);});
+box(2.26,3.745,1.503,1.508,5.23,5.25,lampMat('kitchen',mat.led),{cast:false,p:groups.hung});
 // dishes behind the doors
 {const P={p:groups.hung},gl=M('#dfe9ec',0.15,0,{transparent:true,opacity:0.55});
  // dish drainer: plate rack below, cup rack above, a drip tray under them; water drips into the sink
  {const a=2.266,b=2.734,xc=2.5,L=b-a,w=mat.chrome,rod=(y,z)=>cyl(xc,y,z,0.0035,L,w,{p:groups.hung,rz:Math.PI/2,seg:6,cast:false});
-  box(a+0.004,b-0.004,1.526,1.534,5.2,5.48,M('#cfd4d6',0.35,0,{transparent:true,opacity:0.85}),P);
-  [5.24,5.44].forEach(z=>{rod(1.56,z);for(let x=a+0.02;x<b-0.01;x+=0.028)cyl(x,1.595,z,0.0025,0.07,w,{p:groups.hung,seg:5,cast:false});});rod(1.55,5.34);
-  for(let k=0;k<9;k++)cyl(a+0.034+k*0.05,1.66,5.34,0.105,0.007,mat.ceramic,{p:groups.hung,rz:Math.PI/2,seg:28});
-  [5.22,5.27,5.32,5.37,5.42,5.47].forEach(z=>rod(1.89,z));rod(1.905,5.2);rod(1.905,5.48);
-  [[2.33,5.27],[2.43,5.27],[2.33,5.41],[2.43,5.41]].forEach(([x,z])=>cyl(x,1.936,z,0.042,0.085,mat.ceramic,{p:groups.hung,rt:0.036}));
-  [[2.56,5.27],[2.66,5.27]].forEach(([x,z])=>cyl(x,1.95,z,0.035,0.11,gl,{p:groups.hung,rt:0.03}));
-  [[2.6,5.41]].forEach(([x,z])=>cyl(x,1.925,z,0.075,0.065,mat.ceramic,{p:groups.hung,rt:0.04}));}
+  box(a+0.004,b-0.004,1.526,1.534,5.19,5.47,M('#cfd4d6',0.35,0,{transparent:true,opacity:0.85}),P);
+  [5.23,5.43].forEach(z=>{rod(1.56,z);for(let x=a+0.02;x<b-0.01;x+=0.028)cyl(x,1.595,z,0.0025,0.07,w,{p:groups.hung,seg:5,cast:false});});rod(1.55,5.33);
+  for(let k=0;k<9;k++)cyl(a+0.034+k*0.05,1.66,5.33,0.105,0.007,mat.ceramic,{p:groups.hung,rz:Math.PI/2,seg:28});
+  [5.21,5.26,5.31,5.36,5.41,5.46].forEach(z=>rod(1.89,z));rod(1.905,5.19);rod(1.905,5.47);
+  [[2.33,5.26],[2.43,5.26],[2.33,5.4],[2.43,5.4]].forEach(([x,z])=>cyl(x,1.936,z,0.042,0.085,mat.ceramic,{p:groups.hung,rt:0.036}));
+  [[2.56,5.26],[2.66,5.26]].forEach(([x,z])=>cyl(x,1.95,z,0.035,0.11,gl,{p:groups.hung,rt:0.03}));
+  [[2.6,5.4]].forEach(([x,z])=>cyl(x,1.925,z,0.075,0.065,mat.ceramic,{p:groups.hung,rt:0.04}));}
  // storage over the drainer: containers, spare dishes, napkins
- [2.31,2.4,2.49].forEach(x=>cyl(x,2.21,5.3,0.04,0.09,gl,P));box(2.56,2.72,2.166,2.26,5.22,5.46,M('#e8e2d8',0.8),P);
- [0,1,2].forEach(k=>box(2.3,2.5,2.166+k*0.05,2.21+k*0.05,5.36,5.47,M(['#c9d6d6','#e6dccf','#dfe7e8'][k],0.6),P));
- box(2.64,2.72,2.432,2.56,5.26,5.44,M('#b8714f',0.9),P);
- [2.86,2.98,3.1].forEach(x=>{cyl(x,1.57,5.3,0.042,0.085,mat.ceramic,P);cyl(x,1.9,5.38,0.035,0.11,gl,P);});
- [3.38,3.5,3.62].forEach((x,i)=>{cyl(x,1.607,5.33,0.05,0.16,gl,P);cyl(x,1.692,5.33,0.052,0.02,i===1?mat.oak:mat.black,P);});
- box(2.35,2.62,2.432,2.55,5.24,5.46,M('#d9cbb4',0.9),P);box(2.85,3.15,2.432,2.56,5.24,5.46,M('#c9b89c',0.9),P);}
+ [2.31,2.4,2.49].forEach(x=>cyl(x,2.21,5.29,0.04,0.09,gl,P));box(2.56,2.72,2.166,2.26,5.21,5.45,M('#e8e2d8',0.8),P);
+ [0,1,2].forEach(k=>box(2.3,2.5,2.166+k*0.05,2.21+k*0.05,5.35,5.46,M(['#c9d6d6','#e6dccf','#dfe7e8'][k],0.6),P));
+ box(2.64,2.72,2.432,2.56,5.25,5.43,M('#b8714f',0.9),P);
+ [2.86,2.98,3.1].forEach(x=>{cyl(x,1.57,5.29,0.042,0.085,mat.ceramic,P);cyl(x,1.9,5.37,0.035,0.11,gl,P);});
+ [3.38,3.5,3.62].forEach((x,i)=>{cyl(x,1.607,5.32,0.05,0.16,gl,P);cyl(x,1.692,5.32,0.052,0.02,i===1?mat.oak:mat.black,P);});
+ box(2.35,2.62,2.432,2.55,5.23,5.45,M('#d9cbb4',0.9),P);box(2.85,3.15,2.432,2.56,5.23,5.45,M('#c9b89c',0.9),P);}
 // hood column at the bath wall: built-in hood 60 cm, the duct hidden in the cabinets above
-box(3.767,4.363,1.65,1.78,5.18,5.5,mat.steel,{p:groups.hung});box(3.767,4.363,1.65,1.78,5.16,5.18,M('#2b2b2e',0.3,0.4),{p:groups.hung});
-box(3.8,4.33,1.646,1.65,5.2,5.48,M('#8e9397',0.35,0.7),{cast:false,p:groups.hung});
-cab(3.765,4.365,1.78,2.15,5.18,5.5);cab(3.765,4.365,2.15,TOPC,5.18,5.5);cyl(4.065,(1.78+CEIL)/2,5.34,0.075,CEIL-1.78,mat.steel,{p:groups.hung});
-sdoor('h1',3.765,4.365,1.78,2.15,5.18,true);sdoor('h2',3.765,4.365,2.15,TOPC,5.18,true);
+box(3.757,4.353,1.65,1.78,5.17,5.49,mat.steel,{p:groups.hung});box(3.757,4.353,1.65,1.78,5.15,5.17,M('#2b2b2e',0.3,0.4),{p:groups.hung});
+box(3.79,4.32,1.646,1.65,5.19,5.47,M('#8e9397',0.35,0.7),{cast:false,p:groups.hung});
+cab(3.755,4.355,1.78,2.15,5.17,5.49);cab(3.755,4.355,2.15,TOPC,5.17,5.49);cyl(4.055,(1.78+CEIL)/2,5.33,0.075,CEIL-1.78,mat.steel,{p:groups.hung});
+sdoor('h1',3.755,4.355,1.78,2.15,5.17,true);sdoor('h2',3.755,4.355,2.15,TOPC,5.17,true);
 // all wall cabinets over the worktop 32 deep, both tiers in one plane; only the cabinet over the fridge is 60. The 10 cm filler over them, flush: the stretch ceiling's profile is fixed to it
-box(1.65,2.25,TOPC,CEIL,4.88,5.5,mat.upper,{p:groups.hung});box(2.25,4.365,TOPC,CEIL,5.18,5.5,mat.upper,{p:groups.hung});
-cyl(3.45,1.052,5.3,0.075,0.2,mat.ceramic);box(3.25,3.58,0.95,0.962,5.2,5.45,mat.oak);cyl(2.95,0.992,5.25,0.12,0.07,mat.ceramic,{rt:0.14});
-sph(2.92,1.042,5.23,0.045,0.045,0.045,M('#d9822b',0.6));sph(2.99,1.042,5.27,0.045,0.045,0.045,M('#c43b2e',0.6));
-cyl(2.69,1.032,5.43,0.03,0.16,M('#e9e4da',0.4));
+box(1.65,2.25,TOPC,CEIL,4.87,5.49,mat.upper,{p:groups.hung});box(2.25,4.355,TOPC,CEIL,5.17,5.49,mat.upper,{p:groups.hung});
+cyl(3.45,1.052,5.29,0.075,0.2,mat.ceramic);box(3.25,3.58,0.95,0.962,5.19,5.44,mat.oak);cyl(2.95,0.992,5.24,0.12,0.07,mat.ceramic,{rt:0.14});
+sph(2.92,1.042,5.22,0.045,0.045,0.045,M('#d9822b',0.6));sph(2.99,1.042,5.26,0.045,0.045,0.045,M('#c43b2e',0.6));
+cyl(2.69,1.032,5.42,0.03,0.16,M('#e9e4da',0.4));
 
 // ---------- bedroom
 wardIn(3.39,3.97,[[0,1.0,'shelf'],[1.0,2.0,'hang']],9);block(3.39,3.99,0,2.0);
@@ -870,8 +872,8 @@ function makeSwitch(id,x,z,nx,nz,keys,hw=0.2,y=0.9){const g=new THREE.Group();g.
 makeSwitch('Вк1',0.36,5.5,0,-1,['hall'],0.115);
 makeSwitch('Вк5',0.36,5.5,0,-1,['master'],0.115,1.0);   // master right above Вк1, one axis
 makeSwitch('Вк2',0,2.88,1,0,['living']);
-makeSwitch('Вк3',4.365,4.55,-1,0,['bath','fan'],0.115);
-makeSwitch('Вк6',4.365,4.67,-1,0,['kitchen'],0.115);   // kitchen light: next to Вк3 at the end of the run, on the kitchen side
+makeSwitch('Вк3',4.355,4.55,-1,0,['bath','fan'],0.115);
+makeSwitch('Вк6',4.355,4.67,-1,0,['kitchen'],0.115);   // kitchen light: next to Вк3 at the end of the run, on the kitchen side
 makeSwitch('Вк4',4.48,3.435,0,-1,['bed','bedtrack']);
 makeSwitch('Вк7',3.05,0,0,1,['balcony','ambient']);   // living room by the window, over socket Г5: balcony light and the strip over the curtains
 // ---------- sockets and cable outputs: numbers, places and heights as on the electrics board; a tap tells what each one is for
@@ -882,10 +884,10 @@ const SOCK=[
  ['Г3',0,0.19,1,0,0.3,2,0,0,'у дивана со стороны окна: торшер, зарядка'],['Г4',0,2.6,1,0,0.3,2,0,0,'в тумбе у торца дивана: зарядка робота-пылесоса'],
  ['Г5',3.05,0,0,1,0.3,1,0,0,'у окна: пылесос, гирлянда, обогреватель'],
  ['П1',0.48,5.5,0,-1,0.3,1,0,0,'под скамьёй ниши: сушилка для обуви, пылесос'],
- ['К1',1.8,5.5,0,-1,0.6,1,0,0,'за холодильником'],['К2',3.27,5.482,0,-1,0.3,1,0,0,'посудомойка: в тумбе с ящиками, за нижним ящиком; одна линия с духовкой К7'],
- ['К3',3.62,5.482,0,-1,0.6,0,0,0,'индукционная панель, клеммник за ящиками'],['К7',3.43,5.482,0,-1,0.3,1,0,0,'духовка: в тумбе с ящиками, за нижним ящиком; одна линия с посудомойкой К2'],
- ['К4',3.0,5.488,0,-1,1.15,4,0,0,'над столешницей: чайник, тостер, кофемашина, блендер'],['К5',4.23,5.492,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
- ['К6',2.6,5.492,0,-1,2.3,0,0,0,'подсветка столешницы: блок питания в верхнем шкафу; линия подсветки 8'],
+ ['К1',1.8,5.49,0,-1,0.6,1,0,0,'за холодильником'],['К2',3.27,5.472,0,-1,0.3,1,0,0,'посудомойка: в тумбе с ящиками, за нижним ящиком; одна линия с духовкой К7'],
+ ['К3',3.62,5.472,0,-1,0.6,0,0,0,'индукционная панель, клеммник за ящиками'],['К7',3.43,5.472,0,-1,0.3,1,0,0,'духовка: в тумбе с ящиками, за нижним ящиком; одна линия с посудомойкой К2'],
+ ['К4',3.0,5.478,0,-1,1.15,4,0,0,'над столешницей: чайник, тостер, кофемашина, блендер'],['К5',4.22,5.482,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
+ ['К6',2.6,5.482,0,-1,2.3,0,0,0,'подсветка столешницы: блок питания в верхнем шкафу; линия подсветки 8'],
  ['П2',0.02,4.65,1,0,0.15,0,0,0,'в шкафу внизу, под щитком: блок питания ленты Л10 под шкафом, датчик движения в цоколе; линия подсветки 8'],
  
  ['С5',5.16,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны тумбы: зарядка телефона'],['С6',6.4,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны стены: зарядка телефона'],
