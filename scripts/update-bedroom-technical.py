@@ -1,7 +1,7 @@
 """Revise the existing technical PDF after the approved bedroom-lamp change.
 
 Pass an explicit pre-revision PDF with --source. Replaces photo resources only,
-adds notes in unused sidebar space on sheets 20/32, preserves all 35 sheets,
+adds notes in unused sidebar space on sheets 20/32, preserves all sheets (36 with the plaster sheet),
 vector plans, electrical connection centres and dimensions. Run after captures.
 """
 from pathlib import Path
@@ -51,13 +51,14 @@ def main(source):
                                  'Утверждено пользователем 01.12.2026.']):
             c.drawString(x,y-20-i*15,line)
         c.save();buf.seek(0);page.merge_page(PdfReader(buf).pages[0])
-    writer.add_metadata({'/Subject':'Бра спальни обновлены 01.12.2026; 35 листов, привязки сохранены'})
+    count=len(writer.pages)
+    writer.add_metadata({'/Subject':f'Бра спальни обновлены 01.12.2026; {count} листов, привязки сохранены'})
     output=ROOT/'proekt/dizain-proekt.pdf'
     writer.write(output)
     subprocess.run(['pdftoppm','-scale-to','728','-jpeg','-jpegopt','quality=90',str(output),str(ROOT/'tmp/lamps/technical')],check=True)
-    for i in range(1,36):
+    for i in range(1,count+1):
         Image.open(ROOT/f'tmp/lamps/technical-{i:02d}.jpg').save(ROOT/f'proekt/pages/{i:02d}.jpg',quality=90)
-    print(f'Technical PDF: 35 sheets; {len(replaced)} photo resources refreshed')
+    print(f'Technical PDF: {count} sheets; {len(replaced)} photo resources refreshed')
 
 
 if __name__=='__main__':
