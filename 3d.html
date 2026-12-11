@@ -236,7 +236,7 @@ const floorM=new THREE.MeshStandardMaterial({map:rep(lamT,6.58/2.4,5.5/2.4),roug
 plane(0,6.58,0,5.5,0,floorM);
 plane(0.6,1.62,5.5,5.75,0,M('#e8e2d8',0.95));
 const tileM=(w,d)=>new THREE.MeshStandardMaterial({map:rep(floorTileT,w/0.3,d/0.3),roughness:0.3});
-plane(1.72,4.365,4.375,5.5,0.002,tileM(2.645,1.125));plane(1.62,1.72,4.375,4.425,0.002,tileM(0.1,0.05));   // no tile under the kitchen-hall partition
+plane(1.72,4.365,4.375,5.5,0.002,tileM(2.645,1.125));   // no tile under the kitchen-hall partition
 plane(4.365,6.58,3.565,5.5,0.002,tileM(2.215,1.935));
 
 // ---------- shell
@@ -491,8 +491,8 @@ cyl(3.1,0.77,2.83,0.13,0.025,mat.ceramic);sph(3.07,0.81,2.81,0.04,0.04,0.04,M('#
 // ---------- kitchen: panel, fridge, sink, dishwasher, induction hob near the bath wall
 // plaster 10 mm on the wall behind the run and on the bathroom wall from the kitchen side (the run is 2635 between the bathroom wall and the partition)
 box(1.72,4.355,0,CEIL,5.49,5.5,mat.wall,{cast:false});box(4.355,4.365,0,CEIL,4.425,5.49,mat.wall,{cast:false});box(4.355,4.365,2.05,CEIL,3.615,4.425,mat.wall,{cast:false});box(4.355,4.365,0,CEIL,3.56,3.615,mat.wall,{cast:false});
-// new partition 100 mm between the kitchen and the hall, from the back wall to the near jamb line of the bathroom door (y 4.425), floor to ceiling
-wall(1.62,1.72,4.425,5.5,0,CEIL,true);
+// new partition 100 mm between the kitchen and the hall, from the back wall to the edge of the kitchen floor tile (y 4.375), floor to ceiling
+wall(1.62,1.72,4.375,5.5,0,CEIL,true);
 box(1.725,2.315,0,1.85,4.9,5.49,mat.fridge,{block:true});
 box(1.726,2.314,0.735,0.745,4.895,4.902,mat.black,{cast:false});
 box(2.26,2.28,0.3,0.62,4.865,4.895,mat.chrome);box(2.26,2.28,0.95,1.5,4.865,4.895,mat.chrome);
