@@ -194,7 +194,7 @@ const floorM=new THREE.MeshStandardMaterial({map:rep(lamT,6.58/2.4,5.5/2.4),roug
 plane(0,6.58,0,5.5,0,floorM);
 plane(0.6,1.62,5.5,5.75,0,M('#e8e2d8',0.95));
 const tileM=(w,d)=>new THREE.MeshStandardMaterial({map:rep(floorTileT,w/0.3,d/0.3),roughness:0.3});
-plane(1.62,4.365,4.375,5.5,0.002,tileM(2.745,1.125));
+plane(1.72,4.365,4.375,5.5,0.002,tileM(2.645,1.125));plane(1.62,1.72,4.375,4.425,0.002,tileM(0.1,0.05));   // no tile under the kitchen-hall partition
 plane(4.365,6.58,3.565,5.5,0.002,tileM(2.215,1.935));
 
 // ---------- shell
