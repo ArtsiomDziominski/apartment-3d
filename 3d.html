@@ -436,7 +436,7 @@ blockCircle(0.3,0.21,0.16);
 // curtain niches over the windows, wall to wall: a slot in the stretch ceiling (living room 23 cm, bedroom 36 cm — past the sill)
 // with a two-row curtain track (tulle and curtains) and a warm 230 V LED strip (2700 K) that washes them from above;
 // no supply: the cable runs straight into the strip from box РК9 (LED line 8); click the slot to switch.
-// The strip on the back of the TV has its own supply on output Г6; under the hall wardrobe a 24 V strip with a motion sensor lights the floor
+// The strip on the back of the TV has its own supply on output Г6; under the hall wardrobe a 24 V strip on the right key of Вк1 lights the floor
 {const glowTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),d=g.createImageData(w,h);
    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=Math.round(255*Math.max(0,Math.min(1,f(x/(w-1),1-y/(h-1))))),i=(y*w+x)*4;d.data[i]=d.data[i+1]=d.data[i+2]=a;d.data[i+3]=255;}
    g.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return t;};
@@ -473,7 +473,7 @@ blockCircle(0.3,0.21,0.16);
  const halo=glowBase(glowTex(256,180,(u,v)=>{const z=z0+u*(z1-z0),y=y0+v*(y1-y0),dz=Math.max(0.84-z,0,z-1.94),dy=Math.max(0.91-y,0,y-1.49),d=Math.hypot(dz,dy);
    return Math.max(0,Math.exp(-d/0.1)-Math.exp(-cut/0.1))/(1-Math.exp(-cut/0.1));}),1.25,'tvled');
  quad([[3.2685,y0,z0],[3.2685,y0,z1],[3.2685,y1,z1],[3.2685,y1,z0]],[[0,0],[1,0],[1,1],[0,1]],halo,groups.hung);
- // hall wardrobe: strip under the carcass bottom, in front of the plinth; it washes the floor in front of the doors (motion sensor in the plinth)
+ // hall wardrobe: strip under the carcass bottom, in front of the plinth; it washes the floor in front of the doors (right key of Вк1, under the master)
  lampHit(box(0.535,0.55,0.054,0.062,3.6,4.77,lampMat('plinth',mat.led),{cast:false}),'plinth');
  const pg=glowBase(glowTex(128,64,(u,v)=>Math.pow(1-u,2.2)*Math.min(1,v/0.06,(1-v)/0.06)),0.9,'plinth');
  quad([[0.53,0.003,3.57],[1.05,0.003,3.57],[1.05,0.003,4.8],[0.53,0.003,4.8]],[[0,0],[1,0],[1,1],[0,1]],pg,S);}
@@ -855,9 +855,9 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
     if(sh){l.shadow.mapSize.set(coarse?256:512,coarse?256:512);l.shadow.camera.near=0.05;l.shadow.bias=-0.004;}
     lampOf(k).lights.push({l,di,dd,ni,nd,sh});});
 
-// ---------- light switches at 900 mm: a click on a key switches its light; Вк5 by the entrance is the master for all ceiling lights
+// ---------- light switches at 900 mm: a click on a key switches its light; Вк5 by the entrance is the master for all ceiling lights and the hall wardrobe strip
 const SW={living:1,ambient:1,tvled:1,plinth:1,balcony:0,kitchen:1,hall:1,bed:1,bedtrack:1,bath:1,mirror:1,fan:0,floor:1,desk:1,bra1:1,bra2:1};let master=1;
-const MAINS=new Set(['living','kitchen','hall','bed','bedtrack','bath','fan']);
+const MAINS=new Set(['living','kitchen','hall','plinth','bed','bedtrack','bath','fan']);
 const lit=k=>!!SW[k]&&(!MAINS.has(k)||!!master);
 const swM={plate:M('#f4f2ee',0.4),key:M('#fbfaf7',0.35),off:M('#cfc9bf',0.6),glow:M('#ff9a40',0.5,0,{emissive:'#ff7a1a',emissiveIntensity:1.3}),hit:new THREE.MeshBasicMaterial({visible:false})};
 const SWITCHES={};
@@ -869,8 +869,8 @@ function makeSwitch(id,x,z,nx,nz,keys,hw=0.2,y=0.9){const g=new THREE.Group();g.
     add(kw,0.066,0.006,0,0,0,swM.key,r).userData.sw={id,i};
     s.keys.push({k,r,ind:add(Math.min(0.014,kw*0.5),0.005,0.002,0,-0.026,0.0035,swM.off,r)});});
   add(hw,0.2,0.05,0,0,0.025,swM.hit).userData.sw={id,i:-1};SWITCHES[id]=s;}
-makeSwitch('Вк1',0.36,5.5,0,-1,['hall'],0.115);
-makeSwitch('Вк5',0.36,5.5,0,-1,['master'],0.115,1.0);   // master right above Вк1, one axis
+makeSwitch('Вк1',0.36,5.5,0,-1,['hall','plinth'],0.115);   // two keys: left — hall track, right — strip under the hall wardrobe
+makeSwitch('Вк5',0.36,5.5,0,-1,['master'],0.115,1.1);   // master 1100, above Вк1 on one axis
 makeSwitch('Вк2',0,3.45,1,0,['living']);
 makeSwitch('Вк3',4.355,4.55,-1,0,['bath','fan'],0.115);
 makeSwitch('Вк6',4.355,4.67,-1,0,['kitchen'],0.115);   // kitchen light: next to Вк3 at the end of the run, on the kitchen side
@@ -888,7 +888,7 @@ const SOCK=[
  ['К3',3.62,5.472,0,-1,0.6,0,0,0,'индукционная панель, клеммник за ящиками'],['К7',3.5,5.472,0,-1,0.3,1,0,0,'духовка: в тумбе с ящиками, за нижним ящиком; одна линия с посудомойкой К2'],
  ['К4',3.0,5.478,0,-1,1.15,4,0,0,'над столешницей: чайник, тостер, кофемашина, блендер'],['К5',4.22,5.482,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
  ['К6',2.6,5.482,0,-1,2.3,0,0,0,'подсветка столешницы: блок питания в верхнем шкафу; линия подсветки 8'],
- ['П2',0.02,4.65,1,0,0.15,0,0,0,'в шкафу внизу, под щитком: блок питания ленты Л10 под шкафом, датчик движения в цоколе; линия подсветки 8'],
+ ['П2',0.02,4.65,1,0,0.15,0,0,0,'в шкафу внизу, под щитком: блок питания ленты Л10 под шкафом; включает правая клавиша Вк1, питание от коробки РК1, линия 7'],
  
  ['С5',5.16,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны тумбы: зарядка телефона'],['С6',6.4,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны стены: зарядка телефона'],
  ['С7',5.16,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны тумбы, выключатель на самом бра'],['С8',6.4,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны стены, выключатель на самом бра'],
@@ -910,7 +910,7 @@ const SOCK=[
    else add(0.016,0.013,0.003,cx,0,0.0105,sm.hole);}                                             // LAN
   if(lid)add(W-0.006,0.074,0.016,0,0.002,0.017,sm.lid);
   add(W+0.04,0.12,0.03,0,0,0.015,swM.hit);});}
-const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['свет на кухне','включён','выключен'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка карниза в гостиной','включена','выключена'],tvled:['подсветка за телевизором','включена','выключена'],plinth:['подсветка под шкафом прихожей — от датчика движения','включена','выключена'],balcony:['свет на балконе','включён','выключен'],
+const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['свет на кухне','включён','выключен'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка карниза в гостиной','включена','выключена'],tvled:['подсветка за телевизором','включена','выключена'],plinth:['подсветка под шкафом прихожей','включена','выключена'],balcony:['свет на балконе','включён','выключен'],
   bath:['свет в ванной','включён','выключен'],mirror:['подсветка зеркала','включена','выключена'],fan:['вытяжка в ванной','включена','выключена'],bed:['магнитная люстра в спальне','включена','выключена'],bedtrack:['трек в спальне','включён','выключен'],
   floor:['торшер','включён','выключен'],bra1:['бра над изголовьем со стороны тумбы','включено','выключено'],bra2:['бра над изголовьем со стороны стены','включено','выключено'],desk:['лампа на столе','включена','выключена']};
 function applyLights(){const n=NIGHT.on;
@@ -921,7 +921,7 @@ function applyLights(){const n=NIGHT.on;
     q.ind.material=n&&!(q.k==='master'?master:lit(q.k))?swM.glow:swM.off;}));
   R.shadowMap.needsUpdate=true;dirty=true;}
 function toggleLight(k,id){let t;
-  if(k==='master'){master=master?0:1;t=master?'мастер включён — свет снова слушается выключателей':'мастер выключен — весь верхний свет погашен';}
+  if(k==='master'){master=master?0:1;t=master?'мастер включён — свет снова слушается выключателей':'мастер выключен — весь верхний свет и лента под шкафом прихожей погашены';}
   else{SW[k]=SW[k]?0:1;const N=LNAME[k];t=N[0]+' '+(SW[k]?N[1]:N[2]);if(SW[k]&&MAINS.has(k)&&!master)t+=', но мастер Вк5 у входа выключен';}
   applyLights();flash((id?id+' · ':'')+t.charAt(0).toUpperCase()+t.slice(1));}
 // night: moonlight through the windows, the lamps do the rest; only walls and doors cast shadows then, to keep it quick
@@ -941,7 +941,7 @@ const VIEWS={
   'obzor-okna':{name:'Обзор со стороны окон',sub:'гостиная, спальня и балкон',mode:'over',o:{tx:3.3,tz:2.75,theta:Math.PI+0.62,phi:0.88,dist:10.4}},
   'sverhu':{name:'Сверху, как на плане',sub:'',mode:'over',o:{tx:3.29,tz:2.35,theta:0,phi:0.02,dist:13.2}},
   'vhod':{name:'От входной двери',sub:'прихожая, гостиная, обеденный стол и кухня',mode:'walk',p:[1.1,5.12],t:[2.4,1.15,2.3]},
-  'prihozhaya':{name:'Прихожая',sub:'ниша у входа: скамья h 60 с выдвижным ящиком, под ней обувь, крючки, антресоль; шкаф на 3 дверки до линии перегородки, под ним подсветка пола от датчика движения',mode:'walk',p:[1.55,5.3],t:[0.0,0.95,4.85],fov:80},
+  'prihozhaya':{name:'Прихожая',sub:'ниша у входа: скамья h 60 с выдвижным ящиком, под ней обувь, крючки, антресоль; шкаф на 3 дверки до линии перегородки, под ним подсветка пола от правой клавиши Вк1',mode:'walk',p:[1.55,5.3],t:[0.0,0.95,4.85],fov:80},
   'gostinaya':{name:'Гостиная',sub:'диван с картиной над ним, по краям узкая тумба у окна и тумба у торца дивана: внизу гараж робота-пылесоса, выше полка; торшер у окна',mode:'walk',p:[2.72,0.5],t:[0.5,1.0,2.7]},
   'podsvetka':{name:'Гостиная вечером',sub:'люстра выключена, горит подсветка: лента в нише карниза над шторами и за телевизором',mode:'walk',p:[1.74,3.45],t:[1.74,1.35,0],fov:66,off:['living','kitchen','hall'],night:true},
   'kuhnya':{name:'Кухня из гостиной',sub:'над мойкой сушка для посуды, выше хранение; под мойкой фильтр для питьевой воды; стыки верхних и нижних шкафов совпадают; под индукцией духовка с СВЧ',mode:'walk',p:[1.6,2.75],t:[3.5,1.15,5.25],fov:66,flaps:{u0:1}},
