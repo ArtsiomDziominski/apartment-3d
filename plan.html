@@ -878,6 +878,8 @@ function applyLights(){const n=NIGHT.on;
   Object.values(SWITCHES).forEach(s=>s.keys.forEach(q=>{const on=q.k==='master'?!!master:!!SW[q.k];q.r.rotation.x=on?-0.13:0.13;
     q.ind.material=n&&!(q.k==='master'?master:lit(q.k))?swM.glow:swM.off;}));
   R.shadowMap.needsUpdate=true;dirty=true;}
+// short message in the hint line, then back to the usual hint (the plan has no applyVisuals)
+let flashT=0,flashOld=null;function flash(t){const h=$('hint');if(flashOld===null)flashOld=h.textContent;h.textContent=t;clearTimeout(flashT);flashT=setTimeout(()=>{h.textContent=flashOld;flashOld=null;},Math.max(2200,t.length*60));}
 function toggleLight(k,id){let t;
   if(k==='master'){master=master?0:1;t=master?'мастер включён — свет снова слушается выключателей':'мастер выключен — весь верхний свет и лента под шкафом прихожей погашены';}
   else{SW[k]=SW[k]?0:1;const N=LNAME[k];t=N[0]+' '+(SW[k]?N[1]:N[2]);if(SW[k]&&MAINS.has(k)&&!master)t+=', но мастер Вк5 у входа выключен';}
