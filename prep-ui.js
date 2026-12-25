@@ -18,7 +18,7 @@ function readLocal(){
    if(old)data.vannaya=old;
   }
  }catch(e){canSave=false}
- for(const k of [...roomsOrder,'shop','home','all'])data[k]??={};
+ for(const k of [...roomsOrder,'shop','money','home','all'])data[k]??={};
  syncInlet('vannaya');
 }
 readLocal();
@@ -26,7 +26,7 @@ let current,room,state,zones,before,tasks,printing=false,tab,active,search='',fi
 function save(){
  if(current==='vannaya'||current==='water')syncInlet(current);
  try{localStorage.setItem(key,JSON.stringify(data))}catch(e){canSave=false}
- $('#saveState').textContent=canSave?'Отметки и замеры сохраняются в этом браузере.':'Сохранение недоступно. Скачайте список перед закрытием.';
+ $('#saveState').textContent=canSave?'Цены, отметки и замеры сохраняются в этом браузере.':'Сохранение недоступно. Скачайте список перед закрытием.';
 }
 function productList(){return products.filter(p=>current==='all'||current==='home'||p.refs.some(([r])=>r===current))}
 function completion(r){return rooms[r].zones.filter((z,i)=>data[r]['z'+i]).length}
@@ -50,10 +50,9 @@ function reserve(p){return p.area.extra===10&&p.area.sheet===27&&data.shop['extr
 function amount(p){return Math.ceil(p.area.base*(100+reserve(p))-1e-8)/100}
 function quantity(p){return p.area?(p.area.approx?'≈ ':'')+num(amount(p))+' м²':p.qty}
 function packing(p){
- const pack=Number(data.shop['pack-'+p.id]);
- if(!(pack>0))return 'Укажите площадь упаковки с этикетки.';
- const count=Math.ceil(amount(p)/pack-1e-9);
- return count+' уп. · '+num(count*pack)+' м² при '+num(pack)+' м²/уп.';
+ const pack=packageSize(p);
+ if(!pack)return 'Укажите площадь упаковки с этикетки.';
+ return pack.count+' уп. · '+unitsText(pack.count*pack.size)+' м² при '+unitsText(pack.size)+' м²/уп.';
 }
 function allocation(p){
  return p.alloc.map(([r,n])=>rooms[r].title+' — '+n.toLocaleString('ru-RU')).join(', ');
@@ -67,28 +66,32 @@ function calculator(p){
 function buy(){
  const list=productList(),surfaceList=list.filter(p=>p.area);
  const filters=current==='all'?'<select aria-label="Фильтр по разделу" id="filter"><option value="">Все разделы</option>'+roomsOrder.map(r=>'<option value="'+r+'" '+(filter===r?'selected':'')+'>'+rooms[r].title+'</option>').join('')+'</select>':'';
- return '<div class="printsection"><div class="notice">'+icon('info')+'<div>Количество и отметка о покупке относятся ко всей квартире. Общие позиции видны в нескольких разделах и учитываются один раз. В расчёте учтены единый пол кухни и гостиной и шкаф прихожей 1 860 мм из обновлённой 3D-модели. Цифры предварительные. Уточните размеры, комплектацию и раскрой до заказа.</div></div>'+
+ return '<div class="printsection">'+budgetPanel()+'<div class="notice">'+icon('info')+'<div>Количество и отметка о покупке относятся ко всей квартире. Общие позиции видны в нескольких разделах и учитываются один раз. В расчёте учтены единый пол кухни и гостиной и шкаф прихожей 1 860 мм из обновлённой 3D-модели. Цифры предварительные. Уточните размеры, комплектацию и раскрой до заказа.</div></div>'+
  (surfaceList.length?'<details class="calc" '+(current!=='all'||printing?'open':'')+'><summary>Расчёт упаковок · '+surfaceList.length+'</summary><div class="packs">'+surfaceList.map(calculator).join('')+'</div></details>':'')+
- '<div class="card"><div class="head"><div class="between"><h2>Куплено по списку</h2><span class="count" id="buycount"></span></div><div class="track"><div class="fill" id="buybar"></div></div>'+
- '<div class="buytools"><input type="search" aria-label="Поиск покупок" id="search" placeholder="Найти материал или оборудование" value="'+safe(search)+'">'+filters+'<label><input id="todo" type="checkbox" '+(onlyTodo?'checked':'')+'> Осталось купить</label></div></div><div id="goods"></div></div></div>';
+ '<div class="card checklist"><div class="head"><div class="between"><h2>Куплено по списку</h2><span class="count" id="buycount"></span></div><div class="track"><div class="fill" id="buybar"></div></div>'+
+ '<div class="buytools"><input type="search" aria-label="Поиск покупок" id="search" placeholder="Найти материал или оборудование" value="'+safe(search)+'">'+filters+'<label><input id="todo" type="checkbox" '+(onlyTodo?'checked':'')+'> Осталось купить</label></div></div><button type="button" class="summarylink screenonly" id="toBudget"><span id="rolling"></span><span>По комнатам ↑</span></button><div id="goods"></div></div></div>';
 }
 function rows(){
  const list=productList(),bought=list.filter(p=>data.shop[p.id]).length;
  $('#buycount').textContent=bought+' из '+list.length;
  $('#buybar').style.width=100*bought/list.length+'%';
+ const visible=[];
  let last='',html='';
  for(const p of list){
   const {id,title,category,note,refs}=p;
   const yes=data.shop[id];
   if(!printing&&((onlyTodo&&yes)||(filter&&!refs.some(([r])=>r===filter))||![title,note,category,allocation(p)].join(' ').toLowerCase().includes(search.trim().toLowerCase())))continue;
+  visible.push(p);
   if(last!==category){html+='<div class="group">'+category+'</div>';last=category}
   const links=refs.filter(([r])=>current==='all'||r===current).map(([r,n])=>'<a href="#'+r+'/measure/'+(n+1)+'">'+(current==='all'?rooms[r].title:'К замеру')+' '+(n+1)+' ↗</a>').join('');
   html+='<div class="item '+(yes?'checked':'')+'"><label class="item-title"><input type="checkbox" data-buy="'+id+'" '+(yes?'checked':'')+'>'+title+'</label>'+
-   '<b>'+quantity(p)+(p.area?'<span class="split">С запасом '+reserve(p)+' %</span>':'')+'</b>'+
-   '<div class="item-note">'+note+(p.alloc.length?'<span class="split">'+allocation(p)+'</span>':'')+
-   (p.area&&+data.shop['pack-'+id]>0?'<span class="split">'+packing(p)+'</span>':'')+'</div><div class="zone-links">'+links+'</div></div>';
+   priceControls(p)+
+   '<div class="item-note">'+(p.area||manualQuantity(p)||p.count==null||p.id.startsWith('cable')?'<span class="spec">'+quantity(p)+(p.area?' с запасом '+reserve(p)+' %':'')+' · </span>':'')+note+(p.alloc.length?'<span class="split">'+allocation(p)+'</span>':'')+
+   (p.area&&+data.shop['pack-'+id]>0?'<span class="split">'+packing(p)+'</span>':'')+'<div class="zone-links">'+links+'</div></div></div>';
  }
  $('#goods').innerHTML=html||'<div class="empty">Нет позиций по этому фильтру. <button class="jump" id="reset">Показать все</button></div>';
+ visible.forEach(refreshLine);
+ refreshBudget();
 }
 function download(){
  const lines=['Квартира 36,73 м² · '+(room?.title||'Все разделы')];
@@ -103,11 +106,13 @@ function download(){
   });
   lines.push('','ПОРЯДОК РАБОТ');a.tasks.forEach(([t,d],i)=>lines.push(mark('p'+i)+t+'. '+d));
  }
+ lines.push(...exportBudget());
  lines.push('','ПОКУПКИ · итоговые количества по квартире, предварительно');
  let last='';
  for(const p of productList()){
   if(last!==p.category){lines.push('',p.category);last=p.category}
   lines.push((data.shop[p.id]?'[✓] ':'[ ] ')+p.title+' — '+quantity(p)+'. '+p.note);
+  lines.push(exportPrice(p));
   if(p.alloc.length)lines.push(allocation(p));
   if(p.area)lines.push('До запаса '+num(p.area.base)+' м² + '+reserve(p)+' %. '+packing(p));
   lines.push(p.refs.map(([r,n])=>rooms[r].title+' №'+(n+1)).join(' · '));
@@ -184,10 +189,12 @@ function record(el){
 }
 document.addEventListener('input',({target:t})=>{
  if(t.id==='search'){search=t.value;rows()}
+ else if(t.dataset.money)saveCost(t);
  else if(t.dataset.pack)shopChange(t);
  else record(t);
 });
 document.addEventListener('change',({target:t})=>{
+ if(t.id==='currency'){data.money.currency=t.value;rows();save()}
  if(t.dataset.buy||t.dataset.extra)shopChange(t);
  if(t.id==='todo'){onlyTodo=t.checked;rows()}
  if(t.id==='filter'){filter=t.value;rows()}
@@ -215,6 +222,7 @@ document.addEventListener('click',e=>{
   state['z'+i]=!done(i);save();render();
  }
  if(t.id==='reset'){filter=search='';onlyTodo=false;render()}
+ if(t.id==='toBudget')$('.budget').scrollIntoView({block:'start'});
  if(t.id==='print')window.print();
  if(t.id==='export')download();
 });

@@ -9,7 +9,8 @@ function item(id,title,quantity,note,where,unit='шт.'){
  const alloc=typeof quantity==='object'?Object.entries(quantity).map(([a,n])=>[aliases[a],n]):[];
  if(alloc.length) quantity=alloc.reduce((s,[,v])=>s+v,0);
  const qty=typeof quantity==='number'?Number(quantity.toFixed(3)).toLocaleString('ru-RU')+' '+unit:quantity;
- const product={id,title,qty,note,refs,alloc,category};
+ const count=typeof quantity==='number'?Number(quantity.toFixed(3)):null;
+ const product={id,title,qty,note,refs,alloc,category,count,unit};
  products.push(product);
  return product;
 }
@@ -85,7 +86,8 @@ item('double','Двухклавишные выключатели',{p:1,v:1,s:1,g
 item('frames','Рамки и подрозетники','По группам','Сверить каждую группу механизмов, монтаж В2 в мебели и посадочные места.','e1');
 item('junction','Распаячные коробки',10,'РК1–РК9 и РК5а. Проверить доступ по листам 22–23.','e1 c4');
 for(const [type,m] of [['3×1,5',70],['3×2,5',160],['3×4',15],['4×1,5',10],['4×2,5',5]]){
- item('cable'+type,'ВВГнг(А)-LS '+type,'≈ '+m+' м','Лист 23 с запасом. До заказа электрику пересчитать В2 и отдельно учесть Н1 и датчики.','e1 e5');
+ const cable=item('cable'+type,'ВВГнг(А)-LS '+type,m,'Лист 23 с запасом. До заказа электрику пересчитать В2 и отдельно учесть Н1 и датчики.','e1 e5','м');
+ cable.qty='≈ '+cable.qty;
 }
 category='Потолки, свет и вентиляция';
 item('stretch','Натяжной потолок и примыкания','По обмеру','Белый сатин. Исключить шкафы, проверить ниши, закладные и доступ к коробкам.','c1 c2 c3 c4 c5 g1 s1 k7 p3 v8');
