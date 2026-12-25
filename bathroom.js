@@ -1,5 +1,5 @@
 // Общий узел для обеих сцен. Модель оборудования условная, см. docs/PLUMBING.md.
-function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
+function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL,tex}) {
   const ch=mat.chrome, pi=Math.PI, alongX={rz:pi/2}, alongZ={rx:pi/2};
   const rail=new THREE.Group();
   rail.name='08 · Полотенцесушитель';
@@ -85,32 +85,38 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
     return rod([u,y,z],[u,y,z-len],r,m,top,48);
   }
   const heights=plumbingData.showerHeightMM;
-  const u=-.038, h=heights.mixer/1000, outlet=heights.outlet/1000;
-  const tail=outlet-.041;
+  const u=-.038, h=heights.mixer/1000;
+  const tail=h-.056, nipple=-.038;
   // Подводы скрыты за плиткой. На экране их показывает слой «Сантехника».
   const [, ...feeds]=plumbingData.outlets.find(([id])=>id==='09');
   for(const [kind,x,,z] of feeds){
     const offset=x-unit.position.x, depth=z-unit.position.z;
     const pipe=M(kind==='Х'?'#1467ac':'#b43a2e',.6);
-    rod([offset,0,depth],[offset,h-.035,depth],.009,pipe);
+    rod([offset,0,depth],[offset,h-.025,depth],.009,pipe);
   }
-  disc(u,h,.085,.085,.05);
-  // От смесителя к выходу шланга внутри короба, между скрытыми подводами.
-  rod([u,h,.035],[u,outlet,.035],.008);
-  disc(u,outlet,.035,.035,.008);
-  disc(u,h,0,.003,.045,seam);
-  disc(u,h,-.003,.006,.045,metal,.043).name='09 · Смеситель';
-  disc(u,h,-.009,.029,.023);
-  disc(u,h,-.038,.002,.021,seam);
-  disc(u,h,-.040,.025,.023,metal,.022);
-  rod([u,h,-.057],[u-.009,h+.076,-.068],.0045);
-  for (const [dx,tint] of [[-.011,'#305e89'],[.011,'#b33f32']])
-    sph(u+dx,h-.009,-.065,.002,.002,.001,M(tint,.3),{p:unit});
-  // Поворотный вывод шланга и настенный держатель лейки.
+  // Один скрытый корпус. Отвод на шланг встроен в нижнюю часть.
+  disc(u,h,.085,.085,.046);
+  disc(u,h,0,.002,.046,seam);
+  disc(u,h,-.002,.005,.046,metal,.045).name='09 · Смеситель';
+  disc(u,h,-.007,.003,.045,metal,.042);
+  disc(u,h,-.010,.002,.027,seam);
+  disc(u,h,-.012,.003,.027,metal,.025);
+  disc(u,h,-.015,.041,.025);
+  disc(u,h,-.056,.002,.024,metal,.022);
+  disc(u,h,-.058,.002,.022,seam);
+  disc(u,h,-.060,.004,.024,metal,.025);
+  disc(u,h,-.064,.024,.025);
+  disc(u,h,-.088,.001,.025,metal,.024);
+  disc(u,h,-.089,.001,.024,metal,.0215);
+  rod([u,h+.018,-.076],[u,h+.088,-.082],.0055,metal,.005);
+  sph(u,h+.088,-.082,.005,.005,.005,metal,{p:unit});
+  for(const [dx,tint] of [[-.009,'#305e89'],[.009,'#b33f32']])
+    sph(u+dx,h-.009,-.090,.0015,.0015,.0008,M(tint,.3),{p:unit});
+  rod([u,h-.016,nipple],[u,h-.031,nipple],.014);
+  rod([u,h-.031,nipple],[u,h-.034,nipple],.014,metal,.0125);
+  rod([u,h-.034,nipple],[u,h-.036,nipple],.011,seam);
+  rod([u,h-.036,nipple],[u,tail,nipple],.0125,metal,.0125,6).name='09 · Штуцер смесителя';
   const t=.041;
-  disc(u,outlet,0,.006,.026).name='09 · Выход шланга';
-  disc(u,outlet,-.006,.042,.014);
-  rod([u,outlet+.002,-.035],[u,tail,-.035],.011);
   disc(t,heights.holder/1000,0,.006,.024).name='09 · Держатель';
   disc(t,heights.holder/1000,-.006,.062,.011);
   rod([t,.753,-.066],[t,.778,-.066],.018);
@@ -126,16 +132,26 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
   }
   rod([t,.888,-.069],[t,.872,-.051],.004);
   rod([t,.872,-.051],[t,.828,-.052],.004,metal,.003);
-  for (const [dx,y,z] of [[u,tail,-.035],[t,.705,-.066]]){
+  for (const [dx,y,z] of [[u,tail,nipple],[t,.705,-.066]]){
     rod([dx,y,z],[dx,y-.026,z],.011,metal,.009);
     rod([dx,y-.026,z],[dx,y-.032,z],.008,seam);
   }
   const curve=new THREE.CatmullRomCurve3([
-    v(u,tail-.032,-.035),v(-.042,.171,-.041),v(-.044,.119,-.055),
-    v(-.031,.087,-.075),v(.002,.074,-.093),v(.036,.089,-.101),
+    v(u,tail-.032,nipple),v(-.042,.244,-.044),v(-.044,.132,-.060),
+    v(-.031,.092,-.079),v(.002,.078,-.096),v(.036,.093,-.104),
     v(.051,.136,-.104),v(.051,.293,-.097),v(.045,.495,-.079),v(t,.673,-.066)
   ]);
-  const hose=new THREE.Mesh(new THREE.TubeGeometry(curve,96,.0065,12,false),M('#afb5ba',.29,.82));
+  // Витки металлической оплётки идут поперёк шланга.
+  const braid=tex(32,4,(g,w,h)=>{
+    const gradient=g.createLinearGradient(0,0,w,0);
+    for(const [stop,tone] of [[0,64],[.12,80],[.3,159],[.42,211],[.62,231],[.91,177],[1,64]])
+      gradient.addColorStop(stop,'rgb('+[tone,tone,tone]+')');
+    g.fillStyle=gradient;
+    g.fillRect(0,0,w,h);
+  });
+  braid.wrapS=THREE.RepeatWrapping;
+  braid.repeat.x=256;
+  const hose=new THREE.Mesh(new THREE.TubeGeometry(curve,96,.0065,12,false),M('#afb5ba',.32,.76,{map:braid}));
   hose.name='09 · Шланг';
   hose.castShadow=hose.receiveShadow=true;unit.add(hose);
   return unit;

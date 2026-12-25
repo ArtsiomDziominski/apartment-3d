@@ -108,7 +108,7 @@ function mountPlumbing(cam, invalidate) {
         // 09. Показать скрытое направление подачи только для выбранного узла.
         if (active && id==='09' && cam.isPerspectiveCamera) {
           const from=v.set(x,0,z).project(cam).clone();
-          const to=v.set(x,plumbingData.showerHeightMM.mixer/1000-.035,z).project(cam);
+          const to=v.set(x,plumbingData.showerHeightMM.mixer/1000-.025,z).project(cam);
           if (Math.max(Math.abs(from.z),Math.abs(to.z))<=1) {
             ctx.save();
             ctx.translate((1+to.x)*w/2,(1-to.y)*h/2);

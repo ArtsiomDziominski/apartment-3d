@@ -12,7 +12,7 @@ from PIL import Image, ImageOps
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NumberObject
 from reportlab.lib.colors import HexColor
-from reportlab.lib.utils import simpleSplit
+from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
@@ -196,7 +196,7 @@ def bathroom_elevations():
     def shower_view(x,floor,scale,detail=False):
         def level(mm):
             return floor-scale*mm
-        mix,port,hook=[level(heights[key]) for key in ('mixer','outlet','holder')]
+        mix,hook=[level(heights[key]) for key in ('mixer','holder')]
         wand=x-79*scale
         c.saveState()
         c.setLineCap(1)
@@ -210,16 +210,18 @@ def bathroom_elevations():
         c.setStrokeColor(HexColor(TEAL))
         c.setFillColor(HexColor(WHITE))
         c.setLineWidth(max(.8,scale*6))
-        c.line(x,H-mix,x,H-port)
         c.circle(x,H-mix,scale*43,stroke=1,fill=1)
-        c.line(x,H-mix,x+scale*9,H-mix+scale*76)
-        c.circle(x,H-port,scale*24,stroke=1,fill=1)
+        c.circle(x,H-mix,scale*24,stroke=1,fill=1)
+        c.line(x,H-mix+scale*18,x,H-mix+scale*88)
+        c.setLineWidth(max(1.4,scale*21))
+        c.line(x,H-mix-scale*27,x,H-mix-scale*82)
+        c.setLineWidth(max(.8,scale*6))
         c.circle(wand,H-hook,scale*24,stroke=1,fill=1)
         c.setLineWidth(max(1.4,scale*17))
         c.line(wand,H-level(705),wand,H-level(899))
         c.line(wand,H-level(899),wand+scale*15,H-level(914))
         c.setLineWidth(max(.85,scale*10))
-        c.line(x,H-port,x,H-level(120))
+        c.line(x,H-mix-scale*82,x,H-level(120))
         c.bezier(x,H-level(120),x,H-level(59),wand,H-level(59),wand,H-level(120))
         c.line(wand,H-level(120),wand,H-level(705))
         if detail:
@@ -227,10 +229,14 @@ def bathroom_elevations():
             c.setStrokeColor(HexColor(SUB))
             c.line(754,H-floor,876,H-floor)
             label(755,floor+13,'0    Чистый пол',8,False,SUB)
-            for key,title,py in [('holder','Держатель',hook),('mixer','Смеситель',mix),('outlet','Выход шланга',port)]:
+            for key,title,py in [('holder','Держатель',hook),('mixer','Смеситель',mix)]:
                 c.line((wand if key=='holder' else x)+11,H-py,800,H-py)
                 label(806,py-2,str(heights[key]),10,True,TEAL)
                 label(806,py+9,title,8.5,False,SUB)
+            label(806,mix+20,'на уровне сиденья',7.7,False,SUB)
+            label(806,mix+39,'Одно отверстие',8.3,True,TEAL)
+            label(806,mix+50,'Шланг снизу',8.3,False,SUB)
+            label(806,mix+61,'на смесителе',8.3,False,SUB)
         c.restoreState()
     shower_view(665.4,331.7,.0945)
     label(668,249,'09',8,True,TEAL)
@@ -461,10 +467,15 @@ def build(source):
                 para(909,655,250,'Проверить доступ к В3, сечение и тягу канала, петли у В2 и крепление планки. На листе 32 вывод В3 на 2500 мм, центр вентилятора в модели на 2520 мм. Сверить по месту.',10,14)
             if number==10:
                 para(731,80,425,'Ванна 170 × 70 см с изливом и двумя лейками. У двери стиральная машина 60 × 45 см и полки. Умывальник на подвесной тумбе, над ним зеркало с подсветкой. Справа от сидящего на унитазе, у тумбы, гигиенический душ со скрытым смесителем и подводом воды снизу. Водяной полотенцесушитель 50 × 80 см на перегородке с кухней сдвинут к двери вместе с выводами. Шкаф до стены, решётка на съёмной панели.',9,13)
-                c.drawImage(str(OUT/'visual/v2.jpg'),732,H-616,424,265)
-                label(732,638,'В2   /   розетка на боковине шкафа у зеркала',11,True,TEAL)
-                para(732,656,413,'Центр на 1650 мм от чистого пола, на 100 мм выше низа шкафа. Сверить место под корпус розетки, петли и подвод кабеля до изготовления мебели.',10,14)
-                label(750,192,'— Душ у тумбы. Центр смесителя 450 мм, выход шланга 300 мм от пола',9)
+                for name,px in [('v2',732),('mixer-09',949)]:
+                    with Image.open(OUT/'visual'/f'{name}.jpg') as source:
+                        detail=ImageOps.fit(source,(828,980))
+                        c.drawImage(ImageReader(detail),px,H-596,207,245)
+                label(732,617,'В2   /   розетка на боковине шкафа',10,True,TEAL)
+                para(732,635,205,'Центр на 1650 мм от чистого пола, на 100 мм выше низа шкафа. Сверить корпус, петли и подвод кабеля до изготовления мебели.',9.5,13)
+                label(949,617,'09   /   гигиенический душ',10,True,TEAL)
+                para(949,635,207,'Одно отверстие на уровне верха сиденья. Центр смесителя на 430 мм от пола. Рычаг сверху, шланг подключён к корпусу снизу. Держатель на 765 мм. См. лист 32.',9.5,13)
+                label(750,192,'— Душ у тумбы. Смеситель со встроенным выходом шланга на высоте 430 мм',9)
             if number==32:
                 assert end<626
                 bathroom_elevations()
@@ -473,7 +484,7 @@ def build(source):
                 mark(922,659,'Х')
                 mark(940,659,'Г')
                 label(951,662,'→  скрытый смеситель  →  шланг и лейка',9.5,True)
-                para(915,679,240,'ХВС и ГВС снизу в коробе, справа от сидящего. Сверить с рамой и ящиками. Подобрать длину шланга с зазором до пола.',9.5,13)
+                para(915,679,240,'Справа от сидящего. ХВС и ГВС снизу в коробе. Одно отверстие под смеситель по шаблону прибора. Проверить раму и длину шланга.',9.5,13)
         c.save()
         layer=PdfReader(buf).pages[0]
         if number==18:
