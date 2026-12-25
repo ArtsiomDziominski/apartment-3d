@@ -19,6 +19,10 @@ const extra = {
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page=await browser.newPage({viewport:{width:2560,height:1600},colorScheme:'light'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  if(process.env.THREE_R128){
+    await page.route('https://cdnjs.cloudflare.com/**/three.min.js',r=>r.fulfill({path:process.env.THREE_R128,contentType:'application/javascript'}));
+    await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
+  }
   for(const shot of shots){
     await page.goto(`${pathToFileURL(temp).href}?capture=${encodeURIComponent(shot)}#shot-${shot}`,{waitUntil:'networkidle'});
     await page.waitForFunction(()=>document.title==='ok',null,{timeout:30000});

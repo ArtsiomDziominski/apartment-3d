@@ -4,19 +4,23 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..');
-const shots = ['obzor','obzor-okna','sverhu','vhod','prihozhaya','gostinaya','kuhnya','kuhnya-sboku','spalnya','stol','shkaf','polki','vannaya','gig-dush','mixer-09','v2','wc-shkaf','sanuzel','obzor~night','vhod~night','podsvetka'];
+const shots = ['obzor','obzor-okna','sverhu','vhod','interior','bra','prihozhaya','gostinaya','kuhnya','kuhnya-sboku','spalnya','stol','shkaf','polki','vannaya','gig-dush','mixer-09','v2','wc-shkaf','sanuzel','obzor~night','vhod~night','podsvetka'];
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  const page = await browser.newPage({viewport:{width:2560,height:1600}, deviceScaleFactor:1, colorScheme:'light'});
+  const page = await browser.newPage({viewport:{width:1920,height:1200}, deviceScaleFactor:1, colorScheme:'light'});
+  if(process.env.THREE_R128) {
+    await page.route('https://cdnjs.cloudflare.com/**/three.min.js',r=>r.fulfill({path:process.env.THREE_R128,contentType:'application/javascript'}));
+    await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
+  }
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  const bathroom = new Set(['vannaya','gig-dush','mixer-09','v2','wc-shkaf','sanuzel']);
   const png = {obzor:'01-obzor','obzor-okna':'02-obzor-so-storony-okon',sverhu:'03-sverhu',
-    vannaya:'11-vannaya','obzor~night':'14-noch-obzor'};
+    vhod:'04-ot-vhoda',gostinaya:'05-gostinaya',kuhnya:'06-kuhnya','kuhnya-sboku':'07-kuhnya-sboku',
+    spalnya:'09-spalnya',polki:'10-polki-za-dveryu',prihozhaya:'12-prihozhaya',shkaf:'13-shkaf-v-spalne',
+    'vhod~night':'15-noch-ot-vhoda',podsvetka:'16-noch-gostinaya',stol:'17-rabochee-mesto',vannaya:'11-vannaya','obzor~night':'14-noch-obzor'};
   for (const shot of shots) {
-    await page.setViewportSize(bathroom.has(shot)?{width:2160,height:1350}:{width:2560,height:1600});
     await page.goto(`${pathToFileURL(path.join(root,'3d.html')).href}?capture=${encodeURIComponent(shot)}#shot-${shot}`,{waitUntil:'networkidle'});
-    await page.waitForFunction(() => document.title === 'ok', null, {timeout:30000});
+    await page.waitForFunction(() => document.title === 'ok', null, {timeout:80000});
     await page.addStyleTag({content:'.cap,#labels{display:none!important}'});
     await page.screenshot({path:path.join(root,'proekt/visual',shot.replace('~','-')+'.jpg'),type:'jpeg',quality:94});
     if(png[shot]) await page.screenshot({path:path.join(root,'screenshots',png[shot]+'.png')});

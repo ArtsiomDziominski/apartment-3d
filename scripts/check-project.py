@@ -18,11 +18,14 @@ def model(source, end):
     # Имена объектов для ракурса вентиляции и подсказка на плане отличаются.
     body = body.replace(".name='stretchPanel'", '').replace('const fridgeFiller=', '')
     body = body.replace(';const ventFiller=', ';\nconst ventFiller=')
-    return [s for s in body.splitlines() if s and not s.startswith(('// short message', 'let flashT='))]
+    return [s for s in body.splitlines() if s and not s.startswith(('// short message', 'let flashT=', 'createFinishes('))]
 
 
 def array(source, name):
-    return ast.literal_eval(source.split('const '+name+'=', 1)[1].split('];', 1)[0]+']')
+    body = source.split('const '+name+'=', 1)[1].split('];', 1)[0]+']'
+    if name == 'FURN':
+        body = body.replace('hallStart', re.search(r'const hallStart=([0-9.]+);', source)[1])
+    return ast.literal_eval(body)
 
 
 scene = read('3d.html')
@@ -35,6 +38,13 @@ sheets = {i: page.extract_text() for i, page in enumerate(pdf.pages, 1)}
 assert '1300×550' in sheets[15]
 assert '320 / 600' in sheets[33]
 assert '54,19' in sheets[36]
+assert len(pdf.pages[1]['/Annots']) == 36
+assert 'const hallStart=2.94;' in scene and "makeSwitch('Вк2',0.46,hallStart" in scene
+assert '1860×600×2650' in sheets[34] and '1800 мм' in sheets[34]
+assert 'единый пол с гостиной' in sheets[27] and '2,89' not in sheets[27]
+assert 'Дуб, грейж и графит' in sheets[35]
+for n in (12,13,14):
+    assert all(v in sheets[n] for v in ('2940', '1860')) and '1230' not in sheets[n]
 rows = [re.sub('<[^>]*>', ' ', row) for row in re.findall('<tr>(.*?)</tr>', table, re.S)]
 for name, value in [('Рабочий стол', '130 × 55'), ('Шкаф над холодильником', '60 × 60'),
                     ('Полки у двери', '70 × 21,5'), ('Унитаз подвесной', '36 × 54'),
@@ -47,6 +57,7 @@ assert [int(item[0]) for item in array(plan, 'PASS')] == passages, 'Проход
 assert [int(v) for v in re.findall(r'class="v">(\d+)</td>', table.split('id="prohody"')[1].split('</section>')[0])] == passages
 furniture = [(name, size) for name, size, *_ in array(plan, 'FURN')]
 assert ('стол', '130×55') in furniture and ('унитаз', '36×54') in furniture
+assert ('шкаф', '186×60') in furniture
 assert '6.03,6.58' in scene and '4.355,0.91,0.95,4.87,5.49' in scene
 
 points = array(scene, 'SOCK')
@@ -74,4 +85,6 @@ for n in (10, 18, 32):
     assert '430' in sheets[n] and '765' in sheets[n], n
 assert '1650' in sheets[26] and '1650' in sheets[32]
 assert len(PdfReader(ROOT/'proekt/visual-album.pdf').pages) == 19
+for name in ('album','light','dark'):
+    assert len(PdfReader(ROOT/f'proekt/photoreal-{name}.pdf').pages) == 15
 print('Проверены общая часть сцен, 11 проходов, контрольные размеры, ведомость электрики и листы санузла.')

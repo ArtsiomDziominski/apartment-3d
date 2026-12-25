@@ -73,7 +73,7 @@ def build_pdf():
     c = canvas.Canvas(str(PDF), pagesize=(W, H), pageCompression=1)
     c.setTitle('Квартира 36,73 м². Фотореалистичные визуализации')
     c.setAuthor('apartment-3d')
-    c.setSubject('Вариант отделки в палитре визуального примера. ИИ-визуализации. 01.12.2026')
+    c.setSubject('Дуб, грейж и графит. ИИ-визуализации. 25.12.2026')
     c.bookmarkPage('cover')
     c.addOutlineEntry('Обложка', 'cover')
     image(c, ASSETS / 'renders/living-entry.jpg', 0, 120, W, H - 120, crop=True)
@@ -81,8 +81,8 @@ def build_pdf():
     c.rect(0, 0, W, 120, fill=1, stroke=0)
     text(c, 30, 94, 'ФОТОРЕАЛИСТИЧНЫЕ ВИЗУАЛИЗАЦИИ', 10, color='#D5C4AB')
     text(c, 30, 55, 'Квартира 36,73 м²', 28, True, '#FFFFFF')
-    text(c, 30, 26, 'Вариант отделки в палитре визуального примера', 12, color='#D9D5CC')
-    text(c, W - 190, 26, '11 ракурсов · 01.12.2026', 10, color='#D5C4AB')
+    text(c, 30, 26, 'Дуб, грейж и графит', 12, color='#D9D5CC')
+    text(c, W - 190, 26, '11 ракурсов · 25.12.2026', 10, color='#D5C4AB')
     c.showPage()
     c.bookmarkPage('contents')
     c.addOutlineEntry('Содержание', 'contents')
@@ -100,7 +100,7 @@ def build_pdf():
         c.linkRect('', dest, (30, y - 12, 424, y + 18), thickness=0)
     image(c, ASSETS / 'renders/bedroom-window.jpg', 453, 239, 352, 240)
     text(c, 32, 113, 'Основа изображений - скриншоты собственной 3D-модели квартиры.', 10, color=MUTED)
-    text(c, 32, 95, 'Цвета и материалы - интерпретация палитры PDF-примера, без чужих логотипов.', 10, color=MUTED)
+    text(c, 32, 95, 'Шкаф продлён до тумбы. На кухне и в гостиной один пол без плитки.', 10, color=MUTED)
     footer(c, 'О варианте', 'ИИ может интерпретировать мелкие детали. Изображения не заменяют чертежи и обмеры.', 2)
     c.showPage()
     c.bookmarkPage('palette')
@@ -119,7 +119,7 @@ def build_pdf():
     c.bookmarkPage('plan')
     c.addOutlineEntry('Планировка квартиры', 'plan')
     image(c, ROOT / 'proekt/visual/plan.jpg', 28, 84, W - 56, H - 111)
-    footer(c, 'Планировка квартиры', 'План из собственного проекта. Здесь показана исходная отделка модели.', 4, concept=False)
+    footer(c, 'Планировка квартиры', 'Шкаф 186 × 60 см до тумбы у дивана. В кухне и гостиной единый пол. На плане показана базовая палитра.', 4, concept=False)
     c.showPage()
     for num, view in enumerate(VIEWS, 5):
         c.bookmarkPage(view['key'])
@@ -146,6 +146,6 @@ def build_site():
 
 
 if __name__ == '__main__':
-    prepare_images()
+    # Published JPEG files are authoritative after the kitchen revision.
     build_pdf()
     build_site()

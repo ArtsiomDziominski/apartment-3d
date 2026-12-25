@@ -33,7 +33,7 @@
       "anchor": "living-entry",
       "title": "Гостиная. Диванная зона",
       "group": "Гостиная",
-      "note": "Обратный ракурс, стена за диваном",
+      "note": "Вк2 на торце шкафа над тумбой. Место установки уточнить по обмеру",
       "prompt": "Use case: sketch-to-render / material-and-color variation. Output one landscape, photorealistic architectural interior photograph, no collage. IMAGE 1 is the user's apartment GEOMETRY AND CAMERA reference: match its exact composition, spatial proportions, walls, openings, furniture and appliance footprints, and all their locations. IMAGE 2 is a DIFFERENT apartment and is for COLORS/MATERIALS ONLY. NEVER copy its floor plan, furniture arrangement, extra objects, architectural details, text or logos. If IMAGE 3 exists it is an approved generated view of THIS apartment; use it for finish continuity only, while IMAGE 1 still controls geometry and camera. Render real fabric weave, soft upholstery, bevels, wood grain, matte mineral surfaces, plausible reflections, bounce light and contact shadows. Keep the compact scale. Preserve fixture and furniture counts and structural shapes. Do not enlarge rooms, remove walls or move doors. Remove only cartoon virtual dog mascot if present. No people, no labels, no dimensions, no watermarks, no logos, no imported decor. All views form one consistent proposed apartment finish scheme based on the provided PDF style image: muted natural oak (medium warm brown, not yellow/orange), warm gray/greige walls, mushroom taupe cabinetry, ivory/off-white woven upholstery, smoke charcoal/black hardware, taupe curtains, soft warm light. Preserve color accuracy with neutral photographic white balance, avoid sepia cast. Oak plank floor medium warm brown. Sofa upholstery ivory woven fabric (not blue). Cushions warm light gray and taupe. Rug light greige. Coffee table medium oak, black legs. TV cabinet mushroom gray with oak top. The existing wall behind sofa has smoky charcoal-gray mineral plaster finish; TV wall stays light greige. Wardrobe fronts visible near entrance are natural oak with narrow black handles; existing niche back oak. White sheers and taupe drapes at existing window, no extra curtains on solid walls. Recolor existing artwork to restrained neutral gray/beige; keep its size and location, do not copy PDF art. Bedroom visible through doorway uses same oak divider, taupe upholstered bed and ivory bedding. Ceiling white, existing lamp models unchanged. Preserve geometry image's view toward sofa and painting.",
       "image": "renders/living-sofa.jpg",
       "geometryImage": "source/gostinaya.jpg",
@@ -46,7 +46,7 @@
       "room": "kitchen",
       "title": "Кухня. Основной вид",
       "group": "Кухня",
-      "note": "Фасады, техника и рабочая поверхность",
+      "note": "Единый пол с гостиной, без полосы плитки",
       "prompt": "Use case: sketch-to-render / material-and-color variation. Output one landscape, photorealistic architectural interior photograph, no collage. IMAGE 1 is the user's apartment GEOMETRY AND CAMERA reference: match its exact composition, spatial proportions, walls, openings, furniture and appliance footprints, and all their locations. IMAGE 2 is a DIFFERENT apartment and is for COLORS/MATERIALS ONLY. NEVER copy its floor plan, furniture arrangement, extra objects, architectural details, text or logos. If IMAGE 3 exists it is an approved generated view of THIS apartment; use it for finish continuity only, while IMAGE 1 still controls geometry and camera. Render real fabric weave, soft upholstery, bevels, wood grain, matte mineral surfaces, plausible reflections, bounce light and contact shadows. Keep the compact scale. Preserve fixture and furniture counts and structural shapes. Do not enlarge rooms, remove walls or move doors. Remove only cartoon virtual dog mascot if present. No people, no labels, no dimensions, no watermarks, no logos, no imported decor. All views form one consistent proposed apartment finish scheme based on the provided PDF style image: muted natural oak (medium warm brown, not yellow/orange), warm gray/greige walls, mushroom taupe cabinetry, ivory/off-white woven upholstery, smoke charcoal/black hardware, taupe curtains, soft warm light. Preserve color accuracy with neutral photographic white balance, avoid sepia cast. Medium warm oak plank flooring in corridor; pale greige stone floor strip along kitchen. Lower kitchen fronts mushroom/taupe matte, upper fronts pale stone-gray/off-white matte. Existing freestanding refrigerator remains white, NOT built-in and NOT relocated; its existing side panel and hallway wardrobe fronts become natural oak with slim black handles, existing niche oak. Countertop and backsplash light warm-gray stone with restrained veins. Existing black hob and oven, stainless sink, dark brushed metal faucet, black handles. Keep both tiers, all appliance footprints, and whichever door/drawer is open in geometry reference. Preserve the open upper drying-cabinet door in this geometry shot.",
       "image": "renders/kitchen-front.jpg",
       "geometryImage": "source/kuhnya.jpg",
@@ -60,7 +60,7 @@
       "anchor": "kitchen-front",
       "title": "Кухня. Боковой ракурс",
       "group": "Кухня",
-      "note": "Вид вдоль рабочей поверхности",
+      "note": "Сплошной фартук под камень и единый пол кухни и прихожей",
       "prompt": "Use case: sketch-to-render / material-and-color variation. Output one landscape, photorealistic architectural interior photograph, no collage. IMAGE 1 is the user's apartment GEOMETRY AND CAMERA reference: match its exact composition, spatial proportions, walls, openings, furniture and appliance footprints, and all their locations. IMAGE 2 is a DIFFERENT apartment and is for COLORS/MATERIALS ONLY. NEVER copy its floor plan, furniture arrangement, extra objects, architectural details, text or logos. If IMAGE 3 exists it is an approved generated view of THIS apartment; use it for finish continuity only, while IMAGE 1 still controls geometry and camera. Render real fabric weave, soft upholstery, bevels, wood grain, matte mineral surfaces, plausible reflections, bounce light and contact shadows. Keep the compact scale. Preserve fixture and furniture counts and structural shapes. Do not enlarge rooms, remove walls or move doors. Remove only cartoon virtual dog mascot if present. No people, no labels, no dimensions, no watermarks, no logos, no imported decor. All views form one consistent proposed apartment finish scheme based on the provided PDF style image: muted natural oak (medium warm brown, not yellow/orange), warm gray/greige walls, mushroom taupe cabinetry, ivory/off-white woven upholstery, smoke charcoal/black hardware, taupe curtains, soft warm light. Preserve color accuracy with neutral photographic white balance, avoid sepia cast. Medium warm oak plank flooring in corridor; pale greige stone floor strip along kitchen. Lower kitchen fronts mushroom/taupe matte, upper fronts pale stone-gray/off-white matte. Existing freestanding refrigerator remains white, NOT built-in and NOT relocated; its existing side panel and hallway wardrobe fronts become natural oak with slim black handles, existing niche oak. Countertop and backsplash light warm-gray stone with restrained veins. Existing black hob and oven, stainless sink, dark brushed metal faucet, black handles. Keep both tiers, all appliance footprints, and whichever door/drawer is open in geometry reference. Preserve single open cutlery drawer in foreground as geometry image.",
       "image": "renders/kitchen-side.jpg",
       "geometryImage": "source/kuhnya-sboku.jpg",
@@ -73,7 +73,7 @@
       "room": "hall",
       "title": "Прихожая",
       "group": "Прихожая",
-      "note": "Шкаф и открытая ниша у входа",
+      "note": "Шкаф до тумбы у дивана, четыре дверцы и ниша у входа",
       "prompt": "Use case: sketch-to-render / material-and-color variation. Output one landscape, photorealistic architectural interior photograph, no collage. IMAGE 1 is the user's apartment GEOMETRY AND CAMERA reference: match its exact composition, spatial proportions, walls, openings, furniture and appliance footprints, and all their locations. IMAGE 2 is a DIFFERENT apartment and is for COLORS/MATERIALS ONLY. NEVER copy its floor plan, furniture arrangement, extra objects, architectural details, text or logos. If IMAGE 3 exists it is an approved generated view of THIS apartment; use it for finish continuity only, while IMAGE 1 still controls geometry and camera. Render real fabric weave, soft upholstery, bevels, wood grain, matte mineral surfaces, plausible reflections, bounce light and contact shadows. Keep the compact scale. Preserve fixture and furniture counts and structural shapes. Do not enlarge rooms, remove walls or move doors. Remove only cartoon virtual dog mascot if present. No people, no labels, no dimensions, no watermarks, no logos, no imported decor. All views form one consistent proposed apartment finish scheme based on the provided PDF style image: muted natural oak (medium warm brown, not yellow/orange), warm gray/greige walls, mushroom taupe cabinetry, ivory/off-white woven upholstery, smoke charcoal/black hardware, taupe curtains, soft warm light. Preserve color accuracy with neutral photographic white balance, avoid sepia cast. Built-in wardrobe fronts and existing niche back natural warm oak veneer with subtle vertical grain and narrow matte-black handles, niche bench oak top, lower niche fronts mushroom taupe, upper niche doors oak. Walls pale warm greige, floor medium warm natural oak, existing entrance door warm dark-gray. Keep exactly the existing wardrobe, niche, hooks and objects, no console/mirror/pouf added.",
       "image": "renders/hall.jpg",
       "geometryImage": "source/prihozhaya.jpg",
@@ -162,5 +162,14 @@
       "stylePage": 2
     }
   ],
-  "lightingRevision": "../bedroom-lighting-generation.json"
+  "lightingRevision": "../bedroom-lighting-generation.json",
+  "revision": {
+    "date": "2026-12-25",
+    "method": "image_gen",
+    "views": [
+      "kitchen-front",
+      "kitchen-side"
+    ],
+    "change": "Продолжение пола гостиной до цоколя кухни без плитки. Остальные ИИ-ракурсы служат образцами цвета. Размеры шкафа и Вк2 по обновлённым листам 30 и 34."
+  }
 }

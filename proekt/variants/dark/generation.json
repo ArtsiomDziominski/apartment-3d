@@ -62,7 +62,7 @@
       "key": "living-sofa",
       "title": "Гостиная. Диванная зона",
       "group": "Гостиная",
-      "note": "Обратный ракурс, стена за диваном",
+      "note": "Вк2 на торце шкафа над тумбой. Место установки уточнить по обмеру",
       "room": "living",
       "inputImage": "proekt/realistic/renders/living-sofa.jpg",
       "image": "renders/living-sofa.jpg",
@@ -73,7 +73,7 @@
       "key": "kitchen-front",
       "title": "Кухня. Основной вид",
       "group": "Кухня",
-      "note": "Фасады, техника и рабочая поверхность",
+      "note": "Единый пол с гостиной, без полосы плитки",
       "room": "kitchen",
       "inputImage": "proekt/realistic/renders/kitchen-front.jpg",
       "image": "renders/kitchen-front.jpg",
@@ -84,7 +84,7 @@
       "key": "kitchen-side",
       "title": "Кухня. Боковой ракурс",
       "group": "Кухня",
-      "note": "Вид вдоль рабочей поверхности",
+      "note": "Сплошной фартук под камень и единый пол кухни и прихожей",
       "room": "kitchen",
       "inputImage": "proekt/realistic/renders/kitchen-side.jpg",
       "image": "renders/kitchen-side.jpg",
@@ -95,7 +95,7 @@
       "key": "hall",
       "title": "Прихожая",
       "group": "Прихожая",
-      "note": "Шкаф и открытая ниша у входа",
+      "note": "Шкаф до тумбы у дивана, четыре дверцы и ниша у входа",
       "room": "hall",
       "inputImage": "proekt/realistic/renders/hall.jpg",
       "image": "renders/hall.jpg",
@@ -168,5 +168,14 @@
       "prompt": "Use case: precise color-and-material edit. Edit the attached photograph into a new apartment finish variant. This is the EXACT camera/layout/objects reference. Preserve every wall, doorway, fixture, furniture position, object count, appliance shape, bedding folds, shelves, handles and framing. Change ONLY surface finishes/colors listed below and their physically plausible light response. Do not redesign, move or add furniture; no new doors, windows, islands or lamps. Maintain photorealism, texture scale, perspective and original room proportions. One landscape photograph, no collage, no text, no watermark, no logos, no people. DARK palette of material finishes, NOT a darkened exposure: warm graphite walls, deep charcoal accent surfaces, smoked dark-walnut wood with clear grain, deep taupe and charcoal textiles, smoky stone and warm lighting. Properly exposed professional daytime photograph except when the source is evening. Clearly visible details in shadows, not black silhouettes. White balance neutral, no sepia filter. Walls medium-dark warm graphite, accent wall deep charcoal mineral plaster. Sofa charcoal woven fabric, cushions deep taupe and warm gray. Floor, coffee table, TV cabinet top and wardrobe fronts smoked dark walnut. TV cabinet fronts charcoal matte. Rug smoky taupe, curtains dark taupe; sheers white translucent. Ceiling light warm-gray for contrast. Bedroom visible through doorway follows same dark scheme. Keep evening outside, ceiling main light off and warm curtain/TV accent lighting; do not turn it into daytime. Match the attached photo's camera exactly. This color edit must be clearly distinct from its original medium-oak/greige scheme."
     }
   ],
-  "lightingRevision": "../../bedroom-lighting-generation.json"
+  "lightingRevision": "../../bedroom-lighting-generation.json",
+  "revision": {
+    "date": "2026-12-25",
+    "method": "image_gen",
+    "views": [
+      "kitchen-front",
+      "kitchen-side"
+    ],
+    "change": "Продолжение пола гостиной до цоколя кухни без плитки. Остальные ИИ-ракурсы служат образцами цвета. Размеры шкафа и Вк2 по обновлённым листам 30 и 34."
+  }
 }
