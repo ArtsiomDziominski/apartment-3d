@@ -4,7 +4,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..');
-const shots = ['obzor','obzor-okna','sverhu','vhod','prihozhaya','gostinaya','kuhnya','kuhnya-sboku','spalnya','stol','shkaf','polki','vannaya','gig-dush','wc-shkaf','sanuzel','obzor~night','vhod~night','podsvetka'];
+const shots = ['obzor','obzor-okna','sverhu','vhod','prihozhaya','gostinaya','kuhnya','kuhnya-sboku','spalnya','stol','shkaf','polki','vannaya','gig-dush','v2','wc-shkaf','sanuzel','obzor~night','vhod~night','podsvetka'];
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page = await browser.newPage({viewport:{width:2560,height:1600}, deviceScaleFactor:1, colorScheme:'light'});

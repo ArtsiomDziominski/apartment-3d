@@ -87,8 +87,8 @@ def plan():
     block(4.68,5.06,4.70,5.24,r=23)
     text(4.87,5.005,'05',11)
     text(5.15,5.08,'09',10)
-    block(4.55,4.60,4.93,5.42,'#c5b3d5')
-    text(4.62,4.84,'08')
+    block(4.55,4.60,4.58,5.07,'#c5b3d5')
+    text(4.62,4.49,'08')
     text(5.35,4.44,'ВАННАЯ',11,SUB)
     text(4.38,4.15,'Вход  →',9,SUB)
     text(2.98,4.71,'КУХНЯ',11,SUB)
@@ -107,7 +107,7 @@ def plan():
                 a=2.645 if k=='Х' else 2.755
                 b=5.31
             if ident=='05': a+=-.065 if k=='Х' else .065
-            if ident=='08': b=5.31 if level==1.55 else 5.43
+            if ident=='08': b+=-.06 if level==1.55 else .06
             if ident=='09': a=5.095 if k=='Х' else 5.21
             mark(x(a),y(b),k)
     for ident,_,a,level,b in (s for s in DATA['sensors'] if len(s)==5):
@@ -176,13 +176,20 @@ def sheet18():
 def bathroom_elevations():
     # 10: the service box faces the viewer. +X is to the viewer's left.
     rect(668,110,51,85,'#f7f3ec')
-    label(480,51,'Над коробом ниша и шкаф. Душ 09 у тумбы, В2 сбоку, зеркало В4. Вид от двери.',6.8,False,SUB)
-    # Model sketch, based on a 2700 mm elevation. The gap at right is for the fan and rail.
-    rect(652.5,76.5,54,4.72,'#d4cab9',INK)
-    rect(652.5,81.22,54,104,'#f0ebde',INK)
-    rect(679.25,81.22,.5,104,INK)
+    label(480,51,'В2 на боковине шкафа у умывальника. Душ 09 у тумбы, зеркало В4. Вид от двери.',6.8,False,SUB)
+    # Model sketch, based on a 2700 mm elevation. The removable strip at right covers the fan.
+    rect(652.5,76.5,70.4,4.72,'#d4cab9',INK)
+    rect(652.5,81.22,70.4,104,'#f0ebde',INK)
+    rect(680.35,81.22,.5,104,INK)
+    rect(708.7,81.22,14.2,104,'#e0d9cb',INK)
+    for i in range(8):
+        rect(710.4,85+i*2.1,10.8,.85,SUB)
+    label(715.8,112,'В3',6.5,True,TEAL,True)
     label(666,134,'шкаф',7,False,INK,True)
     label(693,134,'л. 34',7,False,INK,True)
+    rect(650,173.2,5,5,WHITE,TEAL)
+    rect(656.5,168,42,15,TEAL,r=3)
+    label(677.5,178,'В2   1650',7.8,True,WHITE,True)
     label(685,206,'ниша 350',7,True,TEAL,True)
     for x,kind in [(670,'Г'),(674,'Х')]:
         rect(x-.5,265,1,19,COLORS[kind])
@@ -201,39 +208,54 @@ def bathroom_elevations():
     c.line(664,H-248,666,H-247)
     label(679,258,'09',8,True,TEAL)
     c.restoreState()
-    # 12: rail on the kitchen partition, side outlets at the corner.
-    label(480,437,'Полотенцесушитель 08 на перегородке с кухней, под вытяжкой В3. Вид из ванной.',6.8,False,SUB)
+    # 12: rail on the kitchen partition, shifted 350 mm toward the door with its outlets.
+    label(480,437,'08 ближе к двери на 350 мм по модели. В3 за съёмной панелью шкафа. Вид из ванной.',6.8,False,SUB)
     c.saveState()
+    # Side of the new cabinet replaces the former rail and its corner connections.
+    rect(528.6,494,17,87,'#f7f3ec')
+    rect(528.6,460.5,22.9,4.7,'#d4cab9',INK)
+    rect(528.6,465.2,22.9,104,'#f0ebde',INK)
+    c.setDash(1,1)
+    c.setStrokeColor(HexColor(TEAL))
+    c.rect(534,H-486,14,15,stroke=1,fill=0)
+    c.setDash()
+    rect(538,477,6,6,TEAL,WHITE)
     c.setStrokeColor(HexColor('#7a8990'))
     c.setLineWidth(1.4)
-    for x in (536,580):
+    for x in (569,613):
         c.line(x,H-501,x,H-577)
     for i in range(9):
-        c.line(536,H-507-8*i,580,H-507-8*i)
+        c.line(569,H-507-8*i,613,H-507-8*i)
     for y in (505,572):
-        c.line(529,H-y,536,H-y)
+        c.line(562,H-y,569,H-y)
     c.restoreState()
-    label(585,526,'08',8,True,TEAL)
+    label(557,545,'08',8,True,TEAL)
 
 
 def update_bathroom(doc):
-    # Only the two original caption blocks and elevation subtitles in bcb6098.
-    for number in (10,32):
+    # Replace only the V2 labels and bathroom captions in the bcb6098 source.
+    for number in (10,24,25,26,32):
         page=doc.pages[number-1]
         stream=page.get_contents()
         skip=False
         retained=[]
-        for args,op in stream.operations:
+        ops=stream.operations
+        if number==32:
+            # Four complete graphics groups: the old В2 marker, badge, dimension and value.
+            assert ops[3315][1]==b'q' and ops[3497][1]==b'Q'
+            assert ops[3435][0][4:6]==[222.70313,210.45313] and ops[3475][0][4]==-12.0625
+            del ops[3315:3498]
+        for args,op in ops:
             if op==b'Tm':
                 x,y=args[4:6]
-                if number==32 and x==-12.0625 and y==0:
-                    # Offset the 1150 dimension text, leaving its witness lines intact.
-                    args[5]=NumberObject(-16)
                 if number==32 and x==74.15625 and y==130.96875:
                     args[4]=NumberObject(139)
                     args[5]=NumberObject(75)
                 skip=(number==10 and x>970 and 10210<y<10303 or
                       number==10 and x>995 and y==10363 or
+                      number in (24,25) and 480<x<481 and y==593.375 or
+                      number==26 and 490<x<491 and y in (28560,28573,28585) or
+                      number==26 and y==28528 and (490<x<491 or 742<x<743) or
                       number==32 and x>630 and y in (34880,35395))
             if op==b'ET': skip=False
             if not (skip and op in [b'Tj',b'TJ']):
@@ -271,7 +293,7 @@ notes = {
     7: (268,'Сантехника кухни',kitchen),
     10: (268,'Сантехника ванной',bath),
     19: (727,'Ванная   /   шкаф над инсталляцией','Профиль потолка примыкает к неподвижной планке над дверцами. Верх шкафа 2650 мм, планка 50 мм до полотна. Сверить по обмеру. См. лист 34.'),
-    34: (298,'Ванная   /   над инсталляцией','Эскиз по 3D-модели, мм. Два светлых фасада и две внутренние полки. Сохранить доступ к вытяжке и зазор для открывания у полотенцесушителя. Проверить размеры по месту до заказа.'),
+    34: (298,'Ванная   /   над инсталляцией','Эскиз по 3D-модели, мм. Шкаф до перегородки с кухней. На две дверцы отведено 595 мм. У стены съёмная панель 150 мм с решёткой вверху и отдельным каналом к В3. За дверцами две полки.'),
     22: (160,'Нептун   /   резерв трасс','От Щ к модулю Н1 предусмотреть постоянное питание. От модуля к датчикам и приводам предусмотреть трассы по выбранной системе. Координаты по обмеру. См. листы 18 и 26.'),
     23: (230,'Нептун   /   дополнение к журналу','Щ → Н1, Н1 → приводы ХВС и ГВС. Для проводных датчиков Д1–Д8 предусмотреть линии к модулю. Длины и тип кабелей уточнить по месту и паспорту. В итоги не включены.'),
     24: (458,'Нептун   /   резерв Н1','Способ подключения и место модуля уточнить. Питание независимо от Вк5. Н1 учитывается отдельно от розеток и выводов на плане. См. лист 26.'),
@@ -282,16 +304,54 @@ notes = {
 }
 
 
+def outlet_board():
+    # The standalone diagram uses centimetres. Keep the plan position and circuit.
+    board=ROOT/'electric/rozetki.png'
+    with Image.open(board) as image:
+        if image.size!=(2160,5800):
+            raise ValueError('Check electrical board layout')
+        pdf=TMP/'socket-labels.pdf'
+        draw=Canvas(str(pdf),pagesize=(990,120))
+        draw.setFillColor(HexColor('#f3f0e8'))
+        draw.rect(0,0,990,120,fill=1,stroke=0)
+        draw.setFillColor(HexColor('#232830'))
+        draw.setFont('UI',24)
+        draw.drawString(0,92,'На боковине шкафа у умывальника')
+        draw.drawString(0,55,'Вентилятор за съёмной панелью шкафа.')
+        draw.drawString(0,23,'Вывод на стене за ним. Питание от')
+        draw.setFont('Bold',24)
+        draw.drawRightString(752,74,'165')
+        draw.setFillColor(HexColor('#fefefe'))
+        draw.rect(825,0,44,25,fill=1,stroke=0)
+        draw.setFillColor(HexColor('#232830'))
+        draw.setFont('Bold',20)
+        draw.drawCentredString(847,5,'165')
+        draw.save()
+        subprocess.run(['pdftoppm','-singlefile','-r','72','-png',str(pdf),str(TMP/'text')],check=True)
+        with Image.open(TMP/'text.png') as labels:
+            image.paste(labels.crop((0,3,660,41)), (1200,3380))
+            image.paste(labels.crop((0,42,635,103)),(1200,3467))
+            image.paste(labels.crop((707,22,763,56)), (1897,3402))
+            image.paste(labels.crop((825,95,869,120)), (1460,2174))
+        image.save(TMP/'outlets.png')
+    board.write_bytes((TMP/'outlets.png').read_bytes())
+
+
 def wall_view(target):
-    # The wall viewer uses a separate 2160 × 6048 board. Replace only elevation 10.
+    # The wall viewer uses a separate 2160 × 6048 board. Update elevations 10 and 12.
     board=ROOT/'electric/steny.png'
     if Image.open(board).size!=(2160,6048):
         raise ValueError('Check wall board layout')
     subprocess.run(['pdftoppm','-f','32','-l','32','-singlefile','-scale-to','2382',
                     '-x','950','-y','59','-W','634','-H','735','-png',
                     str(target),str(TMP/'wall10')],check=True)
+    subprocess.run(['pdftoppm','-f','32','-l','32','-singlefile','-scale-to','2382',
+                    '-x','950','-y','840','-W','634','-H','730','-png',
+                    str(target),str(TMP/'wall12')],check=True)
     with Image.open(board) as base, Image.open(TMP/'wall10.png') as elevation:
         base.paste(elevation,(1253,3580+766-735))
+        with Image.open(TMP/'wall12.png') as side:
+            base.paste(side,(1253,4388+766-730))
         base.save(TMP/'board.png')
     board.write_bytes((TMP/'board.png').read_bytes())
 
@@ -325,9 +385,16 @@ def build(source):
         buf=BytesIO()
         c=Canvas(buf,pagesize=(W,H))
         c.setLineWidth(.7)
+        if number in (24,25):
+            label(615.5,703.73,'В2 ×1 IP44 h 1650',4.65,True,'#088b8d')
         if number==18:
             sheet18()
         elif number==26:
+            label(367.79,339.75,'На боковине шкафа у умывальника',7.6)
+            label(556.86,339.75,'1650',7.6)
+            label(367.79,363.75,'Вентилятор за съёмной панелью шкафа.',7.6)
+            label(367.79,373.5,'Вывод за вентилятором на перегородке',7.6)
+            label(367.79,382.5,'с кухней. Правая клавиша Вк3.',7.6)
             controls()
         else:
             y,title,value=notes[number]
@@ -337,24 +404,36 @@ def build(source):
             if title: label(x,y,title,11,True,TEAL)
             end=para(x,y+18,210 if number in (22,25) else 650 if number==19 else 1159-x,value,9 if number==33 else 10,14)
             assert end<(810 if number==19 else 726),(number,end)
+            if number==23:
+                label(x,end+13,'В2   /   строка 46',10,True,TEAL)
+                para(x,end+30,247,'Центр розетки теперь на 1650 мм. Метраж РК8 → В2 в таблице до переноса. Длину кабеля уточнить по трассе до шкафа.',9.5,13)
             if number==34:
                 assert end<411
-                rect(914,417,76,7,'#d4cab9',INK)
-                rect(914,424,76,146,'#f0ebde',INK)
-                rect(951.6,424,.8,146,INK)
-                rect(914,570,76,47,WHITE,LINE)
+                rect(914,417,100,7,'#d4cab9',INK)
+                rect(914,424,100,146,'#f0ebde',INK)
+                rect(953.6,424,.8,146,INK)
+                rect(994,424,20,146,'#e0d9cb',INK)
+                for i in range(10):
+                    rect(997,430+i*2.6,14,1,SUB)
+                label(1004,467,'В3',8,True,TEAL,True)
+                rect(914,570,100,47,WHITE,LINE)
                 rect(914,617,100,9,'#e8e5de',INK)
-                label(1004,423,'Планка 50 до полотна',10,True)
-                label(1004,441,'Верх шкафа 2650',10)
-                label(1004,489,'Ширина 570',10)
-                label(1004,505,'Глубина 250 с фасадами',10)
-                label(1004,521,'Высота 1100',10)
-                label(1004,570,'Низ шкафа 1550',10)
-                label(1004,596,'Открытая ниша 350',10,True,TEAL)
+                label(1021,423,'Планка 50 до полотна',10,True)
+                label(1021,441,'Верх шкафа 2650',10)
+                label(1021,489,'Ширина 745',10)
+                label(1021,505,'Глубина 250 с фасадами',10)
+                label(1021,521,'Высота 1100',10)
+                rect(911,554,6,6,WHITE,TEAL)
+                label(1021,552,'В2 у умывальника 1650',10,True,TEAL)
+                label(1021,570,'Низ шкафа 1550',10)
+                label(1021,596,'Открытая ниша 350',10,True,TEAL)
                 label(1021,625,'Верх короба 1200',10)
-                para(909,655,250,'Сбоку от шкафа оставлено 175 мм до стены с вытяжкой. Узел крепления профиля потолка согласовать с изготовителем шкафа и монтажником.',10,14)
+                para(909,655,250,'Проверить доступ к В3, сечение и тягу канала, петли у В2 и крепление планки. На листе 32 вывод В3 на 2500 мм, центр вентилятора в модели на 2520 мм. Сверить по месту.',10,14)
             if number==10:
-                para(731,80,425,'Ванна 170 × 70 см с изливом и двумя лейками. У двери стиральная машина 60 × 45 см и полки. Умывальник на подвесной тумбе, над ним зеркало с подсветкой. Справа от сидящего на унитазе, у тумбы, гигиенический душ со скрытым смесителем и подводом воды снизу. Водяной полотенцесушитель 50 × 80 см расположен на перегородке с кухней под вытяжкой. Боковое подключение в углу.',9,13)
+                para(731,80,425,'Ванна 170 × 70 см с изливом и двумя лейками. У двери стиральная машина 60 × 45 см и полки. Умывальник на подвесной тумбе, над ним зеркало с подсветкой. Справа от сидящего на унитазе, у тумбы, гигиенический душ со скрытым смесителем и подводом воды снизу. Водяной полотенцесушитель 50 × 80 см на перегородке с кухней сдвинут к двери вместе с выводами. Шкаф до стены, решётка на съёмной панели.',9,13)
+                c.drawImage(str(OUT/'visual/v2.jpg'),732,H-616,424,265)
+                label(732,638,'В2   /   розетка на боковине шкафа у зеркала',11,True,TEAL)
+                para(732,656,413,'Центр на 1650 мм от чистого пола, на 100 мм выше низа шкафа. Сверить место под корпус розетки, петли и подвод кабеля до изготовления мебели.',10,14)
                 label(750,192,'— Ниша и шкаф над инсталляцией, гигиенический душ у тумбы',9)
             if number==32:
                 assert end<626
@@ -364,7 +443,7 @@ def build(source):
                 mark(922,659,'Х')
                 mark(940,659,'Г')
                 label(951,662,'→  скрытый смеситель  →  шланг и лейка',9.5,True)
-                para(915,679,240,'ХВС и ГВС снизу внутри короба. Стена 10, справа от сидящего. Высоту уточнить. Сверить с рамой, В2 и ящиками. Проверить ход шланга.',9.5,13)
+                para(915,679,240,'ХВС и ГВС снизу внутри короба. Стена 10, справа от сидящего. Высоту уточнить. Сверить с рамой и ящиками. Проверить ход шланга.',9.5,13)
         c.save()
         layer=PdfReader(buf).pages[0]
         if number==18:
@@ -385,6 +464,7 @@ def build(source):
 
     im=Image.open(TMP/'full-26.png')
     im.crop((140,1192,1740,1612)).save(ROOT/'electric/neptun.png')
+    outlet_board()
     wall_view(target)
     web_tables()
     print(target.stat().st_size,changed)

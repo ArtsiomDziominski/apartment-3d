@@ -1,8 +1,13 @@
 // Общий узел для обеих сцен. Модель оборудования условная, см. docs/PLUMBING.md.
 function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
   const ch=mat.chrome, pi=Math.PI, alongX={rz:pi/2}, alongZ={rx:pi/2};
-  const P={p:groups.hung}, Px={...P,...alongX}, Pz={...P,...alongZ};
-  const wall=4.505, x=wall+.07, a=4.94, b=5.41;
+  const rail=new THREE.Group();
+  rail.name='08 · Полотенцесушитель';
+  groups.hung.add(rail);
+  const P={p:rail}, Px={...P,...alongX}, Pz={...P,...alongZ};
+  const wall=4.505, x=wall+.07;
+  const feedZ=plumbingData.outlets.find(([id])=>id==='08')[1][3];
+  const b=feedZ-.05, a=b-.47;
   // Лестница на перегородке с кухней. Подводки сбоку возвращаются в ту же стену.
   for (const z of [a,b]) {
     cyl(x,1.9,z,.0125,.8,ch,P);
@@ -17,25 +22,44 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
   }
   for(let i=0;i<9;i++)cyl(x,1.56+i*.085,(a+b)/2,.008,b-a,ch,Pz);
   for (const y of [1.55,2.25]){
-    cyl(x,y,5.435,.0125,.05,ch,Pz);
-    sph(x,y,5.46,.0125,.0125,.0125,ch,P);
-    cyl(wall+.035,y,5.46,.0125,.07,ch,Px);
-    cyl(wall+.003,y,5.46,.022,.006,ch,Px);
+    cyl(x,y,feedZ-.025,.0125,.05,ch,Pz);
+    sph(x,y,feedZ,.0125,.0125,.0125,ch,P);
+    cyl(wall+.035,y,feedZ,.0125,.07,ch,Px);
+    cyl(wall+.003,y,feedZ,.022,.006,ch,Px);
   }
-  box(x+.014,x+.03,1.86,2.1,5.04,5.31,M('#cfd8d6',.95),P);
+  box(x+.014,x+.03,1.86,2.1,a+.1,b-.1,M('#cfd8d6',.95),P);
 
-  // Открытая ниша 1,20–1,55 м. Слева по X оставлен доступ к вытяжке.
+  // Открытая ниша 1,20–1,55 м. У стены съёмная панель, за ней отдельный отсек вытяжки.
   const cabinet=new THREE.Group();
   cabinet.name='Шкаф над инсталляцией';
   groups.hung.add(cabinet);
-  const low=4.68, high=5.25, y0=1.55, front=5.24, back=5.49, panel=.018;
+  const low=wall+.15, high=5.25, y0=1.55, front=5.24, back=5.49, panel=.018;
   const body={p:cabinet}, face=mat.ward, inside=mat.wardC;
   for (const edge of [low,high-panel])
     box(edge,edge+panel,y0,TOPC,front+.02,back,face,body);
   box(low+panel,high-panel,y0,TOPC,back-.008,back,inside,body);
   for (const level of [y0,1.92,2.28,TOPC-panel])
     box(low+panel,high-panel,level,level+panel,front+.02,back-.008,inside,body);
-  box(low,high,TOPC,CEIL,front,back,face,body).name='Планка под натяжной потолок';
+  // Решётка на съёмной полосе 150 мм. Размеры перехода эскизные.
+  const vent=new THREE.Group();
+  vent.name='В3 · Канал за съёмной панелью';
+  cabinet.add(vent);
+  const grille={p:vent}, left=wall+.015, right=low-.015;
+  const bottom=2.43, top=2.61, duct=mat.steel;
+  box(wall,low-.002,y0,bottom,front,front+panel,face,body);
+  box(wall,low-.002,top,TOPC-.004,front,front+panel,face,body);
+  box(wall,left,bottom,top,front,front+panel,face,body);
+  box(right,low-.002,bottom,top,front,front+panel,face,body);
+  box(wall,low,y0,y0+panel,front+.02,back,inside,body);
+  // Отдельная камера открыта к вентилятору на стене и к решётке на фасаде.
+  for (const level of [bottom-.005,top])
+    box(wall,low,level,level+.005,front+panel,5.45,duct,grille);
+  box(wall,low,bottom,top,5.445,5.45,duct,grille);
+  box(left,right,bottom,top,front-.004,front-.003,M('#696964',.9),grille);
+  for(let i=0;i<15;i++)
+    box(left,right,bottom+i*.012+.002,bottom+i*.012+.009,front-.008,front-.004,face,grille);
+  vent.traverse(o=>{if(o.isMesh)o.userData.sock='В3 · Решётка на съёмной панели. За ней отдельный канал к вытяжке';});
+  box(wall,high,TOPC,CEIL,front,back,face,body).name='Планка под натяжной потолок';
   for(const [key,hinge,sign] of [['wcRail',low+.002,1],['wcSink',high-.002,-1]]){
     const g=new THREE.Group();
     g.position.set(hinge,0,front);

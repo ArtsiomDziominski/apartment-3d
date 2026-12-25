@@ -833,7 +833,7 @@ lampHit(cyl(5.74,1.1,5.4735,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:fals
  box(6.3,6.52,1.3,1.42,3.595,3.765,M('#b89b78',0.9));
  box(5.95,6.5,0.95,1.06,3.595,3.765,M('#f3efe8',0.95));
  [6.05,6.3].forEach(x=>cyl(x,1.71,3.685,0.05,0.12,M('#dfe7e8',0.3)));}
-// exhaust fan in the corner on the kitchen wall, over the towel warmer: right key of Вк3 by the door, cable output В3 behind it;
+// exhaust fan in the corner behind the removable panel on the kitchen wall: right key of Вк3 by the door, cable output В3 behind it;
 // the duct rises just beyond the partition to its own ceiling run; a green dot shows it runs
 {const F=M('#f4f3f0',0.35),G=M('#d6d5d1',0.5),P={p:groups.hung,cast:false},x=4.505,y=2.52,z=5.35,
    info='В3 · Soler & Palau SILENT-100 CZ · 158 × 158 мм · Ø100 · правая клавиша Вк3',
@@ -958,7 +958,7 @@ const SOCK=[
  ['С5',5.16,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны тумбы: зарядка телефона'],['С6',6.4,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны стены: зарядка телефона'],
  ['С7',5.16,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны тумбы, выключатель на самом бра'],['С8',6.4,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны стены, выключатель на самом бра'],
  ['С3',6.58,0.6,-1,0,0.3,4,0,0,'под столом, у ног: монитор, ноутбук, лампа, зарядка'],['С4',4.48,3.435,0,-1,0.3,1,0,0,'у двери: пылесос, утюг'],
- ['В1',5.28,3.575,0,1,0.3,1,0,1,'стиральная машина: за её левым углом, внизу'],['В2',5.25,5.39,1,0,1.15,1,0,1,'на боковой стенке короба у зеркала: фен, бритва']];
+ ['В1',5.28,3.575,0,1,0.3,1,0,1,'стиральная машина: за её левым углом, внизу'],['В2',5.25,5.39,1,0,1.65,1,0,1,'на наружной боковине шкафа над инсталляцией, со стороны умывальника']];
 {const sm={plate:M('#f7f5f1',0.35),face:M('#e6e3dd',0.45),hole:M('#2e2c2a',0.7),pin:M('#c9cdd0',0.3,0.8),
    lid:new THREE.MeshStandardMaterial({color:'#eef3f5',roughness:0.1,transparent:true,opacity:0.45,depthWrite:false})},cg=new THREE.CylinderGeometry(1,1,1,28);
  const few=n=>n===1?'розетка':'розетки';
