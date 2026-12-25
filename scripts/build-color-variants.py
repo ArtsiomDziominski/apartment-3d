@@ -1,14 +1,11 @@
-"""Build two separate finish-variant PDFs and a side-by-side comparison page.
-
-Inputs: selected image_gen PNG files in output/imagegen/{light,dark}/,
-and the per-variant generation.json manifests. Existing albums are never written.
-"""
+"""Build two finish PDFs and the comparison page from published JPEGs and manifests."""
 from pathlib import Path
 from html import escape
 import importlib.util
 import json
 import subprocess
 import sys
+from hashlib import sha256
 from PIL import Image
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
@@ -34,7 +31,7 @@ def build_pdf(name, data):
     c.bookmarkPage('cover'); c.addOutlineEntry('Обложка', 'cover')
     base.image(c, assets / 'renders/living-entry.jpg', 0, 120, W, H - 120, crop=True)
     c.setFillColor(HexColor('#252622')); c.rect(0, 0, W, 120, fill=1, stroke=0)
-    base.text(c, 30, 94, data['title'].upper(), 12, True, '#D5C4AB')
+    base.text(c, 30, 94, data['title'].upper() + ' · ИИ-ВИЗУАЛИЗАЦИИ', 12, True, '#D5C4AB')
     base.text(c, 30, 55, 'Квартира 36,73 м²', 28, True, '#FFFFFF')
     base.text(c, 30, 26, data['summary'], 11, color='#D9D5CC')
     base.text(c, W - 190, 94, '11 ракурсов · 25.12.2026', 10, color='#D5C4AB')
@@ -52,8 +49,8 @@ def build_pdf(name, data):
         c.setStrokeColor(HexColor('#E5E1DA')); c.line(32, y - 11, 421, y - 11)
         c.linkRect('', dest, (30, y - 12, 424, y + 18), thickness=0)
     base.image(c, assets / 'renders/bedroom-window.jpg', 453, 239, 352, 240)
-    base.text(c, 32, 113, 'Одинаковые ракурсы в светлом и тёмном альбомах помогают сравнить отделку.', 10, color=base.MUTED)
-    base.text(c, 32, 95, 'Шкаф продлён до тумбы. На кухне и в гостиной один пол без плитки.', 10, color=base.MUTED)
+    base.text(c, 32, 113, base.LAYOUT, 10, color=base.MUTED)
+    base.text(c, 32, 95, 'В спальне поворотные рейки отделяют рабочий стол у окна от кровати.', 10, color=base.MUTED)
     base.footer(c, data['title'], 'ИИ может интерпретировать мелкие детали. Изображения не заменяют чертежи и обмеры.', 2)
     c.showPage()
     c.bookmarkPage('palette'); c.addOutlineEntry('Цвета и материалы', 'palette')
@@ -85,6 +82,15 @@ def build_pdf(name, data):
     print(f'{pdf.name}: {len(pages)} pages, {pdf.stat().st_size/1e6:.1f} MB')
 
 
+def versioned(path):
+    return f"{path}?v={sha256((ROOT / path).read_bytes()).hexdigest()[:10]}"
+
+
+def image_attrs(path):
+    with Image.open(ROOT / path) as im:
+        return f'src="{versioned(path)}" width="{im.width}" height="{im.height}"'
+
+
 def build_site():
     variants = {
         'original': {
@@ -114,16 +120,19 @@ section{scroll-margin-top:20px}section>h2{font-size:22px;margin-bottom:12px}
     cards = []
     for name,data in variants.items():
         size = f"{(ROOT/data['pdf']).stat().st_size/1e6:.1f}".replace('.', ',')
+        data['pdf'] = versioned(data['pdf'])
         swatches = ''.join(f'<i style="background:{color}" title="{title}"></i>' for title,color,_ in data['palette']['swatches'])
         walk = '<a class="btn alt" href="3d.html?finish=oak#interior">Посмотреть в 3D</a>' if name == 'original' else ''
-        cards.append(f'''<article class="variant"><img src="{data['assets']}/renders/living-entry.jpg" width="1586" height="992" alt="Гостиная: {data['title'].lower()}"><div class="body"><h2>{data['title']}</h2><p>{data['summary']}</p><div class="swatches" aria-label="Палитра">{swatches}</div><div class="acts"><a class="btn main" href="{data['pdf']}" download="Квартира 36,73 м² - {data['title']}.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="{data['pdf']}" target="_blank" rel="noopener">Открыть</a>{walk}</div></div></article>''')
+        cover = image_attrs(f"{data['assets']}/renders/living-entry.jpg")
+        cards.append(f'''<article class="variant"><img {cover} alt="Гостиная: {data['title'].lower()}"><div class="body"><h2>{data['title']}</h2><p>{data['summary']}</p><div class="swatches" aria-label="Палитра">{swatches}</div><div class="acts"><a class="btn main" href="{data['pdf']}" download="Квартира 36,73 м² - {data['title']}.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="{data['pdf']}" target="_blank" rel="noopener">Открыть</a>{walk}</div></div></article>''')
     sections = []
     for num, view in enumerate(CONFIG['light']['views'],5):
         figures = []
         for name,data in variants.items():
-            figures.append(f'''<figure><a href="{data['pdf']}#page={num}" target="_blank" rel="noopener"><img src="{data['assets']}/renders/{view['key']}.jpg" width="1586" height="992" alt="{escape(view['title'])}: {data['title'].lower()}" loading="lazy" decoding="async"></a><figcaption>{data['title']}</figcaption></figure>''')
-        source = base.VIEWS[num - 5]['geometryImage']
-        sections.append(f'<section id="{view["key"]}"><h2>{view["title"]}</h2><div class="pair">{"".join(figures)}</div><details><summary>Сравнить с 3D-моделью</summary><img src="proekt/realistic/{source}" width="2560" height="1600" alt="Исходный скриншот: {escape(view["title"])}" loading="lazy" style="display:block;width:100%;height:auto;margin-top:12px"></details></section>')
+            photo = image_attrs(f"{data['assets']}/renders/{view['key']}.jpg")
+            figures.append(f'''<figure><a href="{data['pdf']}#page={num}" target="_blank" rel="noopener"><img {photo} alt="{escape(view['title'])}: {data['title'].lower()}" loading="lazy" decoding="async"></a><figcaption>{data['title']}</figcaption></figure>''')
+        source = image_attrs('proekt/realistic/' + base.VIEWS[num - 5]['geometryImage'])
+        sections.append(f'<section id="{view["key"]}"><h2>{view["title"]}</h2><div class="pair">{"".join(figures)}</div><details><summary>Сравнить с 3D-моделью</summary><img {source} alt="Исходный скриншот: {escape(view["title"])}" loading="lazy" style="display:block;width:100%;height:auto;margin-top:12px"></details></section>')
     jumps = ''.join(f'<a href="#{v["key"]}">{v["title"]}</a>' for v in CONFIG['light']['views'])
     (ROOT / 'color-variants.html').write_text(f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -131,9 +140,9 @@ section{scroll-margin-top:20px}section>h2{font-size:22px;margin-bottom:12px}
 <meta name="description" content="Три отдельных PDF квартиры: дуб и грейж, светлая и тёмная отделка. По 11 фотореалистичных видов и 17 страниц в каждом. Сравнение одинаковых ракурсов.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;display=swap"><style>{css}</style></head>
 <body><main><a class="back" href="./">Меню</a><h1>Все варианты отделки</h1>
-<p class="lead">Одна квартира, три палитры: дуб и грейж, светлая и тёмная отделка. В каждом PDF по 11 визуализаций с одинаковых ракурсов, палитра, план и два вида потолка из базовой 3D-модели. Всего 17 страниц А4.</p>
+<p class="lead">Сравните три варианта отделки с одних и тех же ракурсов. В каждом PDF 17 страниц А4 с палитрой, планом, 11 ИИ-визуализациями и двумя видами потолка из 3D-модели.</p>
 <div class="variants">{''.join(cards)}</div>
-<p class="small" style="margin-top:20px">Обновлено 25.12.2026. Шкаф 186 см до тумбы у дивана, единый пол кухни и гостиной. ИИ-визуализации. Мелкие детали могут отличаться; размеры и устройство квартиры смотрите в <a href="proekt.html">техническом проекте</a>. Во всех вариантах — выбранные компактные бра с поворотной нижней частью. <a href="3d.html#bra">Проверить бра в 3D</a>. <a href="visual.html">Альбом обновлённой 3D-модели</a>.</p>
+<p class="small" style="margin-top:20px">Обновлено 25.12.2026. {base.LAYOUT} В спальне рабочее место отделено от кровати поворотными рейками. Под каждым ракурсом можно раскрыть снимок 3D-модели. Детали ИИ-визуализаций могут отличаться от модели. Размеры и расположение оборудования смотрите в <a href="proekt.html">техническом проекте</a>. Во всех вариантах — выбранные компактные бра с поворотной нижней частью. <a href="3d.html#bra">Проверить бра в 3D</a>. <a href="visual.html">Альбом обновлённой 3D-модели</a>.</p>
 <p class="small">На тёмной стене спальни — антрацитовые розетки Schneider Electric Sedna Design: SDD114021 и рамка SDD314801. <a href="https://www.elektrika.lv/en/installation/switches-and-sockets/sockets/sedna-design?tabular=t" target="_blank" rel="noopener">Посмотреть серию в магазине</a>. Внешний вид в ИИ-визуализации приблизительный.</p>
 <nav class="jump" aria-label="Перейти к ракурсу">{jumps}</nav>
 {''.join(sections)}

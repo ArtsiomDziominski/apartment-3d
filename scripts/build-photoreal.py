@@ -1,12 +1,8 @@
-"""Package selected image_gen results into a PDF and the existing GitHub Pages site.
-
-Run after capture-realistic.cjs and generation. Raw PNG files are kept locally in
-output/imagegen/palette-v2; the published JPEG copies retain the full resolution.
+"""Package full-resolution JPEGs from the current generation into the base album.
 Dependencies: Pillow, ReportLab, Poppler.
 """
 from pathlib import Path
 from io import BytesIO
-from html import escape
 import json
 import subprocess
 from PIL import Image, ImageOps
@@ -24,6 +20,7 @@ DATA = json.loads((ASSETS / 'generation.json').read_text(encoding='utf-8'))
 VIEWS = DATA['views']
 W, H = landscape(A4)
 INK, MUTED, ACCENT = '#292A26', '#78766F', '#A48B67'
+LAYOUT = 'Обеденный стол на двоих стоит у прямой перегородки спальни. Вход в спальню со стороны кухни.'
 SWATCHES = [('Дуб', '#AF9677', 'Пол, мебель и рейки'),
             ('Грейж', '#C3BBAE', 'Спокойная основа стен'),
             ('Тауп', '#8A8073', 'Фасады и текстиль'),
@@ -59,14 +56,6 @@ def footer(c, title, note, number, concept=True):
     text(c, W - 54, 24, f'{number:02d}', 11, color=MUTED)
 
 
-def prepare_images():
-    for view in VIEWS:
-        raw = ROOT / 'output/imagegen/palette-v2' / (view['key'] + '.png')
-        im = Image.open(raw).convert('RGB')
-        assert im.width >= 1200 and im.height >= 700, raw
-        im.save(ASSETS / view['image'], quality=95, subsampling=0)
-
-
 LIGHTS = [
     ('svet-gostinaya', 'Основной свет в гостиной', 'Л1 · 2200 × 2200 мм по осям. По центру каждой стороны модуль 600 мм. Выключатель Вк2.'),
     ('svet-spalnya', 'Основной свет в спальне', 'Л2 · 1600 × 1600 мм по осям. Четыре модуля по 410 мм. Вк4 управляет Л2 и Т3 раздельно.'),
@@ -95,7 +84,7 @@ def build_pdf():
     image(c, ASSETS / 'renders/living-entry.jpg', 0, 120, W, H - 120, crop=True)
     c.setFillColor(HexColor('#252622'))
     c.rect(0, 0, W, 120, fill=1, stroke=0)
-    text(c, 30, 94, 'ФОТОРЕАЛИСТИЧНЫЕ ВИЗУАЛИЗАЦИИ', 10, color='#D5C4AB')
+    text(c, 30, 94, 'ИИ-ВИЗУАЛИЗАЦИИ ИНТЕРЬЕРА', 10, color='#D5C4AB')
     text(c, 30, 55, 'Квартира 36,73 м²', 28, True, '#FFFFFF')
     text(c, 30, 26, 'Дуб, грейж и графит', 12, color='#D9D5CC')
     text(c, W - 190, 26, '11 ракурсов · 25.12.2026', 10, color='#D5C4AB')
@@ -116,8 +105,8 @@ def build_pdf():
         c.line(32, y - 11, 421, y - 11)
         c.linkRect('', dest, (30, y - 12, 424, y + 18), thickness=0)
     image(c, ASSETS / 'renders/bedroom-window.jpg', 453, 239, 352, 240)
-    text(c, 32, 113, 'Основа изображений - скриншоты собственной 3D-модели квартиры.', 10, color=MUTED)
-    text(c, 32, 95, 'Шкаф продлён до тумбы. На кухне и в гостиной один пол без плитки.', 10, color=MUTED)
+    text(c, 32, 113, LAYOUT, 10, color=MUTED)
+    text(c, 32, 95, 'В спальне поворотные рейки отделяют рабочий стол у окна от кровати.', 10, color=MUTED)
     footer(c, 'О варианте', 'ИИ может интерпретировать мелкие детали. Изображения не заменяют чертежи и обмеры.', 2)
     c.showPage()
     c.bookmarkPage('palette')
@@ -164,6 +153,5 @@ def build_site():
 
 
 if __name__ == '__main__':
-    # Published JPEG files are authoritative after the kitchen revision.
     build_pdf()
     build_site()
