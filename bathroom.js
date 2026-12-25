@@ -1,6 +1,6 @@
 // Общий узел для обеих сцен. Модель оборудования условная, см. docs/PLUMBING.md.
 function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL,tex}) {
-  const ch=mat.chrome, pi=Math.PI, alongX={rz:pi/2}, alongZ={rx:pi/2};
+  const ch=mat.bathMetal, pi=Math.PI, alongX={rz:pi/2}, alongZ={rx:pi/2};
   const rail=new THREE.Group();
   rail.name='08 · Полотенцесушитель';
   groups.hung.add(rail);
@@ -34,7 +34,7 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL,tex}) {
   cabinet.name='Шкаф над инсталляцией';
   groups.hung.add(cabinet);
   const low=wall+.15, high=5.25, y0=1.55, front=5.24, back=5.49, panel=.018;
-  const body={p:cabinet}, face=mat.ward, inside=mat.wardC;
+  const body={p:cabinet}, face=mat.bathFront, inside=mat.wardC;
   for (const edge of [low,high-panel])
     box(edge,edge+panel,y0,TOPC,front+.02,back,face,body);
   box(low+panel,high-panel,y0,TOPC,back-.008,back,inside,body);

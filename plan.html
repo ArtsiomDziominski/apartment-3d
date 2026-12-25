@@ -63,7 +63,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <h1>План квартиры</h1>
   <p class="view" id="sub">36,73 м² · вид сверху, стены срезаны на 1,2 м</p>
   <p class="hint" id="hint"></p>
-  <p class="hint" id="units">Стены и проёмы — в мм. Мебель и проходы по листам 15–16 — в см. Мелкие размеры видны при увеличении. Тёмные стены — существующие, терракотовые — новые (перегородка спальни и стенка 5 см у двери ванной); красный пунктир — снесённые 5 см стены: проём ванной сдвинут к кухне.</p>
+  <p class="hint" id="units">Стены и проёмы — в мм. Мебель и проходы — в см. Шкаф в прихожей удлинён до 186 см в 3D. Мелкие размеры видны при увеличении. Тёмные стены — существующие, терракотовые — новые (перегородка спальни и стенка 5 см у двери ванной); красный пунктир — снесённые 5 см стены: проём ванной сдвинут к кухне.</p>
 </header>
 <nav class="dock" aria-label="Управление планом">
   <div class="scale" id="scale" aria-hidden="true"><i id="scaleBar"></i><span id="scaleTxt">1 м</span></div>
@@ -77,7 +77,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <a class="tool" href="3d.html">3D-модель</a>
 </nav>
 
-<script src="bathroom.js?v=09-430"></script>
+<script src="finishes.js?v=1"></script>
+<script src="bathroom.js?v=oak1"></script>
 <script src="plumbing-data.js?v=09-430"></script>
 <script src="plumbing.js?v=09-430"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -136,6 +137,7 @@ const marbleT=tex(1024,512,marbleDraw);
 // ---------- materials
 const M=(c,r=0.8,m=0,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},x));
 const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),CUT);
+const bathWalls=[];
 const mat={
   // project finishes as real codes: walls NCS S 1002-Y50R; kitchen base RAL 7021, wall cabinets and wardrobes RAL 9001, TV stand RAL 7022
   wall:M('#E6DDD8',0.95), ceil:M('#f8f7f4',0.6), capOld:M('#2e2c29',0.9), capNew:M('#b5562f',0.85),
@@ -154,6 +156,9 @@ const mat={
   back1:new THREE.MeshStandardMaterial({map:rep(marbleT,1.05,0.56),roughness:0.22}), back2:new THREE.MeshStandardMaterial({map:rep(marbleT,0.3,0.56),roughness:0.22}),
   ctop:new THREE.MeshStandardMaterial({map:rep(marbleT,1.05,0.31),roughness:0.3}),
 };
+// Separate finishes where the original project uses the same enamel.
+mat.bathFront=mat.ward.clone();mat.nightstand=mat.ward.clone();
+mat.bathMetal=mat.chrome.clone();mat.bathScreen=mat.ceramic.clone();
 ['wall','pvc','glass','linen','door','doorEnt','mirror','back1','back2'].forEach(k=>mat[k].clippingPlanes=[clip]);
 // lamps: every fixture gets its own emissive material, so a switch can turn just that light off
 const NIGHT={on:false,sky:null},LAMPS={};
@@ -199,8 +204,9 @@ const floorM=new THREE.MeshStandardMaterial({map:rep(lamT,6.58/2.4,5.5/2.4),roug
 plane(0,6.58,0,5.5,0,floorM);
 plane(0.6,1.62,5.5,5.75,0,M('#e8e2d8',0.95));
 const tileM=(w,d)=>new THREE.MeshStandardMaterial({map:rep(floorTileT,w/0.3,d/0.3),roughness:0.3});
-plane(1.72,4.365,4.425,5.5,0.002,tileM(2.645,1.075));   // tile between the partition and the bathroom wall, edge on their ends
-plane(4.365,6.58,3.565,5.5,0.002,tileM(2.215,1.935));
+// The single oak floor continues into the kitchen. Only the bathroom has floor tiles.
+mat.bathFloor=tileM(2.215,1.935);
+plane(4.365,6.58,3.565,5.5,0.002,mat.bathFloor);
 
 // ---------- shell
 wall(-0.2,0,-0.4,5.75,0,CEIL,false); wall(6.58,6.78,-0.4,5.75,0,CEIL,false);
@@ -296,11 +302,11 @@ function sdoor(key,x1,x2,y1,y2,zf,right,max=1.5){
   const xh=right?x1+0.035:x2-0.035,yh=y1+0.035;add(xh-0.006,xh+0.006,yh,yh+0.14,zf-0.032,zf-0.018,mat.black);
   flaps[key]={g,t:0,goal:0,max,axis:'y',sign:right?-1:1};}
 // wardrobe door on the face x0 (facing +x), from z1 to z2, hinged at z1 (low) or z2
-function swing(key,x0,z1,z2,low,m,max=1.65,y1=0.02){const w=z2-z1,s=low?1:-1,g=new THREE.Group();g.position.set(x0,0,low?z1:z2);S.add(g);
-  const add=(a,b,c,d,e,f,mm)=>{box(a,b,c,d,e,f,mm,{p:g}).userData.flap=key;};
+function swing(key,x0,z1,z2,low,m,max=1.65,y1=0.02,offset=0){const w=z2-z1,s=low?1:-1,g=new THREE.Group();g.position.set(x0+offset,0,low?z1:z2);S.add(g);
+  const add=(a,b,c,d,e,f,mm)=>{box(a-offset,b-offset,c,d,e,f,mm,{p:g}).userData.flap=key;};
   add(0,0.02,y1,TOPC-0.02,low?0.002:-w+0.002,low?w-0.002:-0.002,m);
   const fz=s*(w-0.04);add(0.02,0.032,0.95,1.35,fz-0.006,fz+0.006,mat.black);
-  flaps[key]={g,t:0,goal:0,max,axis:'y',sign:s};}
+  flaps[key]={g,t:0,goal:0,max,axis:'y',sign:s,width:w};}
 function setFlap(k,t){const f=flaps[k];f.t=t;if(f.set)f.set(t);else if(f.slide)f.g.position[f.ax||'z']=-f.max*t;else f.g.rotation[f.axis]=f.sign*f.max*t;}
 // side-hinged door on a face looking along +x: x0 is the back of the door, hinged at z1 (low) or z2; small vertical handle at the free edge, centred on hy
 function xdoor(key,x0,z1,z2,y1,y2,low,hy,max=1.5){const w=z2-z1,s=low?1:-1,g=new THREE.Group();g.position.set(x0,0,low?z1:z2);S.add(g);
@@ -331,8 +337,10 @@ function wardIn(x1,x2,sec,seed){let sd=seed;const r=()=>{sd=(sd*16807)%214748364
       while(z<zb-0.12){const w=0.22+r()*0.12,n=2+Math.floor(r()*5);for(let k=0;k<n;k++)box(x1+0.08,x2-0.08,top+k*0.045,top+k*0.045+0.042,z,Math.min(zb-0.02,z+w),M(cols[Math.floor(r()*cols.length)],0.95));z+=w+0.04+r()*0.06;}});}});}
 
 
-// ---------- hall: wardrobe 60×123 on three matching hinged doors, its end flush with the partition line (3.57 by the plaster); the panel inside next to the niche
-wardIn(0,0.58,[[3.57,3.98,'hang'],[3.98,4.8,'panel']],5);
+// Hall extension in the model: from the sofa cabinet (2.94) to the niche (4.80).
+// Keep the 82 cm switchboard bay in place. Two 52 cm doors now cover the rail.
+const hallStart=2.94;
+wardIn(0,0.58,[[hallStart,3.98,'hang'],[3.98,4.8,'panel']],5);
 // switchboard on the back wall of the section by the niche, between the shelves
 // Sheets 24, 26, 30: 1500–1900, axis 1285 from the entrance wall. Approx. width 300 per elevation legend.
 {const info='Щ · щит в шкафу прихожей · центр 170 см от пола, низ 150, верх 190';
@@ -340,9 +348,10 @@ wardIn(0,0.58,[[3.57,3.98,'hang'],[3.98,4.8,'panel']],5);
  panel.name='Щ';panel.userData.sock=info;
  box(0.13,0.134,1.525,1.875,4.085,4.345,M('#c9cdd0',0.4)).userData.sock=info;}
 // the doors start over the plinth (6 cm, set back 5 cm): under them an LED strip lights the floor
-[[3.57,3.98,1],[3.98,4.39,1],[4.39,4.8,0]].forEach(([a,b,l],i)=>swing('pd'+i,0.58,a,b,l,mat.ward,1.65,0.064));
+[[hallStart,3.46,1],[3.46,3.98,0],[3.98,4.39,1],[4.39,4.8,0]].forEach(([a,b,l],i)=>
+  swing('pd'+i,0.58,a,b,l,mat.ward,1.50,0.064,0.02)); // pivot at the front, clear of the adjacent hinge
 // filler over the wardrobe and the niche, flush with the doors
-box(0,0.6,TOPC,CEIL,3.57,5.5,mat.ward,{p:groups.hung});block(0,0.6,3.57,5.5);
+box(0,0.6,TOPC,CEIL,hallStart,5.5,mat.ward,{p:groups.hung});block(0,0.6,hallStart,5.5);
 // open niche by the entrance, 70 cm: a bench h 60 — halfway between П1 (30) and Вк1 (90) — with a small pull-out drawer under the seat,
 // open below for shoes; coat hooks, cabinet on top
 xcarc(0,0.58,0.45,0.58,4.8,5.5);box(0,0.6,0.58,0.6,4.8,5.5,mat.oak);
@@ -366,7 +375,7 @@ box(0,0.95,0.05,0.62,0.39,0.56,mat.sofaD);box(0,0.95,0.05,0.62,2.22,2.39,mat.sof
 box(0.24,0.93,0.42,0.53,0.565,1.385,mat.sofa);box(0.24,0.93,0.42,0.53,1.395,2.215,mat.sofa);
 box(0.2,0.37,0.5,0.86,0.57,1.385,mat.sofa);box(0.2,0.37,0.5,0.86,1.395,2.21,mat.sofa);
 [[0.05,0.42],[0.88,0.42],[0.05,2.34],[0.88,2.34]].forEach(([x,z])=>box(x,x+0.04,0,0.05,z,z+0.04,mat.black));
-{const p1=box(0.33,0.45,0.53,0.85,0.66,1.0,M('#c98a62',0.95));p1.rotation.z=-0.18;const p2=box(0.33,0.45,0.53,0.83,1.85,2.15,M('#e3d6c0',0.95));p2.rotation.z=-0.18;}
+{const p1=box(0.33,0.45,0.53,0.85,0.66,1.0,mat.cushion=M('#c98a62',0.95));p1.rotation.z=-0.18;const p2=box(0.33,0.45,0.53,0.83,1.85,2.15,mat.cushion2=M('#e3d6c0',0.95));p2.rotation.z=-0.18;}
 block(0,0.95,0.39,2.39);
 // painting 110×70 on the wall over the sofa, centred on it (z 1.39), 24 cm above the backrest: an abstract landscape in the room's colours
 {const art=tex(704,448,(g,w,h)=>{g.fillStyle='#efe6d8';g.fillRect(0,0,w,h);
@@ -375,7 +384,7 @@ block(0,0.95,0.39,2.39);
    hill(h*0.62,h*0.06,0.4,'#d9b98f');hill(h*0.72,h*0.07,2.1,'#a9ae8c');hill(h*0.85,h*0.05,4.0,'#6f7d60');
    g.strokeStyle='rgba(46,44,41,0.55)';g.lineWidth=3;g.beginPath();g.moveTo(w*0.12,h*0.22);g.lineTo(w*0.4,h*0.22);g.stroke();});
  box(0,0.03,1.12,1.82,0.84,1.94,M('#2f2b27',0.55),{p:groups.hung});
- box(0.03,0.034,1.14,1.8,0.86,1.92,new THREE.MeshStandardMaterial({map:art,roughness:0.85}),{p:groups.hung,cast:false});}
+ box(0.03,0.034,1.14,1.8,0.86,1.92,mat.art=new THREE.MeshStandardMaterial({map:art,roughness:0.85}),{p:groups.hung,cast:false});}
 plane(1.083,2.483,0.592,2.192,0.004,mat.rug);
 // narrow side table 20×45 at the sofa end by the window, in front of the floor lamp: wood top, open shelf
 {const m=mat.tvStand,x1=0.48,x2=0.93,z0=0.17,z1=0.37,t=0.018;
@@ -397,7 +406,7 @@ lampHit(cyl(0.3,0.01,0.21,0.15,0.02,mat.black),'floor');lampHit(cyl(0.3,0.8,0.21
 blockCircle(0.3,0.21,0.16);
 // robot vacuum garage: a cabinet 50×50 at the sofa end, as high as the armrest (62) so the switch Вк2 at 90 stays free;
 // at the bottom an open bay 13 cm high, no bottom panel, the robot drives in and charges on a small dock at the back; above an open shelf, socket Г4 inside
-{const m=mat.tvStand,top=mat.woodL,x1=0,x2=0.5,z0=2.44,z1=2.94,zc=(z0+z1)/2,t=0.018,W=M('#f3f3f1',0.3),D=M('#2f3134',0.45),
+{const m=mat.tvStand,top=mat.woodL,x1=0,x2=0.5,z0=2.44,z1=hallStart,zc=(z0+z1)/2,t=0.018,W=M('#f3f3f1',0.3),D=M('#2f3134',0.45),
    info='Тумба 50 × 50 × 62 у торца дивана: внизу ниша 13 см — гараж робота-пылесоса Ø35 с зарядкой, выше открытая полка; розетка Г4 внутри',
    mk=o=>{o.userData.sock=info;return o;};
  mk(box(x1,x2,0,0.6,z0,z0+t,m));mk(box(x1,x2,0,0.6,z1-t,z1,m));mk(box(x1,x2+0.005,0.6,0.62,z0,z1,top));
@@ -427,7 +436,7 @@ blockCircle(0.3,0.21,0.16);
  const slotM=M('#d4cfc6',0.9,0,{emissive:'#ffd29a',emissiveIntensity:1.5});slotM.userData={dk:0.35};
  const edgeM=M('#f4f2ee',0.6),trackM=M('#e6e6e4',0.4,0.2);
  const tul=M('#fbf9f4',0.95,0,{transparent:true,opacity:0.2,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:[clip]});
- const drM=M('#cbbfae',0.95,0,{side:THREE.DoubleSide,clippingPlanes:[clip]});
+ const drM=mat.drape=M('#cbbfae',0.95,0,{side:THREE.DoubleSide,clippingPlanes:[clip]});
  // a hanging sheet with folds: from the track down to 1 cm above the floor
  const sheet=(x1,x2,z,m,amp,per)=>{const w=x2-x1,h=yc-0.011,g=new THREE.PlaneGeometry(w,h,Math.max(2,Math.round(w/0.01)),1),q=g.attributes.position;
    for(let i=0;i<q.count;i++)q.setZ(i,amp*Math.sin((q.getX(i)+w/2)/per*Math.PI*2));g.computeVertexNormals();
@@ -454,9 +463,9 @@ blockCircle(0.3,0.21,0.16);
    return Math.max(0,Math.exp(-d/0.1)-Math.exp(-cut/0.1))/(1-Math.exp(-cut/0.1));}),1.25,'tvled');
  quad([[3.2685,y0,z0],[3.2685,y0,z1],[3.2685,y1,z1],[3.2685,y1,z0]],[[0,0],[1,0],[1,1],[0,1]],halo,groups.hung);
  // hall wardrobe: strip under the carcass bottom, in front of the plinth; it washes the floor in front of the doors (right key of Вк1, under the master)
- lampHit(box(0.535,0.55,0.054,0.062,3.6,4.77,lampMat('plinth',mat.led),{cast:false}),'plinth');
+ lampHit(box(0.535,0.55,0.054,0.062,hallStart+0.03,4.77,lampMat('plinth',mat.led),{cast:false}),'plinth');
  const pg=glowBase(glowTex(128,64,(u,v)=>Math.pow(1-u,2.2)*Math.min(1,v/0.06,(1-v)/0.06)),0.9,'plinth');
- quad([[0.53,0.003,3.57],[1.05,0.003,3.57],[1.05,0.003,4.8],[0.53,0.003,4.8]],[[0,0],[1,0],[1,1],[0,1]],pg,S);}
+ quad([[0.53,0.003,hallStart],[1.05,0.003,hallStart],[1.05,0.003,4.8],[0.53,0.003,4.8]],[[0,0],[1,0],[1,1],[0,1]],pg,S);}
 
 // ---------- dining: table 100×60 for two, long side against the bedroom partition, both chairs on the room side, pushed in under the table
 box(2.67,3.27,0.72,0.75,2.33,3.33,mat.wood);block(2.67,3.27,2.33,3.33);
@@ -471,7 +480,7 @@ cyl(3.1,0.77,2.83,0.13,0.025,mat.ceramic);sph(3.07,0.81,2.81,0.04,0.04,0.04,M('#
 // ---------- kitchen: panel, fridge, sink, dishwasher, induction hob near the bath wall
 // plaster 10 mm on the wall behind the run and on the bathroom wall from the kitchen side (the run is 2635 between the bathroom wall and the partition)
 box(1.72,4.355,0,CEIL,5.49,5.5,mat.wall,{cast:false});box(4.355,4.365,0,CEIL,4.425,5.49,mat.wall,{cast:false});box(4.355,4.365,2.05,CEIL,3.615,4.425,mat.wall,{cast:false});box(4.355,4.365,0,CEIL,3.56,3.615,mat.wall,{cast:false});
-// new partition 100 mm between the kitchen and the hall, from the back wall to y 4.425 — as long as the bathroom wall opposite; the floor tile edge runs along both ends
+// new partition 100 mm between the kitchen and the hall, from the back wall to y 4.425 — as long as the bathroom wall opposite
 wall(1.62,1.72,4.425,5.5,0,CEIL,true);
 box(1.725,2.315,0,1.85,4.9,5.49,mat.fridge,{block:true});
 box(1.726,2.314,0.735,0.745,4.895,4.902,mat.black,{cast:false});
@@ -709,7 +718,7 @@ box(5.0,6.56,0.61,0.625,1.62,1.98,mat.throwM);
 [[5.0,1.46],[6.53,1.46]].forEach(([x,z])=>box(x,x+0.04,0,0.1,z,z+0.04,mat.black));
 block(4.98,6.58,1.435,3.435);
 // nightstand: a drawer under the top, an open shelf below
-{const m=mat.ward,c=mat.wardC;block(4.6,4.96,3.05,3.42);
+{const m=mat.nightstand,c=mat.wardC;block(4.6,4.96,3.05,3.42);
  box(4.6,4.96,0,0.04,3.06,3.42,mat.plinth,{cast:false});box(4.6,4.96,0.04,0.058,3.05,3.42,m);box(4.6,4.96,0.48,0.5,3.05,3.42,m);box(4.618,4.942,0.282,0.3,3.05,3.42,m);
  box(4.6,4.618,0.04,0.48,3.05,3.42,m);box(4.942,4.96,0.04,0.48,3.05,3.42,m);box(4.618,4.942,0.058,0.48,3.402,3.42,c,{cast:false});
  [['#7d4f3a',0.2],['#c9b28f',0.17],['#4f6470',0.22],['#a8473a',0.19]].forEach(([col,h],k)=>box(4.64+k*0.035,4.672+k*0.035,0.058,0.058+h,3.12,3.36,M(col,0.8)));
@@ -732,7 +741,7 @@ const BRA={};
   BRA[k]={pivot,step:1};
   const up=new THREE.SpotLight('#ffe9cc',0.12,1.35,0.5,0.7,1.5);up.position.set(x,1.59,3.37);up.target.position.set(x,1.96,3.434);S.add(up,up.target);
   const down=new THREE.SpotLight('#ffe9cc',0.14,1.8,0.43,0.65,1.5);down.position.set(0,-0.083,0);down.target.position.set(0,-0.85,0);pivot.add(down,down.target);
-  lampOf(k).lights.push({l:up,di:0.12,dd:1.35,ni:0.48,nd:1.55,sh:0},{l:down,di:0.14,dd:1.8,ni:0.65,nd:2.1,sh:0});
+  lampOf(k).lights.push({l:up,di:5,dd:1.35,ni:3.5,nd:1.55,sh:0},{l:down,di:0.42,dd:1.8,ni:1.15,nd:2.1,sh:0});
 });
 function tiltBra(k){const b=BRA[k];b.step=(b.step+1)%3;b.pivot.rotation.x=[0.2,0.55,0.95][b.step];R.shadowMap.needsUpdate=true;dirty=true;flash('Бра: наклон нижней части '+['вниз','средний','к кровати'][b.step]+'; верхний корпус — включить/выключить');}
 // desk 55×130 at the outside wall, from the window wall to the slatted partition, chair, lamp, laptop
@@ -793,11 +802,11 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
 
 // ---------- bathroom
 // every bathroom wall gets 10 mm of plaster under the tiles: the room is 2065 × 1915 clear (2085 × 1935 by the bare walls)
-{const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
+{const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();bathWalls.push(m);m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
  tw(4.495,6.58,3.565,3.575,2.065);tw(6.57,6.58,3.565,5.5,1.915);tw(4.495,6.58,5.49,5.5,2.065);tw(4.495,4.505,4.425,5.5,1.065);tw(4.495,4.505,3.565,3.615,0.04);}
 // wall-hung toilet on a concealed frame: a tiled frame box to 1.2 with the flush plate across the whole wall from the door wall to the vanity;
 // service box below the tiled back wall
-{const X1=4.505,X2=5.25,Z1=5.24,Z2=5.49,XM=(X1+X2)/2,tm=mat.wallTile.clone(),P={p:groups.hung},C=mat.upperC,t=0.018;
+{const X1=4.505,X2=5.25,Z1=5.24,Z2=5.49,XM=(X1+X2)/2,tm=mat.frameStone=mat.wallTile.clone(),P={p:groups.hung},C=mat.upperC,t=0.018;
  tm.map=rep(wallTileT,(X2-X1)/0.3,1.2/0.6);tm.clippingPlanes=[clip];box(X1,X2,0,1.19,Z1,Z2,tm);box(X1,X2,1.19,1.2,Z1-0.01,Z2,M('#f4f2ee',0.45));
  box(XM-0.11,XM+0.11,0.95,1.1,Z1-0.006,Z1,M('#eceae6',0.3));box(XM-0.095,XM-0.005,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);box(XM+0.005,XM+0.095,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);
  cyl(4.6,1.255,5.36,0.055,0.1,M('#f6f4ef',0.9));cyl(4.73,1.255,5.36,0.055,0.1,M('#f6f4ef',0.9));cyl(5.1,1.27,5.37,0.035,0.14,M('#cfd8d6',0.3));
@@ -807,9 +816,9 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
  block(X1,X2,Z1,Z2);block(4.69,5.05,4.7,Z1);}
 addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL,tex});
 // wall-hung vanity under the sink: two drawers
-{const m=mat.ward,c=mat.wardC;box(5.27,5.288,0.32,0.78,4.94,5.48,m);box(5.812,5.83,0.32,0.78,4.94,5.48,m);box(5.288,5.812,0.32,0.338,4.94,5.48,m);
+{const m=mat.bathFront,c=mat.wardC;box(5.27,5.288,0.32,0.78,4.94,5.48,m);box(5.812,5.83,0.32,0.78,4.94,5.48,m);box(5.288,5.812,0.32,0.338,4.94,5.48,m);
  box(5.288,5.812,0.762,0.78,4.94,5.48,m);box(5.288,5.812,0.338,0.762,5.462,5.48,c,{cast:false});
- [[0.322,0.548,0.44],[0.552,0.778,0.67]].forEach(([y1,y2,hy],i)=>slider('vd'+i,0.34,'z',P=>{box(5.272,5.828,y1,y2,4.922,4.94,m,P);box(5.47,5.63,hy-0.008,hy+0.008,4.907,4.922,mat.chrome,P);
+ [[0.322,0.548,0.44],[0.552,0.778,0.67]].forEach(([y1,y2,hy],i)=>slider('vd'+i,0.34,'z',P=>{box(5.272,5.828,y1,y2,4.922,4.94,m,P);box(5.47,5.63,hy-0.008,hy+0.008,4.907,4.922,mat.bathMetal,P);
    const b=y1+0.025,t=y2-0.04;box(5.3,5.8,b,b+0.012,4.94,5.43,c,P);box(5.3,5.312,b,t,4.94,5.43,c,P);box(5.788,5.8,b,t,4.94,5.43,c,P);box(5.3,5.8,b,t,5.418,5.43,c,P);
    const it=i?[[5.38,0.035,0.16,'#dfe7e8'],[5.47,0.03,0.12,'#e9d9c4'],[5.68,0.04,0.1,'#8fb0bf']]:[[5.4,0.05,0.18,'#f0ece6'],[5.55,0.045,0.15,'#c9d6d6'],[5.7,0.04,0.17,'#e6dccf']];
    it.forEach(([x,r,h,col])=>cyl(x,b+0.012+h/2,5.14,r,h,M(col,0.4),P));}));}
@@ -820,21 +829,21 @@ box(5.26,5.84,0.74,0.8,4.025,4.031,M('#dedfdc',0.4));cyl(5.77,0.77,4.033,0.018,0
 box(5.33,5.5,0.755,0.785,4.031,4.034,M('#2b3237',0.2));
 box(5.25,5.85,0.78,0.86,4.89,5.49,mat.ceramic,{block:true});cyl(5.55,0.862,5.16,0.19,0.004,M('#e6ecee',0.15),{sz:0.7});
 // deck-mounted basin mixer behind the bowl: body, spout over the bowl, lever on top
-{const ch=mat.chrome;cyl(5.55,0.866,5.39,0.03,0.012,ch);cyl(5.55,0.95,5.39,0.021,0.17,ch);cyl(5.55,1.018,5.325,0.012,0.13,ch,{rx:Math.PI/2});
+{const ch=mat.bathMetal;cyl(5.55,0.866,5.39,0.03,0.012,ch);cyl(5.55,0.95,5.39,0.021,0.17,ch);cyl(5.55,1.018,5.325,0.012,0.13,ch,{rx:Math.PI/2});
  cyl(5.55,1.0,5.265,0.013,0.03,ch);box(5.542,5.558,1.035,1.046,5.37,5.45,ch);}
 // mirror with its own light: the LED bar on top is switched by a touch button on the glass (cable output В4 behind the mirror)
 lampHit(box(5.3,5.8,1.05,1.8,5.475,5.485,mat.mirror,{cast:false,p:groups.hung}),'mirror');lampHit(box(5.3,5.8,1.81,1.83,5.46,5.485,lampMat('mirror',mat.led),{cast:false,p:groups.hung}),'mirror');
 lampHit(cyl(5.74,1.1,5.4735,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:false,p:groups.hung}),'mirror');lampHit(cyl(5.74,1.1,5.4725,0.004,0.001,lampMat('mirror',mat.led),{rx:Math.PI/2,cast:false,p:groups.hung}),'mirror');
 // bathtub 170×70 along the far wall, with a screen; a shower system with a rain head on its end wall by the sink
 {const T=mat.ceramic,x1=5.87,x2=6.57,z1=3.79,z2=5.49,top=0.6,r=0.07,bot=0.2;
- box(x1,x1+r,0,top,z1,z2,T);box(x2-r,x2,bot,top,z1,z2,T);
+ box(x1,x1+r,0,top,z1,z2,mat.bathScreen);box(x2-r,x2,bot,top,z1,z2,T);
  box(x1+r,x2-r,bot,top,z1,z1+r,T);box(x1+r,x2-r,bot,top,z2-r,z2,T);
  box(x1+r,x2-r,0,bot,z1+r,z2-r,M('#dce8ee',0.12));
  box(x1-0.004,x1,0,0.07,z1,z2,M('#d9dcdd',0.5));
  cyl(6.22,bot+0.002,5.31,0.024,0.004,mat.chrome);cyl(6.22,0.5,z2-r-0.002,0.024,0.006,mat.chrome,{rx:Math.PI/2});
  // shower system: thermostatic bar mixer h 85 on two eccentrics 15 cm apart (temperature knob, diverter knob), bath spout under it;
  // a riser to a rain head Ø25 on a 35 cm arm, head at 2.25; a hand shower in a holder on the riser
- {const ch=mat.chrome,PI=Math.PI,H={p:groups.hung};
+ {const ch=mat.bathMetal,PI=Math.PI,H={p:groups.hung};
   [6.145,6.295].forEach(x=>{cyl(x,0.85,5.46,0.016,0.06,ch,{rx:PI/2});cyl(x,0.85,5.487,0.032,0.006,ch,{rx:PI/2});});
   cyl(6.22,0.85,5.43,0.028,0.29,ch,{rz:PI/2});[6.062,6.378].forEach(x=>cyl(x,0.85,5.43,0.034,0.032,ch,{rz:PI/2}));
   cyl(6.22,0.81,5.43,0.016,0.05,ch);cyl(6.22,0.795,5.35,0.015,0.17,ch,{rx:PI/2});cyl(6.22,0.783,5.272,0.017,0.026,ch);
@@ -844,7 +853,7 @@ lampHit(cyl(5.74,1.1,5.4735,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:fals
   box(6.205,6.235,1.29,1.32,5.39,5.422,ch);cyl(6.22,1.36,5.38,0.014,0.19,ch,{rx:-0.12});cyl(6.22,1.47,5.365,0.045,0.02,ch,{rx:PI/2-0.12});}
  block(x1,x2,3.575,5.49);}
 // open shelves in the 21.5 cm at the other end, by the door: a tiled base as high as the tub, wall-hung shelves above
-{const S2=M('#f4f2ee',0.45),tile=M('#eef0ef',0.55),x1=5.87,x2=6.57,z1=3.575,z2=3.79;
+{const S2=mat.bathShelf=M('#f4f2ee',0.45),tile=mat.bathBase=M('#eef0ef',0.55),x1=5.87,x2=6.57,z1=3.575,z2=3.79;
  box(x1,x2,0,0.6,z1,z2,tile);
  [0.95,1.3,1.65].forEach(y=>box(x1,x2,y-0.02,y,z1,z2-0.01,S2));box(x1,x2,1.98,2.0,z1,z2-0.01,S2,{p:groups.hung});
  [[6.02,'#e6dccf'],[6.2,'#c9d6d6'],[6.38,'#e6dccf']].forEach(([x,c])=>cyl(x,0.68,3.685,0.075,0.2,M(c,0.95),{rx:Math.PI/2}));
@@ -933,8 +942,8 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
 // [circuit, x,y,z, day intensity, day reach, night intensity, night reach, shadow]
 [['living',1.75,2.4,1.4,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.5,0.25,4,0.95,4.5,1],
  ['bed',5.285,2.4,2.398,0.3,6,1.3,5.5,1],['bath',5.19,2.3,4.65,0.38,3.2,1.1,3.6,1],['bath',6.22,2.35,4.65,0.1,2,0.6,2.6,0],
- ['worktop',2.95,1.44,5.3,0.2,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
- ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0],['plinth',0.75,0.05,4.2,0,1,0.22,1.3,0]]
+ ['worktop',2.95,1.44,5.3,0.58,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
+ ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0],['plinth',0.75,0.05,3.87,0,1,0.22,1.3,0]]
   .forEach(([k,x,y,z,di,dd,ni,nd,sh])=>{const l=new THREE.PointLight('#ffe9cc',di,dd,2);l.position.set(x,y,z);S.add(l);
     if(sh){l.shadow.mapSize.set(coarse?256:512,coarse?256:512);l.shadow.camera.near=0.05;l.shadow.bias=-0.004;}
     lampOf(k).lights.push({l,di,dd,ni,nd,sh});});
@@ -955,7 +964,7 @@ function makeSwitch(id,x,z,nx,nz,keys,hw=0.2,y=0.9){const g=new THREE.Group();g.
   add(hw,0.2,0.05,0,0,0.025,swM.hit).userData.sw={id,i:-1};SWITCHES[id]=s;}
 makeSwitch('Вк1',0.36,5.5,0,-1,['hall','plinth'],0.115);   // two keys: left — hall track, right — strip under the hall wardrobe
 makeSwitch('Вк5',0.36,5.5,0,-1,['master'],0.115,1.1);   // master 1100, above Вк1 on one axis
-makeSwitch('Вк2',0,3.45,1,0,['living']);
+makeSwitch('Вк2',0.46,hallStart,0,-1,['living']); // exposed end above the robot cabinet
 makeSwitch('Вк3',4.355,4.55,-1,0,['bath','fan'],0.115);
 makeSwitch('Вк6',4.355,4.67,-1,0,['kitchen'],0.115);   // kitchen light: next to Вк3 at the end of the run, on the kitchen side
 makeSwitch('Вк4',4.48,3.435,0,-1,['bed','bedtrack']);
@@ -984,17 +993,18 @@ const SOCK=[
 {const sm={plate:M('#f7f5f1',0.35),face:M('#e6e3dd',0.45),hole:M('#2e2c2a',0.7),pin:M('#c9cdd0',0.3,0.8),
    lid:new THREE.MeshStandardMaterial({color:'#eef3f5',roughness:0.1,transparent:true,opacity:0.45,depthWrite:false})},cg=new THREE.CylinderGeometry(1,1,1,28);
  const few=n=>n===1?'розетка':'розетки';
- SOCK.forEach(([id,x,z,nx,nz,h,n,ex,lid,txt])=>{const g=new THREE.Group();g.position.set(x,h,z);g.rotation.y=Math.atan2(nx,nz);(h>1.16?groups.hung:S).add(g);
+ mat.braPlate=sm.plate.clone();mat.braFace=sm.face.clone();
+ SOCK.forEach(([id,x,z,nx,nz,h,n,ex,lid,txt])=>{const bedside=id==='С5'||id==='С6';const g=new THREE.Group();g.position.set(x,h,z);g.rotation.y=Math.atan2(nx,nz);(h>1.16?groups.hung:S).add(g);
   const info=id+' · '+(n?n+' '+few(n)+(ex?' + антенна и LAN':''):'вывод кабеля')+(lid?', IP44 с крышкой':'')+' на '+Math.round(h*100)+' см — '+txt;
   const add=(w,hh,d,px,py,pz,m)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);me.position.set(px,py,pz);me.receiveShadow=true;me.userData.sock=info;g.add(me);return me;};
   const disc=(r,d,px,py,pz,m)=>{const me=new THREE.Mesh(cg,m);me.scale.set(r,d,r);me.rotation.x=Math.PI/2;me.position.set(px,py,pz);me.userData.sock=info;g.add(me);return me;};
   // Cable ends concealed by the fixtures (sheets 30 and 32), no surface plate.
   if(id==='В3'||id==='В4'||id==='Л4'){disc(0.006,0.004,0,0,0.002,sm.hole);return;}
   const tot=n+ex,P=0.071,W=tot?0.086+(tot-1)*P:0.08;
-  add(W,tot?0.086:0.08,0.009,0,0,0.0045,sm.plate);
+  add(W,tot?0.086:0.08,0.009,0,0,0.0045,bedside?mat.braPlate:sm.plate);
   if(!tot){disc(0.015,0.004,0,0,0.011,sm.face);disc(0.007,0.002,0,0,0.0135,sm.hole);}   // cable output: blank plate with a gland
   for(let i=0;i<tot;i++){const cx=-(tot-1)*P/2+i*P;
-   if(i<n){disc(0.024,0.003,cx,0,0.0105,sm.face);[-1,1].forEach(k=>{disc(0.0026,0.002,cx+k*0.0095,0,0.0125,sm.hole);add(0.009,0.003,0.002,cx,k*0.0205,0.0125,sm.pin);});}
+   if(i<n){disc(0.024,0.003,cx,0,0.0105,bedside?mat.braFace:sm.face);[-1,1].forEach(k=>{disc(0.0026,0.002,cx+k*0.0095,0,0.0125,sm.hole);add(0.009,0.003,0.002,cx,k*0.0205,0.0125,sm.pin);});}
    else if(i===n){disc(0.0065,0.009,cx,0,0.0135,sm.pin);disc(0.0022,0.002,cx,0,0.0185,sm.hole);}   // aerial
    else add(0.016,0.013,0.003,cx,0,0.0105,sm.hole);}                                             // LAN
   if(lid)add(W-0.006,0.074,0.016,0,0.002,0.017,sm.lid);
@@ -1027,6 +1037,8 @@ function setNight(on){NIGHT.on=on;
   const nb=$('nightBtn');nb.setAttribute('aria-pressed',on);nb.title=on?'Включить день (N)':'Включить ночь (N)';applyLights();applyVisuals();}
 
 
+createFinishes({S,mat,bathWalls,clip,CEIL,hallStart,tex,rep,lamTone,LAM0,floorM}).apply();
+
 // ---------- plan look: no ceiling, walls cut at 1.2 m with dark caps, wall-hung items hidden
 groups.ceil.visible=false;groups.outdoor.visible=false;groups.capTop.visible=false;groups.capCut.visible=true;groups.hung.visible=false;
 R.localClippingEnabled=true;
@@ -1042,9 +1054,9 @@ const flat=c=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).convertSRGBT
 const YS=CUT-0.004;
 const ink=flat('#2e2c29'), glassFill=flat('#dbe7ec'), glassLine=flat('#7d98a6'), seam=flat('#b9ae9f');
 const dashM=new THREE.LineDashedMaterial({color:new THREE.Color('#5e5a53').convertSRGBToLinear(),dashSize:0.07,gapSize:0.05,toneMapped:false});
-// wardrobe door seams on the tops: three doors in the hall, four in the bedroom
+// wardrobe door seams on the tops: four doors in the hall, four in the bedroom
 const TS=TOPC+0.001;
-[3.98,4.39].forEach(z=>box(0,0.6,TS,TS+0.003,z-0.006,z+0.006,seam,{cast:false}));box(0,0.6,TS,TS+0.004,4.79,4.81,ink,{cast:false});box(0.002,0.6,TS,TS+0.003,5.144,5.156,seam,{cast:false});
+[3.46,3.98,4.39].forEach(z=>box(0,0.6,TS,TS+0.003,z-0.006,z+0.006,seam,{cast:false}));box(0,0.6,TS,TS+0.004,4.79,4.81,ink,{cast:false});box(0.002,0.6,TS,TS+0.003,5.144,5.156,seam,{cast:false});
 [0.24,0.62,1.0,1.5].forEach(z=>box(3.39,4.01,TS,TS+0.003,z-0.006,z+0.006,seam,{cast:false}));
 function arc(cx,cz,r,a0,a1){const pts=[];for(let i=0;i<=48;i++){const a=a0+(a1-a0)*i/48;pts.push(new THREE.Vector3(cx+Math.cos(a)*r,0.02,cz+Math.sin(a)*r));}
   const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),dashM);l.computeLineDistances();S.add(l);}
@@ -1142,7 +1154,7 @@ const PASS=[['102',0.6,5.2,1.62,5.2,'a'],['131',4.3,3.56,4.3,4.87,'l'],
 const FURN=[['диван','200×95',0,0.95,0.39,2.39,1],['тумба','20×45',0.48,0.93,0.17,0.37,0],['ковёр','160×140',1.83,2.483,1.95,2.18,0],
   ['стол','100×60',2.67,3.27,2.33,3.33,1],
   ['ТВ-тумба','140×38',2.89,3.27,0.692,2.092,1],['тумба','50×50',0,0.5,2.44,2.94,0],
-  ['шкаф','123×60',0,0.6,3.57,4.8,1],['тумба','70×60',0,0.6,4.8,5.5,0],
+  ['шкаф','186×60',0,0.6,hallStart,4.8,1],['тумба','70×60',0,0.6,4.8,5.5,0],
   ['холодильник','60',1.72,2.32,4.89,5.49,0],['мойка','50',2.32,2.82,4.87,5.49,0],['ПММ','45',2.82,3.27,4.87,5.49,0],['ящики','48,5',3.27,3.755,4.87,5.49,0],['духовка','60',3.755,4.355,4.87,5.49,0],
   ['шкаф','200×60',3.39,3.99,0,2.0,1],['полки','60×58',3.39,3.99,2.0,2.6,0],['кровать','160×200',4.98,6.58,1.435,3.435,0],['тумба','36×37',4.6,4.96,3.05,3.42,0],
   ['стол','130×55',6.03,6.58,0,1.30,1],['стир. машина','60×45',5.25,5.85,3.575,4.025,0],['унитаз','36×54',4.69,5.05,4.70,5.24,0],
@@ -1174,7 +1186,7 @@ function drawOverlay(){const svg=$('dims');svg.textContent='';const placed=[];
     [0,5.5].forEach(z=>ext(g,6.83,z,7.5,z));[3.435,3.565].forEach(z=>ext(g,6.83,z,7.07,z));
     chain(g,false,7.0,[0,3.435,3.565,5.5],'r');chain(g,false,7.4,[0,5.5],'r');
     [0,0.6,1.62,4.365,4.495,6.58].forEach(x=>ext(g,x,5.8,x,7.02));chain(g,true,6.95,[0,0.6,1.62,4.365,4.495,6.58],'b');
-    [0,3.57,4.8,5.5].forEach(z=>ext(g,-0.25,z,-0.62,z));chain(g,false,-0.55,[0,3.57,4.8,5.5],'l');
+    [0,hallStart,4.8,5.5].forEach(z=>ext(g,-0.25,z,-0.62,z));chain(g,false,-0.55,[0,hallStart,4.8,5.5],'l');
     // passages, cm
     const gp=svgEl('g',{class:'pass halo'});svg.appendChild(gp);PASS.forEach(([t,ax,az,bx,bz,sd])=>dim(gp,ax,az,bx,bz,t,sd,placed));
     // furniture sizes, cm

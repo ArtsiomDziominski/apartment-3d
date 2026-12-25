@@ -118,7 +118,8 @@ section{scroll-margin-top:20px}section>h2{font-size:22px;margin-bottom:12px}
     for name,data in variants.items():
         size = f'{(ROOT/data['pdf']).stat().st_size/1e6:.1f}'.replace('.', ',')
         swatches = ''.join(f'<i style="background:{color}" title="{title}"></i>' for title,color,_ in data['palette']['swatches'])
-        cards.append(f'''<article class="variant"><img src="{data['assets']}/renders/living-entry.jpg" width="1586" height="992" alt="Гостиная: {data['title'].lower()}"><div class="body"><h2>{data['title']}</h2><p>{data['summary']}</p><div class="swatches" aria-label="Палитра">{swatches}</div><div class="acts"><a class="btn main" href="{data['pdf']}" download="Квартира 36,73 м² - {data['title']}.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="{data['pdf']}" target="_blank" rel="noopener">Открыть</a></div></div></article>''')
+        walk = '<a class="btn alt" href="3d.html?finish=oak#interior">Посмотреть в 3D</a>' if name == 'original' else ''
+        cards.append(f'''<article class="variant"><img src="{data['assets']}/renders/living-entry.jpg" width="1586" height="992" alt="Гостиная: {data['title'].lower()}"><div class="body"><h2>{data['title']}</h2><p>{data['summary']}</p><div class="swatches" aria-label="Палитра">{swatches}</div><div class="acts"><a class="btn main" href="{data['pdf']}" download="Квартира 36,73 м² - {data['title']}.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="{data['pdf']}" target="_blank" rel="noopener">Открыть</a>{walk}</div></div></article>''')
     sections = []
     for num, view in enumerate(CONFIG['light']['views'],5):
         figures = []
