@@ -44,9 +44,10 @@ def build_pdf(name, data):
     rows = [('Цвета и материалы', '03', 'palette'), ('Планировка', '04', 'plan'),
             ('Гостиная', '05-06', 'living-entry'), ('Кухня', '07-08', 'kitchen-front'),
             ('Прихожая', '09', 'hall'), ('Спальня и рабочее место', '10-12', 'bedroom-window'),
-            ('Ванная', '13-14', 'bath-main'), ('Вечерний свет', '15', 'living-evening')]
+            ('Ванная', '13-14', 'bath-main'), ('Вечерний свет', '15', 'living-evening'),
+            ('Основной свет в 3D', '16–17', 'svet-gostinaya')]
     for i, (title, nums, dest) in enumerate(rows):
-        y = H - 105 - 39 * i
+        y = H - 105 - 34 * i
         base.text(c, 32, y, title, 13); base.text(c, 370, y, nums, 11, color=base.ACCENT)
         c.setStrokeColor(HexColor('#E5E1DA')); c.line(32, y - 11, 421, y - 11)
         c.linkRect('', dest, (30, y - 12, 424, y + 18), thickness=0)
@@ -73,10 +74,11 @@ def build_pdf(name, data):
         base.image(c, assets / view['image'], 28, 83, W - 56, H - 108)
         base.footer(c, view['title'], view['note'] + ' · ' + data['title'].lower(), num)
         c.showPage()
+    base.lighting_pages(c)
     c.save()
     subprocess.run(['pdftoppm', '-scale-to', '1100', '-jpeg', '-jpegopt', 'quality=88',
                     str(pdf), str(assets / 'page')], check=True)
-    pages = ['Обложка', 'Содержание', 'Цвета и материалы', 'Планировка квартиры'] + [v['title'] for v in data['views']]
+    pages = ['Обложка', 'Содержание', 'Цвета и материалы', 'Планировка квартиры'] + [v['title'] for v in data['views']] + [v[1] for v in base.LIGHTS]
     (assets / 'pages.json').write_text(json.dumps([
         {'page':i, 'title':t} for i,t in enumerate(pages,1)
     ],ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
@@ -126,10 +128,10 @@ section{scroll-margin-top:20px}section>h2{font-size:22px;margin-bottom:12px}
     (ROOT / 'color-variants.html').write_text(f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Все варианты отделки · квартира 36,73 м²</title>
-<meta name="description" content="Три отдельных PDF квартиры: дуб и грейж, светлая и тёмная отделка. По 11 фотореалистичных видов и 15 страниц в каждом. Сравнение одинаковых ракурсов.">
+<meta name="description" content="Три отдельных PDF квартиры: дуб и грейж, светлая и тёмная отделка. По 11 фотореалистичных видов и 17 страниц в каждом. Сравнение одинаковых ракурсов.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;display=swap"><style>{css}</style></head>
 <body><main><a class="back" href="./">Меню</a><h1>Все варианты отделки</h1>
-<p class="lead">Одна квартира, три палитры: дуб и грейж, светлая и тёмная отделка. В каждом PDF по 11 визуализаций с одинаковых ракурсов, страница материалов и план квартиры. По 15 страниц в альбомном формате А4.</p>
+<p class="lead">Одна квартира, три палитры: дуб и грейж, светлая и тёмная отделка. В каждом PDF по 11 визуализаций с одинаковых ракурсов, палитра, план и два вида потолка из базовой 3D-модели. Всего 17 страниц А4.</p>
 <div class="variants">{''.join(cards)}</div>
 <p class="small" style="margin-top:20px">Обновлено 25.12.2026. Шкаф 186 см до тумбы у дивана, единый пол кухни и гостиной. ИИ-визуализации. Мелкие детали могут отличаться; размеры и устройство квартиры смотрите в <a href="proekt.html">техническом проекте</a>. Во всех вариантах — выбранные компактные бра с поворотной нижней частью. <a href="3d.html#bra">Проверить бра в 3D</a>. <a href="visual.html">Альбом обновлённой 3D-модели</a>.</p>
 <p class="small">На тёмной стене спальни — антрацитовые розетки Schneider Electric Sedna Design: SDD114021 и рамка SDD314801. <a href="https://www.elektrika.lv/en/installation/switches-and-sockets/sockets/sedna-design?tabular=t" target="_blank" rel="noopener">Посмотреть серию в магазине</a>. Внешний вид в ИИ-визуализации приблизительный.</p>

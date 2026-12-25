@@ -15,7 +15,7 @@
 | [ST Luce SKYLINE 220V ST046.439.02](https://stluce.ru/catalog/funktsionalnyy_svet/sistemy_osveshcheniya/trekovaya_sistema_skyline_220/shinoprovod/st046_439_02_shinoprovod_220_pod_natyazhnoy_potolok_st_luce_chernyy_dlina_3000mm_zaglushki_2_2_v_kom/) | 3000 × 63 × 51, чёрный | Л1, Л2, Т1–Т3. В той же [серии](https://stluce.ru/catalog/funktsionalnyy_svet/sistemy_osveshcheniya/trekovaya_sistema_skyline_220/shinoprovod/) есть секция ST046.429.02 длиной 2000 |
 | [ST657.496.09H](https://stluce.ru/catalog/funktsionalnyy_svet/sistemy_osveshcheniya/trekovaya_sistema_skyline_220/svetilniki_4/st657_496_09h_sv_k_trek_smart_chernyy_led_1_9w_2700k_6000k_700lm_ra_90_120_ip20_l220xw25xh41_220v/) | 220 × 25 × 41 | 9 Вт, 1 шт. |
 | [ST657.496.18H](https://stluce.ru/catalog/funktsionalnyy_svet/sistemy_osveshcheniya/trekovaya_sistema_skyline_220/svetilniki_4/st657_496_18h_sv_k_trek_smart_chernyy_led_1_18w_2700k_6000k_1_470lm_ra_90_120_ip20_l410xw25xh41_220/) | 410 × 25 × 41 | 18 Вт, 4 шт. |
-| [ST657.496.27H](https://stluce.ru/catalog/funktsionalnyy_svet/sistemy_osveshcheniya/trekovaya_sistema_skyline_220/svetilniki_4/st657_496_27h_sv_k_trek_smart_chernyy_led_1_27w_2700k_6000k_2_250lm_ra_90_120_ip20_l600xw25xh41_220/) | 600 × 25 × 41 | 27 Вт, 9 шт. |
+| [ST657.496.27H](https://stluce.ru/catalog/funktsionalnyy_svet/sistemy_osveshcheniya/trekovaya_sistema_skyline_220/svetilniki_4/st657_496_27h_sv_k_trek_smart_chernyy_led_1_27w_2700k_6000k_2_250lm_ra_90_120_ip20_l600xw25xh41_220/) | 600 × 25 × 41 | 27 Вт, 10 шт. |
 | [ST658.496.07](https://www.eseolight.ru/catalog/trekovye_sistemy/smart/st_luce/skyline-220_st658-496-07/) | Ø40, форма и наклон в сцене условные | Т3, 2 поворотных спота по 7 Вт |
 | [Paulmann Nova Plus Coin 93881](https://de.paulmann.com/p/led-einbauleuchte-nova-plus-coin-starr-ip65-rund-78mm-coin-6w-470lm-230v-dimmbar-2700k-weiss-matt/93881) | Ø78, вырез Ø68, глубина установки 45 | Л3, 4 шт. по 6 Вт, 2700 К, IP65, все от Вк3 |
 | [Flexy GARDINA2 02](https://flexypro.ru/catalog/flexy/karniznye/gardina2-02) | [Ширина 85, высота 53](https://potolok-magazin.ru/category/karnizy-gardiny/), 2 ряда | Ниши под тюль и портьеры |
@@ -24,13 +24,18 @@
 
 | Группа | Трек по осям | Модули в модели |
 |---|---|---|
-| Л1, гостиная | П, 1200 × 800 | Два по 410 на поперечине, по 600 на боковых участках |
-| Л2, спальня | П, 1000 × 600 | Один 600 на поперечине, по 410 на боковых участках |
+| Л1, гостиная | Квадрат 2200 × 2200 | По одному 600 в центре каждой стороны |
+| Л2, спальня | Квадрат 1600 × 1600 | По одному 410 в центре каждой стороны |
 | Т1, кухня | 2350 | Три по 600 и один 220 |
 | Т2, прихожая | 1500 | Два по 600 |
 | Т3, спальня | 2200 | Один 600 по центру, два спота направлены на шкаф и стол |
 
-Длина по осям 11,05 м. Между светящимися участками остаются тёмные промежутки. Перед закупкой проверить [соединители и вводы](https://stluce.ru/catalog/funktsionalnyy_svet/sistemy_osveshcheniya/trekovaya_sistema_skyline_220/aksessuary_i_komplektuyushchie_2/), четыре угла, торцевые зазоры, закладные, трассы и доступ к коробкам. Согласовать управление и яркость. Освещение в 3D условное, фотометрический расчёт не выполнялся.
+По просьбе владельца в [3D](../3d.html) и [плане](../plan.html) Л1 и Л2 замкнуты в квадраты и расширены к стенам. Размеры подобраны для визуализации по геометрии модели. В прежней версии были П-образные треки 1200 × 800 и 1000 × 600. В техническом альбоме расположение треков обновлено на листах 19–22 и 25. До монтажа проверить размеры по месту и уточнить длину трасс 9 и 16.
+
+- [Л1](../3d.html#svet-gostinaya) расположен по центру между стенами гостиной. От оси до каждой боковой стены 535, до стены с окном 550, до края ниши 320.
+- [Л2](../3d.html#svet-spalnya) расположен между фасадом шкафа и правой стеной, от осей до них по 495. От оси до края реек 238, до стены за изголовьем 237. Т3 у окна управляется отдельно.
+
+Длина по осям в модели 21,25 м, включая 8,8 м на Л1 и 6,4 м на Л2. Между светящимися участками остаются тёмные промежутки. Перед закупкой проверить [соединители и вводы](https://stluce.ru/catalog/funktsionalnyy_svet/sistemy_osveshcheniya/trekovaya_sistema_skyline_220/aksessuary_i_komplektuyushchie_2/), восемь углов, торцевые зазоры, закладные, трассы и доступ к коробкам. Согласовать управление и яркость. Освещение в 3D условное, фотометрический расчёт не выполнялся.
 
 В гостиной ниша 230, длина по модели 3270. Нужен стык профиля, поскольку максимальная длина секции 3200. Проверить совместимость полки с лентой Л4. В спальне ниша 360, от шкафа до стены 2590, без подсветки. Длины уточнить после отделки. Положение дорожек и сечение профиля в 3D упрощены.
 

@@ -62,7 +62,7 @@ function planGeometry(){
  if(current==='prihozhaya'){label(1300,4610,'Вход');label(2260,4620,'Кухня')}
  if(current==='gostinaya'){label(1650,2000,'Ковёр');label(540,1820,'Диван',-90)}
  if(current==='ceil'){
-  edge('M1150 1000V1800H2350V1000 M4785 2100V2700H5785V2100 M4100 720H6300 M1900 4620H4250 M1100 3750V5250','#B17535',48);
+  edge('M535 550H2735V2750H535Z M4485 1598H6085V3198H4485Z M4100 720H6300 M1900 4620H4250 M1100 3750V5250','#B17535',48);
   for(const x of [5190,6210])for(const y of [4225,5075])circle(x,y,69,'#f4b55c');
  }
  return g;

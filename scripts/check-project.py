@@ -84,7 +84,16 @@ assert len(data['sensors'][6]) == 2, 'Д7 ожидает обмера'
 for n in (10, 18, 32):
     assert '430' in sheets[n] and '765' in sheets[n], n
 assert '1650' in sheets[26] and '1650' in sheets[32]
-assert len(PdfReader(ROOT/'proekt/visual-album.pdf').pages) == 19
-for name in ('album','light','dark'):
-    assert len(PdfReader(ROOT/f'proekt/photoreal-{name}.pdf').pages) == 15
+for name, side, module in [('living',2200,600), ('bed',1600,410)]:
+    assert re.search(rf"squareTrack\('{name}',[\d.]+,[\d.]+,{side/1000},{module}\)",scene)
+    assert all(f'{side} × {side}' in sheets[n] for n in (19,20))
+assert '21,25 м' in sheets[20] and '21,25 м' in table
+assert 'буквой П' not in ''.join(sheets.values())
+for name in ('visual-album','photoreal-album','photoreal-light','photoreal-dark'):
+    album = PdfReader(ROOT/f'proekt/{name}.pdf')
+    visual = name=='visual-album'
+    assert len(album.pages) == (21 if visual else 17)
+    assert len(album.pages[1]['/Annots']) == (8 if visual else 9)
+    for page, side in [(-2,2200),(-1,1600)]:
+        assert f'{side} × {side}' in album.pages[page].extract_text()
 print('Проверены общая часть сцен, 11 проходов, контрольные размеры, ведомость электрики и листы санузла.')

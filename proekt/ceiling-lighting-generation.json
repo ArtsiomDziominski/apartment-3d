@@ -1,0 +1,16 @@
+{
+  "tool": "ImageGen",
+  "reference": "proekt/visual/svet-gostinaya.jpg",
+  "sourceRevision": "27afbe3",
+  "prompt": "Edit image 1 ONLY. Architectural photography, preserve the whole existing image 1 composition, same 16:10 landscape, exact viewpoint, colors, furniture and lighting, don't change anything below the ceiling. Remove the round white ceiling fixture entirely. Replace it with ONE broad square of thin black recessed flush track, 2.2m sides in 3.27m room width centered on the living zone leaving ~0.53m wall clearances, aligned to walls in correct ceiling perspective. Second image shows the exact track design only, ignore its viewpoint. Exactly four corners. One short narrow white linear diffuser centered on each side (27% of side length), the remaining rail is thin black, no spotlights or other fixtures. No text, no collage.",
+  "day": "Daytime, four diffusers glowing warm white softly. Keep original brightness.",
+  "evening": "Evening. Track lighting switched OFF, unlit dim diffusers. Only ambient light as in original. Nearest edge may be out of frame at top.",
+  "files": [
+    "proekt/realistic/renders/living-entry.jpg",
+    "proekt/realistic/renders/living-evening.jpg",
+    "proekt/variants/light/renders/living-entry.jpg",
+    "proekt/variants/light/renders/living-evening.jpg",
+    "proekt/variants/dark/renders/living-entry.jpg",
+    "proekt/variants/dark/renders/living-evening.jpg"
+  ]
+}

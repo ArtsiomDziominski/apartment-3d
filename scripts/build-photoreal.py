@@ -41,7 +41,7 @@ def text(c, x, y, value, size=12, bold=False, color=INK):
 def image(c, filename, x, y, w, h, crop=False):
     source = str(filename)
     if crop:
-        im = ImageOps.fit(Image.open(filename), (round(w * 3), round(h * 3)))
+        im = ImageOps.fit(Image.open(filename), (round(w * 3), round(h * 3)), centering=(.5, 0))
         data = BytesIO()
         im.save(data, format='JPEG', quality=94)
         data.seek(0)
@@ -67,6 +67,22 @@ def prepare_images():
         im.save(ASSETS / view['image'], quality=95, subsampling=0)
 
 
+LIGHTS = [
+    ('svet-gostinaya', 'Основной свет в гостиной', 'Л1 · 2200 × 2200 мм по осям. По центру каждой стороны модуль 600 мм. Выключатель Вк2.'),
+    ('svet-spalnya', 'Основной свет в спальне', 'Л2 · 1600 × 1600 мм по осям. Четыре модуля по 410 мм. Вк4 управляет Л2 и Т3 раздельно.'),
+]
+
+
+def lighting_pages(c):
+    for num, (key, title, note) in enumerate(LIGHTS, 16):
+        c.bookmarkPage(key)
+        c.addOutlineEntry(title, key)
+        image(c, ROOT / 'proekt/visual' / (key+'.jpg'), 28, 83, W-56, H-108)
+        footer(c, title, note, num, concept=False)
+        text(c, W-220, 24, '3D-модель · базовая отделка', 9, color=MUTED)
+        c.showPage()
+
+
 def build_pdf():
     pdfmetrics.registerFont(TTFont('Album', 'C:/Windows/Fonts/segoeui.ttf'))
     pdfmetrics.registerFont(TTFont('Album-Bold', 'C:/Windows/Fonts/segoeuib.ttf'))
@@ -90,9 +106,10 @@ def build_pdf():
     rows = [('Цвета и материалы', '03', 'palette'), ('Планировка', '04', 'plan'),
             ('Гостиная', '05-06', 'living-entry'), ('Кухня', '07-08', 'kitchen-front'),
             ('Прихожая', '09', 'hall'), ('Спальня и рабочее место', '10-12', 'bedroom-window'),
-            ('Ванная', '13-14', 'bath-main'), ('Вечерний свет', '15', 'living-evening')]
+            ('Ванная', '13-14', 'bath-main'), ('Вечерний свет', '15', 'living-evening'),
+            ('Основной свет в 3D', '16–17', 'svet-gostinaya')]
     for i, (title, nums, dest) in enumerate(rows):
-        y = H - 105 - 39 * i
+        y = H - 105 - 34 * i
         text(c, 32, y, title, 13)
         text(c, 370, y, nums, 11, color=ACCENT)
         c.setStrokeColor(HexColor('#E5E1DA'))
@@ -127,6 +144,7 @@ def build_pdf():
         image(c, ASSETS / view['image'], 28, 83, W - 56, H - 108)
         footer(c, view['title'], view['note'] + ' · вариант отделки', num)
         c.showPage()
+    lighting_pages(c)
     c.save()
 
 
@@ -140,9 +158,9 @@ def build_site():
     variants.build_site()
     size = f'{PDF.stat().st_size / 1e6:.1f}'.replace('.', ',')
     (ASSETS / 'pages.json').write_text(json.dumps([
-        {'page':i,'title':t} for i,t in enumerate(['Обложка','Содержание','Цвета и материалы','Планировка квартиры']+[v['title'] for v in VIEWS],1)
+        {'page':i,'title':t} for i,t in enumerate(['Обложка','Содержание','Цвета и материалы','Планировка квартиры']+[v['title'] for v in VIEWS]+[v[1] for v in LIGHTS],1)
     ],ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
-    print(f'{PDF}: 15 pages, {size} MB, {len(VIEWS)} generated views')
+    print(f'{PDF}: 17 pages, {size} MB, {len(VIEWS)} generated views')
 
 
 if __name__ == '__main__':

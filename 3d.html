@@ -929,11 +929,16 @@ const disk=(x,z,r,k)=>cyl(x,CEIL-0.02,z,r,0.035,lampMat(k,mat.bulb),{p:groups.ce
 // ST Luce SKYLINE 220. Outer mounting profile and visible slot are separate.
 // Counts/positions are a layout study; check the feed and corners before cutting.
 const LINE={220:'ST657.496.09H',410:'ST657.496.18H',600:'ST657.496.27H'};
-function track(k,ax,az,bx,bz,modules){
+function track(k,ax,az,bx,bz,modules,join=0){
   const P={p:groups.ceil,cast:false},L=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/L,uz=(bz-az)/L;
   const part=(a,b,w,y1,y2,m)=>seg(ax+ux*a,az+uz*a,ax+ux*b,az+uz*b,w,y1,y2,m,P);
-  part(0,L,0.063,CEIL,CEIL+0.051,mat.black).name='ST046.439.02';
-  lampHit(part(0,L,0.034,CEIL-0.003,CEIL,mat.black),k);
+  // At each corner one rail spans the joint and the other butts against it.
+  const rail=(w,y1,y2)=>part(-join*w/2,L+join*w/2,w,y1,y2,mat.black);
+  // Only show the mounting flange when the stretch ceiling is removed.
+  const profile=rail(0.063,CEIL,CEIL+0.051);
+  profile.name='ST046.439.02';
+  profile.visible=false;
+  lampHit(rail(0.034,CEIL-0.003,CEIL),k);
   const gap=0.003;
   let at=(L-modules.reduce((sum,mm)=>sum+mm/1000,0)-gap*(modules.length-1))/2;
   for(const mm of modules){
@@ -942,12 +947,16 @@ function track(k,ax,az,bx,bz,modules){
     lampHit(line,k).name=LINE[mm];at=end+gap;
   }
 }
-function magLamp(k,x1,x2,z1,z2,back,side){
-  track(k,x1,z2,x2,z2,back);
-  for(const x of [x1,x2])track(k,x,z1,x,z2,side);
+function squareTrack(k,x,z,side,mm){
+  const r=side/2;
+  for(const d of [-r,r]){
+    track(k,x-r,z+d,x+r,z+d,[mm],1);
+    track(k,x+d,z-r,x+d,z+r,[mm],-1);
+  }
+  return [k,x,2.4,z]; // centre of the room light
 }
-magLamp('living',1.15,2.35,1.0,1.8,[410,410],[600]);
-magLamp('bed',4.785,5.785,2.098,2.698,[600],[410]);
+const livingLight=squareTrack('living',1.635,1.65,2.2,600);
+const bedLight=squareTrack('bed',5.285,2.398,1.6,410);
 track('kitchen',1.9,4.62,4.25,4.62,[600,600,600,220]);
 track('hall',1.1,3.75,1.1,5.25,[600,600]);
 // Paulmann Nova Plus Coin 93881. Recess 45 mm, cutout Ø68, rim Ø78.
@@ -989,8 +998,8 @@ sun.castShadow=true;sun.shadow.mapSize.set(coarse?1024:2048,coarse?1024:2048);
 Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,far:24});sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.025;
 // room lights: a soft fill by day; at night the real light, with shadows from walls and doors so it stays in its room
 // [circuit, x,y,z, day intensity, day reach, night intensity, night reach, shadow]
-[['living',1.75,2.4,1.4,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.5,0.25,4,0.95,4.5,1],
- ['bed',5.285,2.4,2.398,0.3,6,1.3,5.5,1],['bath',5.19,2.3,4.65,0.38,3.2,1.1,3.6,1],['bath',6.22,2.35,4.65,0.1,2,0.6,2.6,0],
+[[...livingLight,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.5,0.25,4,0.95,4.5,1],
+ [...bedLight,0.3,6,1.3,5.5,1],['bath',5.19,2.3,4.65,0.38,3.2,1.1,3.6,1],['bath',6.22,2.35,4.65,0.1,2,0.6,2.6,0],
  ['worktop',2.95,1.44,5.3,0.58,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
  ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0],['plinth',0.75,0.05,3.87,0,1,0.22,1.3,0]]
   .forEach(([k,x,y,z,di,dd,ni,nd,sh])=>{const l=new THREE.PointLight('#ffe9cc',di,dd,2);l.position.set(x,y,z);S.add(l);
@@ -1059,7 +1068,7 @@ const SOCK=[
   if(lid)add(W-0.006,0.074,0.016,0,0.002,0.017,sm.lid);
   add(W+0.04,0.12,0.03,0,0,0.015,swM.hit);});}
 const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['трек Т1 на кухне','включён','выключен'],worktop:['подсветка столешницы К6','включена','выключена'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка карниза в гостиной','включена','выключена'],tvled:['подсветка за телевизором','включена','выключена'],plinth:['подсветка под шкафом прихожей','включена','выключена'],balcony:['свет на балконе','включён','выключен'],
-  bath:['свет в ванной','включён','выключен'],mirror:['подсветка зеркала','включена','выключена'],fan:['вытяжка в ванной','включена','выключена'],bed:['магнитная люстра в спальне','включена','выключена'],bedtrack:['трек в спальне','включён','выключен'],
+  bath:['свет в ванной','включён','выключен'],mirror:['подсветка зеркала','включена','выключена'],fan:['вытяжка в ванной','включена','выключена'],bed:['основной свет в спальне','включён','выключен'],bedtrack:['трек в спальне','включён','выключен'],
   floor:['торшер','включён','выключен'],bra1:['бра над изголовьем со стороны тумбы','включено','выключено'],bra2:['бра над изголовьем со стороны стены','включено','выключено'],desk:['лампа на столе','включена','выключена']};
 function applyLights(){const n=NIGHT.on;
   for(const k in LAMPS){const L=LAMPS[k],on=lit(k);
@@ -1092,7 +1101,9 @@ const VIEWS={
   'vhod':{name:'От входной двери',sub:'прихожая, гостиная, обеденный стол и кухня',mode:'walk',p:[1.1,5.12],t:[2.4,1.15,2.3]},
   'prihozhaya':{name:'Прихожая',sub:'ниша у входа: скамья h 60 с выдвижным ящиком, под ней обувь, крючки, антресоль; шкаф до тумбы у дивана, четыре дверцы, под ним подсветка пола от правой клавиши Вк1',mode:'walk',p:[2.32,3.76],t:[0.3,1.30,4.12],fov:81},
   'gostinaya':{name:'Гостиная',sub:'диван с картиной над ним, по краям узкая тумба у окна и тумба у торца дивана: внизу гараж робота-пылесоса, выше полка; торшер у окна',mode:'walk',p:[2.72,0.5],t:[0.5,1.0,2.7]},
-  'podsvetka':{name:'Гостиная вечером',sub:'люстра выключена, горит подсветка: лента в нише карниза над шторами и за телевизором',mode:'walk',p:[1.74,3.45],t:[1.74,1.35,0],fov:66,off:['living','kitchen','worktop','hall'],night:true},
+  'svet-gostinaya':{name:'Свет в гостиной',sub:'Л1 · квадрат 220 × 220 см по осям, выключатель Вк2',mode:'walk',p:[1.635,3.93],t:[1.635,2.36,1.65],eye:1.2,fov:68},
+  'svet-spalnya':{name:'Свет в спальне',sub:'Л2 · квадрат 160 × 160 см по осям, трек Т3 у окна включается отдельно',mode:'walk',p:[4.3,2.398],t:[5.285,2.32,2.398],eye:1.15,fov:82},
+  'podsvetka':{name:'Гостиная вечером',sub:'основной свет выключен, горит подсветка: лента в нише карниза над шторами и за телевизором',mode:'walk',p:[1.74,3.45],t:[1.74,1.35,0],fov:66,off:['living','kitchen','worktop','hall'],night:true},
   'kuhnya':{name:'Кухня из гостиной',sub:'нажмите на профиль под верхними шкафами, чтобы переключить подсветку столешницы. Вк6 управляет треком Т1. Под мойкой фильтр для питьевой воды',mode:'walk',p:[1.6,2.75],t:[3.5,1.15,5.25],fov:66,flaps:{u0:1}},
   'vent':{name:'Вентиляция',sub:'раздельные каналы над натяжным потолком',mode:'walk',p:[3.88,3.77],t:[3.38,2.39,5.32],fov:61,flaps:{h1:1,h2:1}},
   'kuhnya-sboku':{name:'Кухня сбоку',sub:'от двери ванной: индукция, под ней духовка 60×45 и ящик; дверца духовки откидывается, ящики выдвигаются; посудомойка, мойка, холодильник',mode:'walk',p:[4.2,3.75],t:[2.4,0.9,5.25],fov:70,flaps:{dr2:1,ov:1}},
@@ -1108,7 +1119,7 @@ const VIEWS={
   'sanuzel':{name:'Стена с инсталляцией',sub:'шкаф до стены, решётка на съёмной панели и полотенцесушитель ближе к двери',mode:'walk',p:[5.035,3.84],t:[4.93,1.35,5.24],eye:1.37,fov:101,doors:{bath:0}},
   'vannaya':{name:'Ванная',sub:'ванна 170×70 с тропическим душем, смеситель раковины на столешнице; у умывальника гигиенический душ, водяной полотенцесушитель ближе к двери, решётка вытяжки на шкафу; у двери полки и стиральная машина',mode:'walk',p:[4.43,3.97],t:[6.3,0.85,4.75],fov:74},
 };
-const CHIPS=[['vhod','Вход'],['interior','Из холла'],['prihozhaya','Прихожая'],['gostinaya','Гостиная'],['kuhnya','Кухня'],['vent','Вентиляция'],['spalnya','Спальня'],['stol','Рабочее место'],['shkaf','Шкаф у окна'],['polki','Полки за дверью'],['vannaya','Ванная'],['sanuzel','Инсталляция'],['wc-shkaf','Шкаф в ванной'],['v2','Розетка В2'],['gig-dush','Гигиенический душ'],['mixer-09','Смеситель душа'],['sverhu','Сверху']];
+const CHIPS=[['vhod','Вход'],['interior','Из холла'],['prihozhaya','Прихожая'],['gostinaya','Гостиная'],['svet-gostinaya','Свет в гостиной'],['kuhnya','Кухня'],['vent','Вентиляция'],['spalnya','Спальня'],['svet-spalnya','Свет в спальне'],['stol','Рабочее место'],['shkaf','Шкаф у окна'],['polki','Полки за дверью'],['vannaya','Ванная'],['sanuzel','Инсталляция'],['wc-shkaf','Шкаф в ванной'],['v2','Розетка В2'],['gig-dush','Гигиенический душ'],['mixer-09','Смеситель душа'],['sverhu','Сверху']];
 const LABELS=[['Гостиная',2.55,1.3,1.45],['Кухня',3.0,1.3,4.3],['Прихожая',1.1,1.3,4.25],['Спальня',4.75,1.3,0.9],['Ванная',5.25,1.3,4.25],['Балкон',2.4,1.1,-1.0]];
 
 const st={mode:'over',cut:true,o:Object.assign({},VIEWS.obzor.o),pos:{x:1.1,z:5.1},yaw:0,pitch:0,keys:{},target:null,current:'obzor'};
@@ -1116,10 +1127,13 @@ const RUL={on:false,a:null,b:null,hover:null,mx:0,my:0,want:false};   // ruler: 
 let dirty=true, anim=null, sceneBg=new THREE.Color('#E4DDD2'), nightBg=new THREE.Color('#15171c');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function readBg(){const v=getComputedStyle(document.documentElement).getPropertyValue('--scene').trim();if(v)sceneBg=new THREE.Color(v);applyVisuals();}
-function walkFov(){const a=vw()/vh();if(st.current==="prihozhaya"&&a<.8)return 112;if(st.current==="sanuzel")return a<.8?110:101;if(st.current==="mixer-09")return a<.8?39:26;if(!SHOT&&st.current==="gig-dush")return a<1?82:84;if(st.current==="vent"&&a<1)return Math.min(112,2*Math.atan(0.69/a)*180/Math.PI);if(st.wf&&a>=1.2)return st.wf;return a<1?82:a<1.4?70:62;}
+function walkFov(){const a=vw()/vh();if(st.current.startsWith('svet-'))return Math.min(116,Math.max(st.wf,2*Math.atan(0.75/a)*180/Math.PI));if(st.current==="prihozhaya"&&a<.8)return 112;if(st.current==="sanuzel")return a<.8?110:101;if(st.current==="mixer-09")return a<.8?39:26;if(!SHOT&&st.current==="gig-dush")return a<1?82:84;if(st.current==="vent"&&a<1)return Math.min(112,2*Math.atan(0.69/a)*180/Math.PI);if(st.wf&&a>=1.2)return st.wf;return a<1?82:a<1.4?70:62;}
 function applyVisuals(){const over=st.mode==='over';
   const inspect=st.current==='vent'&&!over;
-  groups.ceil.children.forEach(m=>{if(m.name==='stretchPanel')m.visible=!inspect;});
+  groups.ceil.children.forEach(m=>{
+    if(m.name==='stretchPanel')m.visible=!inspect;
+    if(m.name==='ST046.439.02')m.visible=inspect;
+  });
   ventFiller.visible=fridgeFiller.visible=!inspect;
   groups.ceil.visible=!over;groups.outdoor.visible=!over;groups.capTop.visible=over&&!st.cut;groups.capCut.visible=over&&st.cut;groups.hung.visible=!(over&&st.cut);
   R.localClippingEnabled=over&&st.cut;S.background=over?(NIGHT.on?nightBg:sceneBg):null;R.shadowMap.needsUpdate=true;

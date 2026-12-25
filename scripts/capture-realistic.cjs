@@ -23,7 +23,9 @@ const extra = {
     await page.route('https://cdnjs.cloudflare.com/**/three.min.js',r=>r.fulfill({path:process.env.THREE_R128,contentType:'application/javascript'}));
     await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
   }
+  const only=process.argv.slice(2);
   for(const shot of shots){
+    if(only.length && !only.includes(shot))continue;
     await page.goto(`${pathToFileURL(temp).href}?capture=${encodeURIComponent(shot)}#shot-${shot}`,{waitUntil:'networkidle'});
     await page.waitForFunction(()=>document.title==='ok',null,{timeout:30000});
     await page.addStyleTag({content:'.cap,#labels{display:none!important}'});
