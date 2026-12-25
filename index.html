@@ -37,12 +37,24 @@ h2.sec{font:700 16px/1.3 var(--f-display);margin:34px 0 12px}
 footer{margin-top:36px;color:var(--muted);font-size:13px}
 @media (min-width:640px){.tile.wide{grid-column:1/-1;flex-direction:row}.tile.wide img{width:50%;flex:none}.tile.wide .t{padding:22px 24px;justify-content:center}.tile.wide p{flex:none}.tile.wide h2{font-size:22px}}
 @media (prefers-reduced-motion: reduce){.tile{transition:none}.tile:hover{transform:none}}
+.prep{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:18px;box-shadow:0 4px 18px var(--shadow)}
+.prep a{text-decoration:none;color:inherit;font-weight:600}
+.prep a:first-child{flex:1 1 320px}
+.prep strong{font:700 20px/1.35 var(--f-display)}
+.prep small{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:3px}
+.prep a:last-child{border-radius:9px;color:white;background:#29564e;padding:11px 16px;font-size:14px}
+.prep a:first-child:hover{color:var(--accent)}
+.prep a:last-child:hover{background:#193e38}
 </style>
 </head>
 <body>
 <main>
 <h1>Квартира 36,73 м²</h1>
 <p class="lead">Кухня-гостиная, спальня, прихожая, ванная и балкон. Выберите, что посмотреть.</p>
+<nav class="prep" aria-label="План ремонта">
+<a href="podgotovka.html"><strong>Подготовка к ремонту →</strong><small>Замеры на плане, порядок работ и материалы по комнатам</small></a>
+<a href="podgotovka.html#all">Общий список покупок →</a>
+</nav>
 <nav class="grid" aria-label="Что посмотреть">
 <a class="tile" href="3d.html#obzor"><img src="thumbs/3d.jpg" width="800" height="500" alt="Квартира в 3D сверху, стены срезаны"><span class="t"><h2>3D-модель</h2><p>Вся квартира сверху: крутите, приближайте, нажмите на пол — окажетесь внутри.</p><span class="go">Открыть 3D →</span></span></a>
 <a class="tile" href="3d.html#vhod"><img src="thumbs/walk.jpg" width="800" height="500" alt="Вид от входной двери на прихожую и гостиную"><span class="t"><h2>Прогулка по комнатам</h2><p>Вид от входной двери. Ходите по квартире, открывайте двери и шкафы, ночью включайте свет. По квартире бегает белая собачка — её можно погладить.</p><span class="go">Войти →</span></span></a>
