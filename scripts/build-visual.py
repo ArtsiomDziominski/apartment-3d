@@ -85,7 +85,7 @@ def build_pdf():
     c = canvas.Canvas(str(PDF), pagesize=(W, H), pageCompression=1)
     c.setTitle('Квартира 36,73 м². Визуальная часть проекта')
     c.setAuthor('apartment-3d')
-    c.setSubject('Визуальный альбом текущей модели квартиры. 01.12.2026')
+    c.setSubject('Визуальный альбом текущей модели квартиры. 25.12.2026')
     c.setKeywords('квартира, визуальная часть, интерьер, apartment-3d')
     c.bookmarkPage('cover')
     c.addOutlineEntry('Обложка', 'cover')
@@ -100,7 +100,7 @@ def build_pdf():
     for i, line in enumerate(['Кухня-гостиная · спальня', 'Прихожая · ванная · балкон']):
         text(c, 34, 242 - 21 * i, line, 12, color='#DEDCD4')
     text(c, 34, 72, 'Визуализации по текущей 3D-модели', 10, color='#DEDCD4')
-    text(c, 34, 49, '01.12.2026', 10, color='#D4C1A1')
+    text(c, 34, 49, '25.12.2026', 10, color='#D4C1A1')
     c.showPage()
     c.bookmarkPage('contents')
     c.addOutlineEntry('Содержание', 'contents')
@@ -155,7 +155,7 @@ def build_site():
 <p><a class="btn alt" href="color-variants.html">Все варианты отделки: дуб и грейж, светлый и тёмный</a></p>
 <p class="lead">Ваша квартира в 19 страницах: общие виды, планировка, прихожая, кухня-гостиная, спальня, рабочее место, ванная и вечерний свет. Чистые кадры текущей 3D-модели без интерфейса и логотипов.</p>
 <div class="acts"><a class="btn main" href="proekt/visual-album.pdf" download="Квартира 36,73 м² - Визуальная часть.pdf">Скачать PDF · {size} МБ</a><a class="btn alt" href="proekt/visual-album.pdf" target="_blank" rel="noopener">Открыть PDF</a><a class="btn alt" href="proekt.html">Чертежи и технический альбом</a></div>
-<p class="small">А4, альбомная ориентация · 01.12.2026. Нажмите на страницу, чтобы открыть её в PDF. Планировка и мебель по проекту квартиры; мебель показана условно.</p>
+<p class="small">А4, альбомная ориентация · 25.12.2026. Нажмите на страницу, чтобы открыть её в PDF. Планировка и мебель по проекту квартиры; мебель показана условно.</p>
 {''.join(sections)}
 </main></body></html>''', encoding='utf-8')
     (OUT / 'pages.json').write_text(json.dumps([

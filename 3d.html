@@ -123,7 +123,7 @@ if (SHOT) document.body.classList.add('shot');
 const $ = id => document.getElementById(id);
 const vw=()=>Math.max(1,window.innerWidth||document.documentElement.clientWidth||1), vh=()=>Math.max(1,window.innerHeight||document.documentElement.clientHeight||1);
 const CEIL = 2.7, CUT = 1.2, EYE = 1.6, PR = 0.2;
-const TOPC = 2.6;   // every cabinet tops out here; above it a 10 cm filler in the front colour runs to the stretch ceiling, whose profile is fixed to it
+const TOPC = 2.65;   // every cabinet tops out here; above it a 5 cm filler in the front colour runs to the stretch ceiling, whose profile is fixed to it
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
@@ -607,7 +607,7 @@ box(3.757,4.353,1.65,1.78,5.17,5.49,mat.steel,{p:groups.hung});box(3.757,4.353,1
 box(3.79,4.32,1.646,1.65,5.19,5.47,M('#8e9397',0.35,0.7),{cast:false,p:groups.hung});
 cab(3.755,4.355,1.78,2.15,5.17,5.49);cab(3.755,4.355,2.15,TOPC,5.17,5.49);cyl(4.055,(1.78+CEIL)/2,5.33,0.075,CEIL-1.78,mat.steel,{p:groups.hung});
 sdoor('h1',3.755,4.355,1.78,2.15,5.17,true);sdoor('h2',3.755,4.355,2.15,TOPC,5.17,true);
-// all wall cabinets over the worktop 32 deep, both tiers in one plane; only the cabinet over the fridge is 60. The 10 cm filler over them, flush: the stretch ceiling's profile is fixed to it
+// all wall cabinets over the worktop 32 deep, both tiers in one plane; only the cabinet over the fridge is 60. The 5 cm filler over them, flush: the stretch ceiling's profile is fixed to it
 box(1.72,2.32,TOPC,CEIL,4.87,5.49,mat.upper,{p:groups.hung});box(2.32,4.355,TOPC,CEIL,5.17,5.49,mat.upper,{p:groups.hung});
 cyl(3.45,1.052,5.29,0.075,0.2,mat.ceramic);box(3.3,3.63,0.95,0.962,5.19,5.44,mat.oak);cyl(2.95,0.992,5.24,0.12,0.07,mat.ceramic,{rt:0.14});
 sph(2.92,1.042,5.22,0.045,0.045,0.045,M('#d9822b',0.6));sph(2.99,1.042,5.26,0.045,0.045,0.045,M('#c43b2e',0.6));
