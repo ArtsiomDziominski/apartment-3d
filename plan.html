@@ -63,7 +63,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <h1>План квартиры</h1>
   <p class="view" id="sub">36,73 м² · вид сверху, стены срезаны на 1,2 м</p>
   <p class="hint" id="hint"></p>
-  <p class="hint" id="units">Стены — в мм; мебель и проходы (оранжевым) — в см. Тёмные стены — существующие, терракотовые — новые (перегородка спальни и стенка 5 см у двери ванной); красный пунктир — снесённые 5 см стены: проём ванной сдвинут к кухне.</p>
+  <p class="hint" id="units">Стены и проёмы — в мм. Мебель и проходы по листам 15–16 — в см. Мелкие размеры видны при увеличении. Тёмные стены — существующие, терракотовые — новые (перегородка спальни и стенка 5 см у двери ванной); красный пунктир — снесённые 5 см стены: проём ванной сдвинут к кухне.</p>
 </header>
 <nav class="dock" aria-label="Управление планом">
   <div class="scale" id="scale" aria-hidden="true"><i id="scaleBar"></i><span id="scaleTxt">1 м</span></div>
@@ -323,14 +323,22 @@ function wardIn(x1,x2,sec,seed){let sd=seed;const r=()=>{sd=(sd*16807)%214748364
       let z=za+0.05;while(z<zb-0.08){const th=0.025+r()*0.035,h=0.55+r()*0.5,col=M(cols[Math.floor(r()*cols.length)],0.92);
         box(x1+0.07,x2-0.07,1.94-h,1.94,z,z+th,col);cyl((x1+x2)/2,1.955,z+th/2,0.004,0.03,mat.chrome,{seg:6});z+=th+0.012+r()*0.025;}
       box(x1+0.06,x1+0.3,0.08,0.18,za+0.04,za+0.3,M('#3b3d42',0.6));box(x1+0.06,x1+0.3,0.08,0.18,za+0.32,za+0.58,M('#8a4f3c',0.7));}
-    else{[0.45,0.85,1.25,1.65,2.05].forEach(y=>{box(x1+t,x2-0.002,y,y+t,za,zb,c);let z=za+0.03;const top=y+t;
+    else{const panel=kind==='panel'; // Sheet 34: leave the 1250–2050 bay clear for Щ.
+      (panel?[0.45,0.85,1.25,2.05]:[0.45,0.85,1.25,1.65,2.05]).forEach(y=>{
+      box(x1+t,x2-0.002,y,y+t,za,zb,c);
+      if(panel&&y===1.25)return;
+      let z=za+0.03;const top=y+t;
       while(z<zb-0.12){const w=0.22+r()*0.12,n=2+Math.floor(r()*5);for(let k=0;k<n;k++)box(x1+0.08,x2-0.08,top+k*0.045,top+k*0.045+0.042,z,Math.min(zb-0.02,z+w),M(cols[Math.floor(r()*cols.length)],0.95));z+=w+0.04+r()*0.06;}});}});}
 
 
 // ---------- hall: wardrobe 60×123 on three matching hinged doors, its end flush with the partition line (3.57 by the plaster); the panel inside next to the niche
-wardIn(0,0.58,[[3.57,3.98,'hang'],[3.98,4.8,'shelf']],5);
+wardIn(0,0.58,[[3.57,3.98,'hang'],[3.98,4.8,'panel']],5);
 // switchboard on the back wall of the section by the niche, between the shelves
-box(0.018,0.13,1.88,2.04,4.08,4.35,M('#e9e9e6',0.5));box(0.13,0.134,1.9,2.02,4.1,4.33,M('#c9cdd0',0.4));
+// Sheets 24, 26, 30: 1500–1900, axis 1285 from the entrance wall. Approx. width 300 per elevation legend.
+{const info='Щ · щит в шкафу прихожей · центр 170 см от пола, низ 150, верх 190';
+ const panel=box(0.018,0.13,1.5,1.9,4.065,4.365,M('#e9e9e6',0.5));
+ panel.name='Щ';panel.userData.sock=info;
+ box(0.13,0.134,1.525,1.875,4.085,4.345,M('#c9cdd0',0.4)).userData.sock=info;}
 // the doors start over the plinth (6 cm, set back 5 cm): under them an LED strip lights the floor
 [[3.57,3.98,1],[3.98,4.39,1],[4.39,4.8,0]].forEach(([a,b,l],i)=>swing('pd'+i,0.58,a,b,l,mat.ward,1.65,0.064));
 // filler over the wardrobe and the niche, flush with the doors
@@ -497,8 +505,15 @@ function drawer(key,x1,x2,y1,y2,fill){const g=new THREE.Group();S.add(g);const t
   if(fill)fill(g,xc,b1+t);tagFlap(g,key);flaps[key]={g,t:0,goal:0,max:0.42,slide:true};}
 // sink cabinet: two doors meeting in the middle; inside the bottle trap, the hoses and a bin
 bdoor('sk0',2.32,2.57,0.16,0.91,false,2.51);bdoor('sk1',2.57,2.82,0.16,0.91,true,2.63);
-{const pl=M('#e9e9e6',0.5);cyl(2.575,0.85,5.18,0.022,0.12,mat.chrome);cyl(2.575,0.71,5.18,0.035,0.16,pl);cyl(2.575,0.68,5.33,0.02,0.3,pl,{rx:Math.PI/2});
- [2.51,2.64].forEach(x=>cyl(x,0.8,5.42,0.008,0.2,mat.chrome,{seg:10}));box(2.36,2.54,0.178,0.58,4.97,5.27,M('#5d5852',0.7));}
+{const pl=M('#e9e9e6',0.5);cyl(2.575,0.85,5.18,0.022,0.12,mat.chrome);cyl(2.575,0.71,5.18,0.035,0.16,pl);// Sheet 18: schematic transition to the wall outlet, clear of the bin and filter.
+ cyl(2.575,0.68,5.29,0.02,0.22,pl,{rx:Math.PI/2});
+ cyl(2.575,0.565,5.4,0.02,0.23,pl);
+ [0.68,0.45].forEach(y=>sph(2.575,y,5.4,0.023,0.023,0.023,pl));
+ cyl(2.575,0.45,5.445,0.025,0.09,pl,{rx:Math.PI/2}).name='01 · Выпуск в стене';
+ [2.51,2.64].forEach(x=>{
+   cyl(x,0.725,5.42,0.008,0.35,mat.chrome,{seg:10});
+   cyl(x,0.55,5.455,0.012,0.07,mat.chrome,{rx:Math.PI/2});
+ });box(2.36,2.54,0.178,0.58,4.97,5.27,M('#5d5852',0.7));}
 // water filter: three-stage flow filter on the right side wall of the sink cabinet, behind the right door;
 // a thin tube takes the clean water up to the drinking-water lever of the 3-in-1 mixer
 {const wp=M('#f2f2ef',0.45),fl=M('#cfe3ea',0.12,0,{transparent:true,opacity:0.7}),cart=M('#e8e2d2',0.9),blu=M('#2f6fb5',0.4);
@@ -555,7 +570,9 @@ box(3.755,4.343,1.51,1.65,5.478,5.49,mat.back2,{cast:false});box(4.343,4.355,1.5
 // over the sink the lower tier is a dish drainer (no bottom, drip tray), the tier above is storage
 [[2.32,2.82],[2.82,3.27],[3.27,3.755]].forEach(([a,b],i)=>{cab(a,b,1.51,2.15,5.17,5.49,i?[1.83]:[],i===0);cab(a,b,2.15,TOPC,5.17,5.49,[2.42]);
   sdoor('u'+i,a,b,1.51,2.15,5.17,i===1);sdoor('t'+i,a,b,2.15,TOPC,5.17,i===1);});
-box(2.33,3.745,1.503,1.508,5.23,5.25,lampMat('kitchen',mat.led),{cast:false,p:groups.hung});
+// Л6 has a touch sensor on the profile. Вк6 controls only Т1 (sheets 21, 26).
+lampHit(box(2.33,3.745,1.503,1.508,5.23,5.25,lampMat('worktop',mat.led),{cast:false,p:groups.hung}),'worktop');
+lampHit(box(2.33,3.745,1.456,1.509,5.148,5.25,new THREE.MeshBasicMaterial({visible:false}),{cast:false,p:groups.hung}),'worktop').name='К6 · Сенсор';
 // dishes behind the doors
 {const P={p:groups.hung},gl=M('#dfe9ec',0.15,0,{transparent:true,opacity:0.55});
  // dish drainer: plate rack below, cup rack above, a drip tray under them; water drips into the sink
@@ -784,8 +801,10 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
  tm.map=rep(wallTileT,(X2-X1)/0.3,1.2/0.6);tm.clippingPlanes=[clip];box(X1,X2,0,1.19,Z1,Z2,tm);box(X1,X2,1.19,1.2,Z1-0.01,Z2,M('#f4f2ee',0.45));
  box(XM-0.11,XM+0.11,0.95,1.1,Z1-0.006,Z1,M('#eceae6',0.3));box(XM-0.095,XM-0.005,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);box(XM+0.005,XM+0.095,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);
  cyl(4.6,1.255,5.36,0.055,0.1,M('#f6f4ef',0.9));cyl(4.73,1.255,5.36,0.055,0.1,M('#f6f4ef',0.9));cyl(5.1,1.27,5.37,0.035,0.14,M('#cfd8d6',0.3));
- box(4.69,5.05,0.2,0.4,4.97,Z1,mat.ceramic);cyl(4.87,0.3,4.93,0.13,0.2,mat.ceramic,{rt:0.19,sz:1.2});cyl(4.87,0.415,4.93,0.19,0.03,mat.ceramic,{sz:1.237});
- block(X1,X2,Z1,Z2);block(4.68,5.06,4.7,Z1);}
+ box(4.69,5.05,0.2,0.4,4.97,Z1,mat.ceramic);cyl(4.87,0.3,4.93,0.13,0.2,mat.ceramic,{rt:0.18,sz:1.2});
+ // Sheet 16: 360 × 540 incl. the rear section up to Z1. Seat top remains 430.
+ cyl(4.87,0.415,4.93,0.18,0.03,mat.ceramic,{sz:0.23/0.18}).name='05 · Сиденье';
+ block(X1,X2,Z1,Z2);block(4.69,5.05,4.7,Z1);}
 addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL,tex});
 // wall-hung vanity under the sink: two drawers
 {const m=mat.ward,c=mat.wardC;box(5.27,5.288,0.32,0.78,4.94,5.48,m);box(5.812,5.83,0.32,0.78,4.94,5.48,m);box(5.288,5.812,0.32,0.338,4.94,5.48,m);
@@ -914,15 +933,15 @@ Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,
 // [circuit, x,y,z, day intensity, day reach, night intensity, night reach, shadow]
 [['living',1.75,2.4,1.4,0.32,6,1.5,6.5,1],['kitchen',3.05,2.45,4.75,0.3,4,1.1,4.5,1],['hall',1.1,2.45,4.5,0.25,4,0.95,4.5,1],
  ['bed',5.285,2.4,2.398,0.3,6,1.3,5.5,1],['bath',5.19,2.3,4.65,0.38,3.2,1.1,3.6,1],['bath',6.22,2.35,4.65,0.1,2,0.6,2.6,0],
- ['kitchen',2.95,1.44,5.3,0.2,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
+ ['worktop',2.95,1.44,5.3,0.2,1.4,0.5,1.3,0],['mirror',5.55,1.7,5.25,0,1.5,0.4,1.6,0],['floor',0.33,1.42,0.21,0,2.5,0.55,3,0],['desk',6.36,0.98,1.05,0,1.5,0.4,1.6,0],
  ['ambient',2.1,2.5,0.4,0,3,0.35,3.6,0],['balcony',3.11,2.3,-0.65,0.12,3,0.7,4,0],['tvled',3.1,1.2,1.4,0,1.2,0.2,1.6,0],['plinth',0.75,0.05,4.2,0,1,0.22,1.3,0]]
   .forEach(([k,x,y,z,di,dd,ni,nd,sh])=>{const l=new THREE.PointLight('#ffe9cc',di,dd,2);l.position.set(x,y,z);S.add(l);
     if(sh){l.shadow.mapSize.set(coarse?256:512,coarse?256:512);l.shadow.camera.near=0.05;l.shadow.bias=-0.004;}
     lampOf(k).lights.push({l,di,dd,ni,nd,sh});});
 
-// ---------- light switches at 900 mm: a click on a key switches its light; Вк5 by the entrance is the master for all ceiling lights and the hall wardrobe strip
-const SW={living:1,ambient:1,tvled:1,plinth:1,balcony:0,kitchen:1,hall:1,bed:1,bedtrack:1,bath:1,mirror:1,fan:0,floor:1,desk:1,bra1:1,bra2:1};let master=1;
-const MAINS=new Set(['living','kitchen','hall','plinth','bed','bedtrack','bath','fan']);
+// ---------- light switches at 900 mm: a click on a key switches its light; Вк5 by the entrance is the master for circuits 7–11, including the balcony, fan and all LED strips
+const SW={living:1,ambient:1,tvled:1,plinth:1,balcony:0,kitchen:1,worktop:1,hall:1,bed:1,bedtrack:1,bath:1,mirror:1,fan:0,floor:1,desk:1,bra1:1,bra2:1};let master=1;
+const MAINS=new Set(['living','kitchen','hall','plinth','bed','bedtrack','bath','fan','ambient','tvled','balcony','worktop']);
 const lit=k=>!!SW[k]&&(!MAINS.has(k)||!!master);
 const swM={plate:M('#f4f2ee',0.4),key:M('#fbfaf7',0.35),off:M('#cfc9bf',0.6),glow:M('#ff9a40',0.5,0,{emissive:'#ff7a1a',emissiveIntensity:1.3}),hit:new THREE.MeshBasicMaterial({visible:false})};
 const SWITCHES={};
@@ -952,12 +971,15 @@ const SOCK=[
  ['К1',1.8,5.49,0,-1,0.6,1,0,0,'за холодильником'],['К2',3.34,5.472,0,-1,0.3,1,0,0,'посудомойка: в тумбе с ящиками, за нижним ящиком; одна линия с духовкой К7'],
  ['К3',3.62,5.472,0,-1,0.6,0,0,0,'индукционная панель, клеммник за ящиками'],['К7',3.5,5.472,0,-1,0.3,1,0,0,'духовка: в тумбе с ящиками, за нижним ящиком; одна линия с посудомойкой К2'],
  ['К4',3.0,5.478,0,-1,1.15,4,0,0,'над столешницей: чайник, тостер, кофемашина, блендер'],['К5',4.22,5.482,0,-1,2.0,1,0,0,'вытяжка, в шкафу над ней'],
- ['К6',2.6,5.482,0,-1,2.3,0,0,0,'подсветка столешницы: блок питания в верхнем шкафу; линия подсветки 8'],
+ ['К6',2.6,5.482,0,-1,2.3,0,0,0,'подсветка столешницы, сенсор на профиле под шкафами. Блок питания в верхнем шкафу, линия 8'],
  ['П2',0.02,4.65,1,0,0.15,0,0,0,'в шкафу внизу, под щитком: блок питания ленты Л10 под шкафом; включает правая клавиша Вк1, питание от коробки РК1, линия 7'],
  
  ['С5',5.16,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны тумбы: зарядка телефона'],['С6',6.4,3.435,0,-1,1.2,1,0,0,'над полкой у изголовья со стороны стены: зарядка телефона'],
  ['С7',5.16,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны тумбы, выключатель на самом бра'],['С8',6.4,3.435,0,-1,1.5,0,0,0,'бра над изголовьем со стороны стены, выключатель на самом бра'],
  ['С3',6.58,0.6,-1,0,0.3,4,0,0,'под столом, у ног: монитор, ноутбук, лампа, зарядка'],['С4',4.48,3.435,0,-1,0.3,1,0,0,'у двери: пылесос, утюг'],
+ ['Л4',2.3,0,0,1,2.65,0,0,0,'лента в нише над шторами, правая клавиша Вк7'],
+ ['В3',4.505,5.34,1,0,2.5,0,0,0,'за вентилятором, правая клавиша Вк3'],
+ ['В4',5.55,5.49,0,-1,1.7,0,0,0,'за зеркалом, кнопка на зеркале'],
  ['В1',5.28,3.575,0,1,0.3,1,0,1,'стиральная машина: за её левым углом, внизу'],['В2',5.25,5.39,1,0,1.65,1,0,1,'на наружной боковине шкафа над инсталляцией, со стороны умывальника']];
 {const sm={plate:M('#f7f5f1',0.35),face:M('#e6e3dd',0.45),hole:M('#2e2c2a',0.7),pin:M('#c9cdd0',0.3,0.8),
    lid:new THREE.MeshStandardMaterial({color:'#eef3f5',roughness:0.1,transparent:true,opacity:0.45,depthWrite:false})},cg=new THREE.CylinderGeometry(1,1,1,28);
@@ -966,6 +988,8 @@ const SOCK=[
   const info=id+' · '+(n?n+' '+few(n)+(ex?' + антенна и LAN':''):'вывод кабеля')+(lid?', IP44 с крышкой':'')+' на '+Math.round(h*100)+' см — '+txt;
   const add=(w,hh,d,px,py,pz,m)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);me.position.set(px,py,pz);me.receiveShadow=true;me.userData.sock=info;g.add(me);return me;};
   const disc=(r,d,px,py,pz,m)=>{const me=new THREE.Mesh(cg,m);me.scale.set(r,d,r);me.rotation.x=Math.PI/2;me.position.set(px,py,pz);me.userData.sock=info;g.add(me);return me;};
+  // Cable ends concealed by the fixtures (sheets 30 and 32), no surface plate.
+  if(id==='В3'||id==='В4'||id==='Л4'){disc(0.006,0.004,0,0,0.002,sm.hole);return;}
   const tot=n+ex,P=0.071,W=tot?0.086+(tot-1)*P:0.08;
   add(W,tot?0.086:0.08,0.009,0,0,0.0045,sm.plate);
   if(!tot){disc(0.015,0.004,0,0,0.011,sm.face);disc(0.007,0.002,0,0,0.0135,sm.hole);}   // cable output: blank plate with a gland
@@ -975,7 +999,7 @@ const SOCK=[
    else add(0.016,0.013,0.003,cx,0,0.0105,sm.hole);}                                             // LAN
   if(lid)add(W-0.006,0.074,0.016,0,0.002,0.017,sm.lid);
   add(W+0.04,0.12,0.03,0,0,0.015,swM.hit);});}
-const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['свет на кухне','включён','выключен'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка карниза в гостиной','включена','выключена'],tvled:['подсветка за телевизором','включена','выключена'],plinth:['подсветка под шкафом прихожей','включена','выключена'],balcony:['свет на балконе','включён','выключен'],
+const LNAME={hall:['свет в прихожей','включён','выключен'],kitchen:['трек Т1 на кухне','включён','выключен'],worktop:['подсветка столешницы К6','включена','выключена'],living:['свет в гостиной','включён','выключен'],ambient:['подсветка карниза в гостиной','включена','выключена'],tvled:['подсветка за телевизором','включена','выключена'],plinth:['подсветка под шкафом прихожей','включена','выключена'],balcony:['свет на балконе','включён','выключен'],
   bath:['свет в ванной','включён','выключен'],mirror:['подсветка зеркала','включена','выключена'],fan:['вытяжка в ванной','включена','выключена'],bed:['магнитная люстра в спальне','включена','выключена'],bedtrack:['трек в спальне','включён','выключен'],
   floor:['торшер','включён','выключен'],bra1:['бра над изголовьем со стороны тумбы','включено','выключено'],bra2:['бра над изголовьем со стороны стены','включено','выключено'],desk:['лампа на столе','включена','выключена']};
 function applyLights(){const n=NIGHT.on;
@@ -988,7 +1012,7 @@ function applyLights(){const n=NIGHT.on;
 // short message in the hint line, then back to the usual hint (the plan has no applyVisuals)
 let flashT=0,flashOld=null;function flash(t){const h=$('hint');if(flashOld===null)flashOld=h.textContent;h.textContent=t;clearTimeout(flashT);flashT=setTimeout(()=>{h.textContent=flashOld;flashOld=null;},Math.max(2200,t.length*60));}
 function toggleLight(k,id){let t;
-  if(k==='master'){master=master?0:1;t=master?'мастер включён — свет снова слушается выключателей':'мастер выключен — весь верхний свет и лента под шкафом прихожей погашены';}
+  if(k==='master'){master=master?0:1;t=master?'мастер включён — свет снова слушается выключателей':'мастер выключен — погашены потолочный свет, балкон и все ленты, остановлена вытяжка ванной';}
   else{SW[k]=SW[k]?0:1;const N=LNAME[k];t=N[0]+' '+(SW[k]?N[1]:N[2]);if(SW[k]&&MAINS.has(k)&&!master)t+=', но мастер Вк5 у входа выключен';}
   applyLights();flash((id?id+' · ':'')+t.charAt(0).toUpperCase()+t.slice(1));}
 // night: moonlight through the windows, the lamps do the rest; only walls and doors cast shadows then, to keep it quick
@@ -1076,7 +1100,7 @@ function panBy(dx,dy){st.cx-=dx/st.ppm;st.cz-=dy/st.ppm;st.fitted=false;keepInsi
 function keepInside(){st.cx=clamp(st.cx,B.x0,B.x1);st.cz=clamp(st.cz,B.z0,B.z1);}
 
 // ---------- room names, areas, dimensions, furniture sizes, scale bar
-const ROOMS=[['Гостиная','9,69 м²',2.1,2.6],['Спальня','10,96 м²',4.76,0.74],['Кухня','5,99 м²',3.05,4.4],
+const ROOMS=[['Гостиная','9,69 м²',2.1,2.6],['Спальня','10,96 м²',4.76,0.74],['Кухня','5,99 м²',3.42,4.29],
   ['Прихожая','4,05 м²',1.1,4.45],['Ванная','4,03 м²',6.23,4.18],['Балкон','3,60 м²',2.4,-1.0],['От пола до полотна 2,70 м','от плиты 8 см по проекту',5.25,-1.0]];
 const labelEls=ROOMS.map(([n,a])=>{const e=document.createElement('div');e.className='rl';e.innerHTML='<b>'+n+'</b><span>'+a+'</span>';$('labels').appendChild(e);return e;});
 const NS='http://www.w3.org/2000/svg';
@@ -1089,6 +1113,8 @@ function dim(g,ax,az,bx,bz,text,side,placed){const [x1,y1]=toScreen(ax,az),[x2,y
   const fs=parseFloat(getComputedStyle(t).fontSize)||12,w=String(text).length*fs*0.6,cap=fs*0.72;let r;
   if(vert){const my=(y1+y2)/2,tx=side==='l'?x1-4:x1+4+cap;t.setAttribute('x',tx);t.setAttribute('y',my);t.setAttribute('transform',`rotate(-90 ${tx} ${my})`);r=[tx-cap,my-w/2,cap+2,w];}
   else{const mx=(x1+x2)/2,ty=side==='b'?y1+4+cap:y1-5;t.setAttribute('x',mx);t.setAttribute('y',ty);r=[mx-w/2,ty-cap,w,cap+2];}
+  // На телефоне короткие звенья размерной цепочки перекрывают соседние числа.
+  if(!placed && st.ppm<90 && Math.hypot(x2-x1,y2-y1)<w+2)t.setAttribute('visibility','hidden');
   if(placed){if(placed.some(p=>hit(p,r))){t.remove();return;}placed.push(r);}   // a passage whose number would hide under a room name waits for zoom
   g.insertBefore(svgEl('line',{x1,y1,x2,y2,stroke:'currentColor','stroke-width':1}),t);
   [[x1,y1],[x2,y2]].forEach(([x,y])=>g.insertBefore(svgEl('line',{x1:x-4.5,y1:y+4.5,x2:x+4.5,y2:y-4.5,stroke:'currentColor','stroke-width':1.4}),t));}
@@ -1106,18 +1132,21 @@ function adim(g,ax,az,bx,bz,off,text){const l=Math.hypot(bx-ax,bz-az),nx=-(bz-az
 function chain(g,hor,at,marks,side){for(let i=0;i+1<marks.length;i++){const a=marks[i],b=marks[i+1],t=Math.round((b-a)*1000);
   hor?dim(g,a,at,b,at,t,side):dim(g,at,a,at,b,t,side);}}
 // passages, cm, as in the table on the sizes page: [width, from x,z, to x,z, text side]
-const PASS=[['102',0.6,5.2,1.62,5.2,'a'],['132',4.3,3.56,4.3,4.88,'l'],['194',0.95,1.65,2.89,1.65,'a'],
-  ['100',3.99,1.9,4.99,1.9,'a'],['204',3.99,0.2,6.03,0.2,'b'],['51',5.8,0.936,5.8,1.445,'r'],
-  ['92',5.55,4.015,5.55,4.932,'r'],['110',4.87,3.607,4.87,4.71,'r'],['83',5.05,5.0,5.88,5.0,'a']];
+// Проектные проходы в см, в порядке ведомости листа 16. Точки — привязки стрелок.
+const PASS=[['102',0.6,5.2,1.62,5.2,'a'],['131',4.3,3.56,4.3,4.87,'l'],
+  ['154',2.82,3.33,2.82,4.87,'l'],['194',0.95,1.65,2.89,1.65,'a'],
+  ['100',3.99,1.9,4.99,1.9,'a'],['204',3.99,0.2,6.03,0.2,'b'],
+  ['37',5.8,0.93,5.8,1.30,'r'],['100',3.99,1.27,4.99,1.27,'a'],
+  ['90',5.55,4.025,5.55,4.925,'r'],['109',4.87,3.61,4.87,4.70,'r'],['82',5.05,4.76,5.87,4.76,'a']];
 // furniture: name, size in cm (width × depth; on the kitchen run — module width), the box the label may use, 1 = along the long side
 const FURN=[['диван','200×95',0,0.95,0.39,2.39,1],['тумба','20×45',0.48,0.93,0.17,0.37,0],['ковёр','160×140',1.83,2.483,1.95,2.18,0],
   ['стол','100×60',2.67,3.27,2.33,3.33,1],
   ['ТВ-тумба','140×38',2.89,3.27,0.692,2.092,1],['тумба','50×50',0,0.5,2.44,2.94,0],
   ['шкаф','123×60',0,0.6,3.57,4.8,1],['тумба','70×60',0,0.6,4.8,5.5,0],
-  ['холодильник','60',1.72,2.32,4.88,5.5,0],['мойка','50',2.32,2.82,4.88,5.5,0],['ПММ','45',2.82,3.27,4.88,5.5,0],['ящики','48,5',3.27,3.765,4.88,5.5,0],['духовка','60',3.765,4.365,4.88,5.5,0],
-  ['шкаф','200×60',3.39,3.99,0,2.0,1],['полки','60×58',3.39,3.99,2.0,2.6,0],['кровать','160×200',4.99,6.58,1.445,3.435,0],['тумба','36×37',4.6,4.96,3.05,3.42,0],
-  ['стол','120×55',6.03,6.58,0,1.2,1],['стир. машина','60×45',5.25,5.85,3.57,4.015,0],['унитаз','38×65',4.65,5.03,4.85,5.5,0],
-  ['раковина','60×60',5.27,5.83,4.932,5.5,0],['ванна','170×70',5.88,6.58,4.45,5.5,1]];
+  ['холодильник','60',1.72,2.32,4.89,5.49,0],['мойка','50',2.32,2.82,4.87,5.49,0],['ПММ','45',2.82,3.27,4.87,5.49,0],['ящики','48,5',3.27,3.755,4.87,5.49,0],['духовка','60',3.755,4.355,4.87,5.49,0],
+  ['шкаф','200×60',3.39,3.99,0,2.0,1],['полки','60×58',3.39,3.99,2.0,2.6,0],['кровать','160×200',4.98,6.58,1.435,3.435,0],['тумба','36×37',4.6,4.96,3.05,3.42,0],
+  ['стол','130×55',6.03,6.58,0,1.30,1],['стир. машина','60×45',5.25,5.85,3.575,4.025,0],['унитаз','36×54',4.69,5.05,4.70,5.24,0],
+  ['раковина','60×60',5.25,5.85,4.89,5.49,0],['ванна','170×70',5.87,6.57,4.49,5.49,1]];
 // one or two lines, or just the size; dropped when it does not fit its box or would cover another label
 function furnLabel(g,placed,[name,size,x0,x1,z0,z1,rot]){const [ax,ay]=toScreen(x0,z0),[bx,by]=toScreen(x1,z1),cx=(ax+bx)/2,cy=(ay+by)/2;
   const along=rot?by-ay:bx-ax,across=rot?bx-ax:by-ay,fs=fsOf(g),lh=fs*1.18,wd=t=>t.length*fs*0.6;
@@ -1140,7 +1169,7 @@ function drawOverlay(){const svg=$('dims');svg.textContent='';const placed=[];
     // along the windows: openings from the corners, then rooms and partition, then the whole wall
     [0,6.58].forEach(x=>ext(g,x,-0.45,x,-2.82));[1.2,2.0,2.8,4.33,5.93].forEach(x=>ext(g,x,-0.45,x,-2.02));[3.27,3.39].forEach(x=>ext(g,x,-1.7,x,-2.42));
     chain(g,true,-1.93,[0,1.2,2.0,2.8,3.27,3.39,4.33,5.93,6.58],'a');chain(g,true,-2.33,[0,3.27,3.39,6.58],'a');chain(g,true,-2.73,[0,6.58],'a');
-    // door openings: bedroom (on the slanted partition, offset into the living room) and bathroom (from the bedroom wall)
+    // door openings: bedroom (in the straight return facing the kitchen) and bathroom (from the bedroom wall)
     adim(g,3.48,3.5,4.28,3.5,0.28,'800');dim(g,4.6,3.615,4.6,4.425,'810','r');
     [0,5.5].forEach(z=>ext(g,6.83,z,7.5,z));[3.435,3.565].forEach(z=>ext(g,6.83,z,7.07,z));
     chain(g,false,7.0,[0,3.435,3.565,5.5],'r');chain(g,false,7.4,[0,5.5],'r');

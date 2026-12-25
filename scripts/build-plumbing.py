@@ -147,7 +147,7 @@ def sheet18():
         assert len(lines)<=2
         for n,t in enumerate(lines):
             label(560,y+(11 if len(lines)>1 else 18)+12*n,t,9.4,False,SUB)
-    para(77,777,790,'При взгляде на смеситель горячая вода слева, холодная справа. Оси сверить по приборам и чистовым стенам. На кухне до штробления утвердить мебель. В 3D труба сифона условно на 680 мм, проектный вывод в стене на 450 мм. Уточнить переход по сифону.',10,14)
+    para(77,777,790,'При взгляде на смеситель горячая вода слева, холодная справа. Оси сверить по приборам и чистовым стенам. На кухне до штробления утвердить мебель. У мойки выпуск в стене на 450 мм. Переход в 3D условный, уточнить по выбранному сифону.',10,14)
     label(77,813,'Сверить трассы с электрикой. Предусмотреть звукоизоляцию канализации и теплоизоляцию ГВС. Привязки по месту и паспортам.',9.5)
     label(910,48,'Нептун',20,True,TEAL)
     label(910,68,'Предварительная схема защиты',11,True)
@@ -268,9 +268,30 @@ def bathroom_elevations():
     label(557,545,'08',8,True,TEAL)
 
 
+# Original text positions in bcb6098, then baseline positions in PDF points from top left.
+# Remove the old text from the stream so search and copy agree with the visible revision.
+CAPTIONS = {
+    11: [
+        (975.109,11336,731.33,79.5,9,'Вк5 на высоте 1100 мм гасит верхний свет, вытяжку ванной, все ленты и свет балкона.'),
+        (975.109,11354,731.33,93,9,'Бра и зеркало включаются отдельно. Торшер и настольная лампа подключены к розеткам.')],
+    26: [
+        (123.781,28521,92.84,334.5,7.6,'входа, низ 1500, верх 1900'),
+        (123.781,28675,92.84,450,7.6,'отключает линии 7–11 через КМ')],
+    30: [(162.75,355.156,633,707.37,8.5,'Л10 от Вк1')],
+}
+for sheet, start, top, note, y0 in [(21,22659,149.25,22943,362.25),(25,27579,470.25,27803,638.25)]:
+    CAPTIONS[sheet] = [
+        (1240.594,start,930.45,top,7.1,'Мастер отключает линии 7–11, включая вытяжку В3,'),
+        (1240.594,start+(11 if sheet==21 else 12),930.45,top+(8.25 if sheet==21 else 9),7.1,'все ленты и свет балкона. Бра и зеркало независимы.'),
+    ] + [(1222.516,note+13*i,916.89,y0+9.75*i,7.39,line) for i,line in enumerate([
+        'Вк5 у входа через пускатель КМ отключает линии 7–11. Это',
+        'потолочный свет, вытяжка В3, балкон и ленты над шторами, за ТВ,',
+        'под шкафами кухни и прихожей. Зеркало В4 остаётся на линии 4,',
+        'бра С7 и С8 — на линии 6. См. ведомость на листе 26.'])]
+
+
 def update_bathroom(doc):
-    # Replace only the V2 labels and bathroom captions in the bcb6098 source.
-    for number in (10,24,25,26,32):
+    for number in sorted({10,24,25,26,32,*CAPTIONS}):
         page=doc.pages[number-1]
         stream=page.get_contents()
         skip=False
@@ -287,7 +308,8 @@ def update_bathroom(doc):
                 if number==32 and x==74.15625 and y==130.96875:
                     args[4]=NumberObject(139)
                     args[5]=NumberObject(75)
-                skip=(number==10 and x>970 and 10210<y<10303 or
+                skip=(any(abs(x-px)<.001 and abs(y-py)<.001 for px,py,*_ in CAPTIONS.get(number,())) or
+                      number==10 and x>970 and 10210<y<10303 or
                       number==10 and x>995 and y==10363 or
                       number in (24,25) and 480<x<481 and y==593.375 or
                       number==26 and 490<x<491 and y in (28560,28573,28585) or
@@ -298,10 +320,15 @@ def update_bathroom(doc):
                 retained.append((args,op))
         stream.operations=retained
         page.replace_contents(stream)
-    for picture in doc.pages[9].images:
-        name={'X13.jpg':'vannaya','X43.jpg':'sanuzel'}[picture.name]
-        with Image.open(OUT/'visual'/f'{name}.jpg') as image:
-            picture.replace(ImageOps.fit(image,picture.image.size),quality=94,subsampling=0)
+    # The cover shares images with sheets 4 and 10. Replace each resource once.
+    for page,views in [(4,{'X9.jpg':'obzor','X23.jpg':'obzor-okna'}),
+                       (10,{'X13.jpg':'vannaya','X43.jpg':'sanuzel'}),
+                       (11,{'X46.jpg':'obzor-night'})]:
+        for picture in doc.pages[page-1].images:
+            if picture.name not in views:
+                continue
+            with Image.open(OUT/'visual'/(views[picture.name]+'.jpg')) as image:
+                picture.replace(ImageOps.fit(image,picture.image.size),quality=94,subsampling=0)
 
 
 def controls():
@@ -340,55 +367,103 @@ notes = {
 }
 
 
-def outlet_board():
-    # The standalone diagram uses centimetres. Keep the plan position and circuit.
+def drawing(target, page, scale, crop):
+    # Use the actual PDF geometry in both web viewers. Crop coordinates are in output pixels.
+    x,y,w,h=crop
+    png=TMP/f'drawing-{page}'
+    subprocess.run(['pdftoppm','-f',str(page),'-l',str(page),'-singlefile','-scale-to',str(scale),
+                    '-x',str(x),'-y',str(y),'-W',str(w),'-H',str(h),'-png',str(target),str(png)],check=True)
+    return Image.open(png.with_suffix('.png'))
+
+
+def outlet_board(target):
+    # Sheet 24 uses mm. The existing schedule below it uses cm.
     board=ROOT/'electric/rozetki.png'
     with Image.open(board) as image:
         if image.size!=(2160,5800):
             raise ValueError('Check electrical board layout')
         pdf=TMP/'socket-labels.pdf'
-        draw=Canvas(str(pdf),pagesize=(990,120))
-        draw.setFillColor(HexColor('#f3f0e8'))
-        draw.rect(0,0,990,120,fill=1,stroke=0)
-        draw.setFillColor(HexColor('#232830'))
-        draw.setFont('UI',24)
-        draw.drawString(0,92,'На боковине шкафа у умывальника')
-        draw.drawString(0,55,'Вентилятор за съёмной панелью шкафа.')
-        draw.drawString(0,23,'Вывод на стене за ним. Питание от')
-        draw.setFont('Bold',24)
-        draw.drawRightString(752,74,'165')
-        draw.setFillColor(HexColor('#fefefe'))
-        draw.rect(825,0,44,25,fill=1,stroke=0)
-        draw.setFillColor(HexColor('#232830'))
-        draw.setFont('Bold',20)
-        draw.drawCentredString(847,5,'165')
+        draw=Canvas(str(pdf),pagesize=(2160,5800))
+        def block(x,y,w,h,lines):
+            draw.setFillColor(HexColor('#f3f0e8'))
+            draw.rect(x,5800-y-h,w,h,fill=1,stroke=0)
+            draw.setFillColor(HexColor(INK))
+            for dx,dy,font,size,text in lines:
+                assert pdfmetrics.stringWidth(text,font,size)<=w-dx, text
+                draw.setFont(font,size)
+                draw.drawString(x+dx,5800-y-dy,text)
+
+        block(0,0,2160,2390,[
+            (125,82,'Bold',48,'Электрика   /   розетки и выключатели'),
+            (125,138,'UI',29,'Лист 24. На плане высоты в мм от чистого пола до центра, в таблице ниже — в см.'),
+            (125,189,'UI',28,'26 розеток, 9 выводов, 7 выключателей. Резерв Н1 для «Нептуна» учитывается отдельно.')])
+        with drawing(target,24,4120,(789,452,1820,2105)) as diagram:
+            draw.drawImage(ImageReader(diagram),170,5800-245-2105,1820,2105)
+        block(1200,3380,763,73,[
+            (0,27,'UI',24,'На боковине шкафа у умывальника'),
+            (0,58,'UI',24,'фен, бритва, щётка'),
+            (697,44,'Bold',24,'165')])
+        block(1200,3467,660,99,[
+            (0,23,'UI',24,'Вентилятор за съёмной панелью шкафа.'),
+            (0,53,'UI',24,'Вывод за вентилятором. Управление'),
+            (0,83,'UI',24,'правой клавишей Вк3')])
+        block(1265,5226,759,72,[
+            (4,28,'UI',24,'Мастер отключает линии 7–11 через КМ.'),
+            (4,58,'UI',24,'Бра и зеркало работают независимо.')])
+        block(1100,5460,980,36,[(24,27,'Bold',24,'Г3 С3'),
+                                 (169,27,'UI',24,'Торшер и лампа на столе подключены к розеткам')])
+        block(196,3788,695,76,[
+            (8,28,'UI',24,'Вк5 над Вк1 у выхода. Отключает линии 7–11,'),
+            (8,60,'UI',24,'включая вытяжку В3, все ленты и свет балкона')])
+        block(0,5497,2160,303,[
+            (127,45,'Bold',27,'Привязки и управление   /   листы 21–26 и 30–32'),
+            (127,91,'UI',25,'В2 на боковине шкафа над инсталляцией, центр на 165 см. Длину трассы от РК8 до шкафа уточнить по месту.'),
+            (127,132,'UI',25,'Вк5 управляет линиями 7–11. Бра С7 и С8 остаются на линии 6, зеркало В4 — на линии 4. Питание Н1 независимо от Вк5.'),
+            (127,173,'UI',25,'Подсветку столешницы включает сенсор на профиле, трек Т1 — клавиша Вк6. Полотенцесушитель водяной.'),
+            (127,214,'UI',25,'До монтажа сверить мебель, положение приборов и кабельные трассы. Подбор оборудования и защиты — по проекту электроснабжения.')])
         draw.save()
         subprocess.run(['pdftoppm','-singlefile','-r','72','-png',str(pdf),str(TMP/'text')],check=True)
         with Image.open(TMP/'text.png') as labels:
-            image.paste(labels.crop((0,3,660,41)), (1200,3380))
-            image.paste(labels.crop((0,42,635,103)),(1200,3467))
-            image.paste(labels.crop((707,22,763,56)), (1897,3402))
-            image.paste(labels.crop((825,95,869,120)), (1460,2174))
+            for area in [(0,0,2160,2390),(196,3788,891,3864),(0,5497,2160,5800),
+                         (1200,3380,1963,3453),(1200,3467,1860,3566),
+                         (1265,5226,2024,5298),(1100,5460,2080,5496)]:
+                image.paste(labels.crop(area),area[:2])
         image.save(TMP/'outlets.png')
     board.write_bytes((TMP/'outlets.png').read_bytes())
 
 
 def wall_view(target):
-    # The wall viewer uses a separate 2160 × 6048 board. Update elevations 10 and 12.
     board=ROOT/'electric/steny.png'
-    if Image.open(board).size!=(2160,6048):
-        raise ValueError('Check wall board layout')
-    subprocess.run(['pdftoppm','-f','32','-l','32','-singlefile','-scale-to','2382',
-                    '-x','950','-y','59','-W','835','-H','735','-png',
-                    str(target),str(TMP/'wall10')],check=True)
-    subprocess.run(['pdftoppm','-f','32','-l','32','-singlefile','-scale-to','2382',
-                    '-x','950','-y','840','-W','634','-H','730','-png',
-                    str(target),str(TMP/'wall12')],check=True)
-    with Image.open(board) as base, Image.open(TMP/'wall10.png') as elevation:
-        base.paste(elevation,(1153,3580+766-735))
-        with Image.open(TMP/'wall12.png') as side:
-            base.paste(side,(1253,4388+766-730))
-        base.save(TMP/'board.png')
+    with Image.open(board) as image:
+        if image.size!=(2160,6048):
+            raise ValueError('Check wall board layout')
+        # Reuse the original title. Elevations 1–12 come from sheets 30–32.
+        image.paste('#f3f0e8',(0,300,2160,6048))
+        footer=TMP/'legend.pdf'
+        doc=Canvas(str(footer),pagesize=(2160,480))
+        doc.setFillColor(HexColor('#f3f0e8'))
+        doc.rect(0,0,2160,480,fill=1,stroke=0)
+        doc.setFillColor(HexColor(INK))
+        doc.setFont('Bold',36)
+        doc.drawString(147,420,'Как читать развёртки   /   листы 30–32')
+        doc.setFont('UI',28)
+        for i,line in enumerate([
+            'Высота дана от чистого пола до центра, привязки внизу идут от левого угла. Все размеры в мм.',
+            'Малые квадраты показывают розетки в блоке. Отдельный заполненный квадрат обозначает вывод кабеля.',
+            'Синим показаны розетки комнат, оранжевым — кухня, красным — линии техники, бирюзовым — ванная.',
+            'Фиолетовым отмечены выключатели. Щ — щиток в шкафу прихожей. Номера точек см. на листе 24.',
+            'В2 находится на боковине шкафа. У В3 высота вывода 2500, центр вентилятора в модели 2520.',
+            'Положение мебели условное. Перед монтажом сверить привязки с обмером и чертежами мебели.'
+        ]):
+            doc.drawString(147,357-i*49,line)
+        doc.save()
+        subprocess.run(['pdftoppm','-singlefile','-r','72','-png',str(footer),str(TMP/'legend')],check=True)
+        with Image.open(TMP/'legend.png') as legend:
+            image.paste(legend,(0,5568))
+        for i in range(3):
+            with drawing(target,30+i,2700,(147,56,1866,1718)) as walls:
+                image.paste(walls,(147,323+1730*i))
+        image.save(TMP/'board.png')
     board.write_bytes((TMP/'board.png').read_bytes())
 
 
@@ -416,11 +491,13 @@ def build(source):
     if len(doc.pages)!=36 or 'Нептун' in doc.pages[17].extract_text():
         raise ValueError('Use the 36-sheet source before this revision')
     update_bathroom(doc)
-    changed=sorted([18,26,*notes])
+    changed=sorted({18,*CAPTIONS,*notes})
     for number in changed:
         buf=BytesIO()
         c=Canvas(buf,pagesize=(W,H))
         c.setLineWidth(.7)
+        for _,_,cx,cy,font,text in CAPTIONS.get(number,()):
+            label(cx,cy,text,font)
         if number in (24,25):
             label(615.5,703.73,'В2 ×1 IP44 h 1650',4.65,True,'#088b8d')
         if number==18:
@@ -432,7 +509,7 @@ def build(source):
             label(367.79,373.5,'Вывод за вентилятором на перегородке',7.6)
             label(367.79,382.5,'с кухней. Правая клавиша Вк3.',7.6)
             controls()
-        else:
+        elif number in notes:
             y,title,value=notes[number]
             x=732 if number in (7,10) else 909
             if number in (22,25): x,y=86,85
@@ -496,7 +573,7 @@ def build(source):
     doc.add_metadata({'/Subject':'36 листов. Сантехнические выводы и предварительная схема «Нептун» на листах 18 и 26.'})
     doc.write(target)
     subprocess.run(['pdftoppm','-scale-to','728','-png',str(target),str(TMP/'sheet')],check=True)
-    for i in changed:
+    for i in [1,4,*changed]:
         Image.open(TMP/f'sheet-{i:02}.png').save(OUT/f'pages/{i:02}.jpg',quality=92)
     for i in [18,26]:
         subprocess.run(['pdftoppm','-f',str(i),'-l',str(i),'-scale-to','2382','-png',str(target),str(TMP/'full')],check=True)
@@ -505,8 +582,24 @@ def build(source):
 
     im=Image.open(TMP/'full-26.png')
     im.crop((140,1192,1740,1612)).save(ROOT/'electric/neptun.png')
-    outlet_board()
+    outlet_board(target)
     wall_view(target)
+    # Use the current drawings for the three navigation thumbnails.
+    for name,file,area in [
+        ('3d',OUT/'visual/obzor.jpg',None),
+        ('proekt',OUT/'pages/01.jpg',(36,14,716,439)),
+        ('plan',OUT/'visual/plan.jpg',None),
+        ('razmery',ROOT/'plan/razmery-plan.jpg',(202,1220,1802,2220)),
+        ('electric',ROOT/'electric/rozetki.png',(280,729,1880,1729)),
+    ]:
+        with Image.open(file) as im:
+            source=im.crop(area) if area else im
+            source.resize((800,500),Image.Resampling.LANCZOS).convert('RGB').save(ROOT/f'thumbs/{name}.jpg',quality=91)
+    size=f'{target.stat().st_size/1_000_000:.1f}'.replace('.',',')
+    for page in ('index.html','proekt.html'):
+        path=ROOT/page
+        html=re.sub(r'(PDF, |Скачать PDF · )\d+,\d МБ',lambda m:m[1]+size+' МБ',path.read_text('utf8'),count=1)
+        path.write_text(html,encoding='utf8',newline='\n')
     web_tables()
     print(target.stat().st_size,changed)
 
