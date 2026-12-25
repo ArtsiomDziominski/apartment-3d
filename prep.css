@@ -160,3 +160,28 @@
  .summarylink span:last-child{font-size:12px}
 }
 @media print{.checklist{overflow:visible}}
+
+.market-info{margin-top:5px;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.market-info summary{color:var(--forest);font-weight:600;cursor:pointer}
+.own-price .market-info summary::before{content:'Своя цена · ';color:var(--accent)}
+.market-info p,.market-intro p{margin:4px 0}
+.market-info a,.market-info .jump{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.market-info .jump{display:inline-block;margin-top:7px}
+.market-intro{margin:6px 0 8px}
+.extra-costs{padding:12px 21px;display:grid;grid-template-columns:1fr 1fr 1.1fr;align-items:center;gap:18px;border-top:1px solid var(--line);background:#f1f5f0}
+.extra-costs>div{color:var(--forest);font-size:14px;overflow-wrap:anywhere}
+.extra-costs strong{display:block;font-size:21px;font-weight:600}
+.extra-costs label{min-width:0}
+@media(max-width:760px){
+ .extra-costs{padding:12px 15px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+ .extra-costs>div{grid-column:1/-1}
+ .extra-costs input[type=text]{font-size:16px;padding:8px}
+}
+@media print{
+ .extra-costs{padding:4px}
+ .extra-costs input[type=text]{border:0;font-size:10pt;min-height:0;padding:0}
+ .extra-costs strong{font-size:12pt}
+ .market-info{font-size:8pt}
+ .market-info>*:not(summary){display:none}
+ .market-intro p{display:none}
+}
