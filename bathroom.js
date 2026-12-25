@@ -84,7 +84,9 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
   function disc(u,y,z,len,r,m=metal,top=r){
     return rod([u,y,z],[u,y,z-len],r,m,top,48);
   }
-  const u=-.038, h=.765;
+  const heights=plumbingData.showerHeightMM;
+  const u=-.038, h=heights.mixer/1000, outlet=heights.outlet/1000;
+  const tail=outlet-.041;
   // Подводы скрыты за плиткой. На экране их показывает слой «Сантехника».
   const [, ...feeds]=plumbingData.outlets.find(([id])=>id==='09');
   for(const [kind,x,,z] of feeds){
@@ -93,8 +95,11 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
     rod([offset,0,depth],[offset,h-.035,depth],.009,pipe);
   }
   disc(u,h,.085,.085,.05);
+  // От смесителя к выходу шланга внутри короба, между скрытыми подводами.
+  rod([u,h,.035],[u,outlet,.035],.008);
+  disc(u,outlet,.035,.035,.008);
   disc(u,h,0,.003,.045,seam);
-  disc(u,h,-.003,.006,.045,metal,.043);
+  disc(u,h,-.003,.006,.045,metal,.043).name='09 · Смеситель';
   disc(u,h,-.009,.029,.023);
   disc(u,h,-.038,.002,.021,seam);
   disc(u,h,-.040,.025,.023,metal,.022);
@@ -103,9 +108,11 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
     sph(u+dx,h-.009,-.065,.002,.002,.001,M(tint,.3),{p:unit});
   // Поворотный вывод шланга и настенный держатель лейки.
   const t=.041;
-  disc(u,.661,0,.006,.026);disc(u,.661,-.006,.042,.014);
-  rod([u,.663,-.035],[u,.62,-.035],.011);
-  disc(t,.765,0,.006,.024);disc(t,.765,-.006,.062,.011);
+  disc(u,outlet,0,.006,.026).name='09 · Выход шланга';
+  disc(u,outlet,-.006,.042,.014);
+  rod([u,outlet+.002,-.035],[u,tail,-.035],.011);
+  disc(t,heights.holder/1000,0,.006,.024).name='09 · Держатель';
+  disc(t,heights.holder/1000,-.006,.062,.011);
   rod([t,.753,-.066],[t,.778,-.066],.018);
   rod([t,.705,-.066],[t,.752,-.066],.009,metal,.012);
   rod([t,.777,-.066],[t,.899,-.079],.011,metal,.013);
@@ -119,16 +126,17 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
   }
   rod([t,.888,-.069],[t,.872,-.051],.004);
   rod([t,.872,-.051],[t,.828,-.052],.004,metal,.003);
-  for (const [dx,y,z] of [[u,.62,-.035],[t,.705,-.066]]){
+  for (const [dx,y,z] of [[u,tail,-.035],[t,.705,-.066]]){
     rod([dx,y,z],[dx,y-.026,z],.011,metal,.009);
     rod([dx,y-.026,z],[dx,y-.032,z],.008,seam);
   }
   const curve=new THREE.CatmullRomCurve3([
-    v(u,.588,-.035),v(-.046,.408,-.051),v(-.046,.219,-.083),
-    v(-.031,.143,-.102),v(0,.123,-.116),v(.035,.143,-.121),
-    v(.052,.22,-.118),v(.048,.443,-.092),v(t,.673,-.066)
+    v(u,tail-.032,-.035),v(-.042,.171,-.041),v(-.044,.119,-.055),
+    v(-.031,.087,-.075),v(.002,.074,-.093),v(.036,.089,-.101),
+    v(.051,.136,-.104),v(.051,.293,-.097),v(.045,.495,-.079),v(t,.673,-.066)
   ]);
   const hose=new THREE.Mesh(new THREE.TubeGeometry(curve,96,.0065,12,false),M('#afb5ba',.29,.82));
+  hose.name='09 · Шланг';
   hose.castShadow=hose.receiveShadow=true;unit.add(hose);
   return unit;
 }

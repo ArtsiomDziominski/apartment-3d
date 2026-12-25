@@ -35,7 +35,7 @@ function mountPlumbing(cam, invalidate) {
       detail.textContent = sensors[i][1] + (i === 3 ? '. Контур полотенцесушителя уточнить.' : '');
     } else {
       const [,water,drain,id,note] = fixtures[i];
-      detail.textContent = [water,drain,id].join(' · ') + '. ' + note;
+      detail.textContent = [water,drain,id].join(' · ') + '. ' + note + (i===8 ? ' Высоты в мм.' : '');
     }
     invalidate();
   }
@@ -108,7 +108,7 @@ function mountPlumbing(cam, invalidate) {
         // 09. Показать скрытое направление подачи только для выбранного узла.
         if (active && id==='09' && cam.isPerspectiveCamera) {
           const from=v.set(x,0,z).project(cam).clone();
-          const to=v.set(x,.73,z).project(cam);
+          const to=v.set(x,plumbingData.showerHeightMM.mixer/1000-.035,z).project(cam);
           if (Math.max(Math.abs(from.z),Math.abs(to.z))<=1) {
             ctx.save();
             ctx.translate((1+to.x)*w/2,(1-to.y)*h/2);
@@ -122,7 +122,7 @@ function mountPlumbing(cam, invalidate) {
           }
         }
         // For unmeasured 03 and 09, anchor the symbol in the fixture zone only.
-        v.set(x,y ?? 0.3,z).project(cam);
+        v.set(x,y ?? (id==='09' ? .19 : .3),z).project(cam);
         if (Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))<=1)
           points.push({kind,x:(1+v.x)*w/2,y:(1-v.y)*h/2});
       }
@@ -151,8 +151,9 @@ function mountPlumbing(cam, invalidate) {
     for (const {id,index,active,x,y,points} of visible) {
       const width = id.length>3 ? 56 : 34;
       let box;
-      for (const r of [29,53,82,110]) {
-        for (const a of (id==='03' ? [0,0.5,-0.5,1,-1,2] : [-1,1,-0.5,0.5,-1.5,1.5,0,2])) {
+      const showerDetail = active && id==='09' && cam.isPerspectiveCamera;
+      for (const r of (showerDetail ? [53,82,110] : [29,53,82,110])) {
+        for (const a of (showerDetail ? [0,2,.5,1,-.5] : id==='03' ? [0,0.5,-0.5,1,-1,2] : [-1,1,-0.5,0.5,-1.5,1.5,0,2])) {
           const bx=x+r*Math.cos(a*Math.PI/2), by=y+r*Math.sin(a*Math.PI/2);
           if (bx<width/2 || bx>w-width/2 || by<14 || by>lower-12 ||
               (bx-width/2<upper.right && by<upper.bottom+14) ||

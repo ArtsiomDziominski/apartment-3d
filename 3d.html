@@ -117,9 +117,9 @@ body.shot .pal{display:none}
 </button>
 <div class="cap" id="cap"></div>
 
-<script src="bathroom.js"></script>
-<script src="plumbing-data.js"></script>
-<script src="plumbing.js"></script>
+<script src="bathroom.js?v=09-450-300"></script>
+<script src="plumbing-data.js?v=09-450-300"></script>
+<script src="plumbing.js?v=09-450-300"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -1061,7 +1061,7 @@ const VIEWS={
   'shkaf':{name:'Шкаф в спальне',sub:'у окна заглушка 24 см: крайняя дверь открывается на 90° мимо подоконника',mode:'walk',p:[4.8,2.95],t:[4.3,0.95,0.1],fov:70,flaps:{sd0:1}},
   'polki':{name:'Полки за дверью спальни',sub:'открытые полки 60×58, угол к проходу срезан под 45°; дверь из кухни открывается к перегородке',mode:'walk',p:[4.72,2.78],t:[3.7,1.15,2.35],fov:78,doors:{bed:0}},
   'v2':{name:'Розетка В2',sub:'на боковине шкафа у зеркала. Центр на 165 см от чистого пола',mode:'walk',p:[5.65,4.49],t:[5.215,1.495,5.35],eye:1.54,fov:78,doors:{bath:0}},
-  'gig-dush':{name:'Гигиенический душ',sub:'справа от сидящего, подвод ХВС и ГВС снизу внутри короба. Позиция 09 в слое «Сантехника»',mode:'walk',p:[5.06,4.14],t:[5.086,.675,5.24],eye:1.035,fov:66,doors:{bath:0}},
+  'gig-dush':{name:'Гигиенический душ',sub:'справа у умывальника. Смеситель 45 см, выход шланга 30 см, держатель 76,5 см',mode:'walk',p:[5.13,4.31],t:[5.124,.51,5.24],eye:.67,fov:64,doors:{bath:0}},
   'wc-shkaf':{name:'Шкаф над инсталляцией',sub:'ниша 35 см, планка 5 см. Нажмите на дверцу, чтобы закрыть её',mode:'walk',p:[4.97,3.84],t:[4.96,1.97,5.28],eye:1.87,fov:72,doors:{bath:0},flaps:{wcRail:1,wcSink:1}},
   'sanuzel':{name:'Стена с инсталляцией',sub:'шкаф до стены, решётка на съёмной панели и полотенцесушитель ближе к двери',mode:'walk',p:[5.035,3.84],t:[4.93,1.35,5.24],eye:1.37,fov:101,doors:{bath:0}},
   'vannaya':{name:'Ванная',sub:'ванна 170×70 с тропическим душем, смеситель раковины на столешнице; у умывальника гигиенический душ, водяной полотенцесушитель ближе к двери, решётка вытяжки на шкафу; у двери полки и стиральная машина',mode:'walk',p:[4.43,3.97],t:[6.3,0.85,4.75],fov:74},
@@ -1074,7 +1074,7 @@ const RUL={on:false,a:null,b:null,hover:null,mx:0,my:0,want:false};   // ruler: 
 let dirty=true, anim=null, sceneBg=new THREE.Color('#E4DDD2'), nightBg=new THREE.Color('#15171c');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function readBg(){const v=getComputedStyle(document.documentElement).getPropertyValue('--scene').trim();if(v)sceneBg=new THREE.Color(v);applyVisuals();}
-function walkFov(){const a=vw()/vh();if(st.current==="sanuzel")return a<.8?110:101;if(st.current==="vent"&&a<1)return Math.min(112,2*Math.atan(0.69/a)*180/Math.PI);if(st.wf&&a>=1.2)return st.wf;return a<1?82:a<1.4?70:62;}
+function walkFov(){const a=vw()/vh();if(st.current==="sanuzel")return a<.8?110:101;if(!SHOT&&st.current==="gig-dush")return a<1?82:84;if(st.current==="vent"&&a<1)return Math.min(112,2*Math.atan(0.69/a)*180/Math.PI);if(st.wf&&a>=1.2)return st.wf;return a<1?82:a<1.4?70:62;}
 function applyVisuals(){const over=st.mode==='over';
   const inspect=st.current==='vent'&&!over;
   groups.ceil.children.forEach(m=>{if(m.name==='stretchPanel')m.visible=!inspect;});

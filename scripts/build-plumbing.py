@@ -191,23 +191,53 @@ def bathroom_elevations():
     rect(656.5,168,42,15,TEAL,r=3)
     label(677.5,178,'В2   1650',7.8,True,WHITE,True)
     label(685,206,'ниша 350',7,True,TEAL,True)
-    for x,kind in [(670,'Г'),(674,'Х')]:
-        rect(x-.5,265,1,19,COLORS[kind])
-        for n in range(4):
-            rect(x-.5-.4*n,263+n*.7,1+.8*n,.75,COLORS[kind])
-    c.saveState()
-    c.setStrokeColor(HexColor(TEAL))
-    c.setLineWidth(.8)
-    c.setLineCap(1)
-    c.translate(2,0)
-    c.circle(670,H-259,2.5,stroke=1)
-    c.line(670,H-259,671,H-255)
-    c.bezier(670,H-262,670,H-328,664,H-328,664,H-263)
-    c.setLineWidth(1.7)
-    c.line(664,H-263,664,H-248)
-    c.line(664,H-248,666,H-247)
-    label(679,258,'09',8,True,TEAL)
-    c.restoreState()
+    # Shared heights on the wall and the enlarged detail, in mm above finished floor.
+    heights=DATA['showerHeightMM']
+    def shower_view(x,floor,scale,detail=False):
+        def level(mm):
+            return floor-scale*mm
+        mix,port,hook=[level(heights[key]) for key in ('mixer','outlet','holder')]
+        wand=x-79*scale
+        c.saveState()
+        c.setLineCap(1)
+        for dx,kind in [(-32,'Г'),(32,'Х')]:
+            px=x+scale*dx
+            c.setStrokeColor(HexColor(COLORS[kind]))
+            c.setLineWidth(max(.65,scale*7))
+            c.setDash(2,2)
+            c.line(px,H-floor,px,H-mix-6*scale)
+            c.setDash()
+        c.setStrokeColor(HexColor(TEAL))
+        c.setFillColor(HexColor(WHITE))
+        c.setLineWidth(max(.8,scale*6))
+        c.line(x,H-mix,x,H-port)
+        c.circle(x,H-mix,scale*43,stroke=1,fill=1)
+        c.line(x,H-mix,x+scale*9,H-mix+scale*76)
+        c.circle(x,H-port,scale*24,stroke=1,fill=1)
+        c.circle(wand,H-hook,scale*24,stroke=1,fill=1)
+        c.setLineWidth(max(1.4,scale*17))
+        c.line(wand,H-level(705),wand,H-level(899))
+        c.line(wand,H-level(899),wand+scale*15,H-level(914))
+        c.setLineWidth(max(.85,scale*10))
+        c.line(x,H-port,x,H-level(120))
+        c.bezier(x,H-level(120),x,H-level(59),wand,H-level(59),wand,H-level(120))
+        c.line(wand,H-level(120),wand,H-level(705))
+        if detail:
+            c.setLineWidth(.55)
+            c.setStrokeColor(HexColor(SUB))
+            c.line(754,H-floor,876,H-floor)
+            label(755,floor+13,'0    Чистый пол',8,False,SUB)
+            for key,title,py in [('holder','Держатель',hook),('mixer','Смеситель',mix),('outlet','Выход шланга',port)]:
+                c.line((wand if key=='holder' else x)+11,H-py,800,H-py)
+                label(806,py-2,str(heights[key]),10,True,TEAL)
+                label(806,py+9,title,8.5,False,SUB)
+        c.restoreState()
+    shower_view(665.4,331.7,.0945)
+    label(668,249,'09',8,True,TEAL)
+    rect(743,76,143,280,WASH,LINE,4)
+    label(754,94,'09   /   Гигиенический душ',9.5,True,TEAL)
+    label(754,109,'Центры от чистого пола, мм',8.5,False,SUB)
+    shower_view(784,331.7,.217,True)
     # 12: rail on the kitchen partition, shifted 350 mm toward the door with its outlets.
     label(480,437,'08 ближе к двери на 350 мм по модели. В3 за съёмной панелью шкафа. Вид из ванной.',6.8,False,SUB)
     c.saveState()
@@ -343,13 +373,13 @@ def wall_view(target):
     if Image.open(board).size!=(2160,6048):
         raise ValueError('Check wall board layout')
     subprocess.run(['pdftoppm','-f','32','-l','32','-singlefile','-scale-to','2382',
-                    '-x','950','-y','59','-W','634','-H','735','-png',
+                    '-x','950','-y','59','-W','835','-H','735','-png',
                     str(target),str(TMP/'wall10')],check=True)
     subprocess.run(['pdftoppm','-f','32','-l','32','-singlefile','-scale-to','2382',
                     '-x','950','-y','840','-W','634','-H','730','-png',
                     str(target),str(TMP/'wall12')],check=True)
     with Image.open(board) as base, Image.open(TMP/'wall10.png') as elevation:
-        base.paste(elevation,(1253,3580+766-735))
+        base.paste(elevation,(1153,3580+766-735))
         with Image.open(TMP/'wall12.png') as side:
             base.paste(side,(1253,4388+766-730))
         base.save(TMP/'board.png')
@@ -434,7 +464,7 @@ def build(source):
                 c.drawImage(str(OUT/'visual/v2.jpg'),732,H-616,424,265)
                 label(732,638,'В2   /   розетка на боковине шкафа у зеркала',11,True,TEAL)
                 para(732,656,413,'Центр на 1650 мм от чистого пола, на 100 мм выше низа шкафа. Сверить место под корпус розетки, петли и подвод кабеля до изготовления мебели.',10,14)
-                label(750,192,'— Ниша и шкаф над инсталляцией, гигиенический душ у тумбы',9)
+                label(750,192,'— Душ у тумбы. Центр смесителя 450 мм, выход шланга 300 мм от пола',9)
             if number==32:
                 assert end<626
                 bathroom_elevations()
@@ -443,7 +473,7 @@ def build(source):
                 mark(922,659,'Х')
                 mark(940,659,'Г')
                 label(951,662,'→  скрытый смеситель  →  шланг и лейка',9.5,True)
-                para(915,679,240,'ХВС и ГВС снизу внутри короба. Стена 10, справа от сидящего. Высоту уточнить. Сверить с рамой и ящиками. Проверить ход шланга.',9.5,13)
+                para(915,679,240,'ХВС и ГВС снизу в коробе, справа от сидящего. Сверить с рамой и ящиками. Подобрать длину шланга с зазором до пола.',9.5,13)
         c.save()
         layer=PdfReader(buf).pages[0]
         if number==18:
