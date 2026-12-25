@@ -63,6 +63,25 @@
 .calc>summary{font-size:17px;font-weight:600;cursor:pointer;color:var(--forest);margin:12px 0 17px}
 
 /* Стоимость покупок */
+.finish-overview{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;margin-bottom:18px;border-left:5px solid #af9677}
+.finish-overview h2{font-size:19px;color:#454540}
+.finish-overview p{margin:5px 0 8px;font-size:14px}
+.floor-estimate{flex:none;min-width:250px;font-size:13px;color:var(--forest)}
+.floor-estimate label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+.floor-estimate input[type=text]{max-width:102px;margin:0;min-height:38px;padding:6px 8px}
+.floor-estimate span{display:block;margin-top:6px;max-width:270px}
+.entry-mode{display:flex;align-items:center;gap:6px;margin-bottom:10px;color:var(--forest);cursor:pointer;font-size:14px}
+.entry-mode input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--forest)}
+#revision-cost{background:var(--mint);padding:10px 14px;margin-top:12px;border-radius:8px;color:var(--forest);font-size:14px}
+.buytools{flex-wrap:wrap}
+@media(max-width:760px){
+ .finish-overview{display:block;padding:14px}
+ .floor-estimate{margin-top:12px;min-width:0}
+}
+@media print{
+ .finish-overview{break-inside:avoid;padding:8px 0;border:0}
+ .floor-estimate{min-width:0}
+}
 .budget{font-variant-numeric:tabular-nums;margin:6px 0 18px}
 .budgetbar{display:grid;grid-template-columns:1.35fr 1fr 1fr auto;gap:16px;align-items:center;background:#234d45;color:white;padding:18px 22px}
 .budgetbar span,.costs span{display:block;font-size:13px}

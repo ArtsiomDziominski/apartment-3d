@@ -49,6 +49,9 @@ function planGeometry(){
  circle(5800,600,308,'#e4e3d9');rect(5565,360,470,480,'#a5b1aa',80);
  rect(6120,360,48,480,wall,8);rect(6270,395,115,405,'#dbdcd4',12);
  for(let x=4990;x<6560;x+=60)rect(x,1300,23,60,'#b49263',0,'#b49263');
+ edge('M0 0V2940M4980 3435H6580','#454540',42);
+ edge('M540 2970V4770','#cf9346',26);
+ if(['gostinaya','prihozhaya','electric'].includes(current))circle(460,2940,45,'#79549c');
  rect(5250,3575,600,450);rect(5870,3575,700,215,wood);
  rect(5870,3790,700,1700,paper,25);rect(5920,3840,600,1550,blue,142);circle(6220,5310,32);
  rect(4505,5240,745,250,wood);rect(4690,4700,360,540,paper,170);rect(4750,4780,240,344,'#eff0ec',119);

@@ -39,7 +39,7 @@ function measure(){
 }
 function feedback(i){
  const msg=$('#msg'+i);if(!msg)return;
- const expected={kuhnya:{7:[1310]},spalnya:{0:[3190,3435],1:[1600,1775,425,200],6:[800,2050]},gostinaya:{0:[3270,3270,1940],1:[800,800,2200,230]},prihozhaya:{0:[1020,2100],3:[1285,1700],4:[1020,1065]},balkon:{1:[800,2200]}};
+ const expected={kuhnya:{7:[1310]},spalnya:{0:[3190,3435],1:[1600,1775,425,200],6:[800,2050]},gostinaya:{0:[3270,3270,1940],1:[800,800,2200,230]},electric:{6:[460,900]},prihozhaya:{0:[1020,2100],2:[1860,2700,2700],3:[1285,1700],4:[1020,1065]},balkon:{1:[800,2200]}};
  const ref=current!=='vannaya'?(expected[current]?.[i]||[]):i===0?(state.bare?[2085,1935]:[2065,1915]):i===1?[810,2050]:[];
  const diffs=ref.map((n,j)=>{const x=Number(state['m'+i+'-'+j]);if(!x)return '';const d=Math.round((x-n)*10)/10;return zones[i][5][j]+' '+(d>0?'+':'')+d+' мм'+(Math.abs(d)>20?' — согласовать':'')});
  msg.textContent=diffs.filter(Boolean).join(' · ');
