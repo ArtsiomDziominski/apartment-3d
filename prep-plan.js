@@ -11,7 +11,6 @@ function planGeometry(){
  function label(x,y,str,rot=0){g+='<text transform="translate('+x+' '+y+') rotate('+rot+')" fill="#525d56" font-size="95" font-weight="600">'+str+'</text>'}
  const walls=(...arr)=>arr.forEach(args=>rect(...args,wall,0,wall));
  rect(0,0,6580,5500,'url(#floor)');
- rect(1720,4425,2635,1065,tile);
  rect(4505,3575,2065,1915,tile);
  rect(900,-1650,3000,1250,tile);
  edge('M900 -400V-1650H3900V-400',wall,40);
@@ -31,8 +30,8 @@ function planGeometry(){
  rect(2890,692,380,1400,wood);rect(3200,780,34,1220,wall);
  for(const y of [2610,3040])rect(2380,y-195,400,390,'#c8cfbf',75);
  rect(2670,2330,600,1000,wood,16);
- rect(0,3570,600,1230,wood);rect(0,4800,600,700,'#e6d5b7');
- rect(18,4065,114,300,'#b6bcb6');edge('M0 3980H600M0 4390H600M50 4850V5450H530V4850Z');
+ rect(0,2940,600,1860,wood);rect(0,4800,600,700,'#e6d5b7');
+ rect(18,4065,114,300,'#b6bcb6');edge('M0 3460H600M0 3980H600M0 4390H600M50 4850V5450H530V4850Z');
  rect(1720,4890,600,600,'#e5e7e3',26);
  rect(2320,4870,2035,620);
  edge('M2820 4870V5490M3270 4870V5490M3755 4870V5490');

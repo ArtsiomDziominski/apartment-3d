@@ -61,13 +61,13 @@ function allocation(p){
 function calculator(p){
  const {base,sheet,approx}=p.area;
  return '<article class="card"><div class="between"><h2>'+p.title+'</h2><span class="qty">'+quantity(p)+'</span></div>'+
- '<p>'+(approx?'≈ ':'')+num(base)+' м² по проекту + '+(sheet===27?'<select aria-label="Запас · '+p.title+'" data-extra="'+p.id+'"><option>10 %</option><option'+(reserve(p)===15?' selected':'')+'>15 %</option></select>':'10 %')+' запаса · '+pdf(sheet)+'</p><p>'+p.note+'</p>'+
+ '<p>'+(approx?'≈ ':'')+num(base)+' м² до запаса + '+(sheet===27?'<select aria-label="Запас · '+p.title+'" data-extra="'+p.id+'"><option>10 %</option><option'+(reserve(p)===15?' selected':'')+'>15 %</option></select>':'10 %')+' запаса · '+pdf(sheet)+'</p><p>'+p.note+'</p>'+
  '<label>В упаковке, м²<input type="number" min="0.01" step="0.01" inputmode="decimal" data-pack="'+p.id+'" value="'+safe(data.shop['pack-'+p.id])+'" placeholder="—"></label><div class="result" id="line-'+p.id+'">'+packing(p)+'</div></article>';
 }
 function buy(){
  const list=productList(),surfaceList=list.filter(p=>p.area);
  const filters=current==='all'?'<select aria-label="Фильтр по разделу" id="filter"><option value="">Все разделы</option>'+roomsOrder.map(r=>'<option value="'+r+'" '+(filter===r?'selected':'')+'>'+rooms[r].title+'</option>').join('')+'</select>':'';
- return '<div class="printsection"><div class="notice">'+icon('info')+'<div>Количество и отметка о покупке относятся ко всей квартире. Общие позиции видны в нескольких разделах и учитываются один раз. Цифры предварительные. Уточните размеры, комплектацию и раскрой до заказа.</div></div>'+
+ return '<div class="printsection"><div class="notice">'+icon('info')+'<div>Количество и отметка о покупке относятся ко всей квартире. Общие позиции видны в нескольких разделах и учитываются один раз. В расчёте учтены единый пол кухни и гостиной и шкаф прихожей 1 860 мм из обновлённой 3D-модели. Цифры предварительные. Уточните размеры, комплектацию и раскрой до заказа.</div></div>'+
  (surfaceList.length?'<details class="calc" '+(current!=='all'||printing?'open':'')+'><summary>Расчёт упаковок · '+surfaceList.length+'</summary><div class="packs">'+surfaceList.map(calculator).join('')+'</div></details>':'')+
  '<div class="card"><div class="head"><div class="between"><h2>Куплено по списку</h2><span class="count" id="buycount"></span></div><div class="track"><div class="fill" id="buybar"></div></div>'+
  '<div class="buytools"><input type="search" aria-label="Поиск покупок" id="search" placeholder="Найти материал или оборудование" value="'+safe(search)+'">'+filters+'<label><input id="todo" type="checkbox" '+(onlyTodo?'checked':'')+'> Осталось купить</label></div></div><div id="goods"></div></div></div>';
@@ -109,7 +109,7 @@ function download(){
   if(last!==p.category){lines.push('',p.category);last=p.category}
   lines.push((data.shop[p.id]?'[✓] ':'[ ] ')+p.title+' — '+quantity(p)+'. '+p.note);
   if(p.alloc.length)lines.push(allocation(p));
-  if(p.area)lines.push('По проекту '+num(p.area.base)+' м² + '+reserve(p)+' %. '+packing(p));
+  if(p.area)lines.push('До запаса '+num(p.area.base)+' м² + '+reserve(p)+' %. '+packing(p));
   lines.push(p.refs.map(([r,n])=>rooms[r].title+' №'+(n+1)).join(' · '));
  }
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));a.download=(room?.title||'Квартира')+(current==='all'?' — покупки':' — замеры и покупки')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
