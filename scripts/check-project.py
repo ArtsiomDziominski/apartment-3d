@@ -92,8 +92,11 @@ assert 'буквой П' not in ''.join(sheets.values())
 for name in ('visual-album','photoreal-album','photoreal-light','photoreal-dark'):
     album = PdfReader(ROOT/f'proekt/{name}.pdf')
     visual = name=='visual-album'
-    assert len(album.pages) == (21 if visual else 17)
-    assert len(album.pages[1]['/Annots']) == (8 if visual else 9)
+    assert len(album.pages) == (21 if visual else 18)
+    assert len(album.pages[1]['/Annots']) == (8 if visual else 10)
+    if not visual:
+        assert 'Из гостиной к кухне' in album.pages[6].extract_text()
+        assert album.get_page_number(album.pages[1]['/Annots'][3].get_object()['/Dest'][0].get_object()) == 6
     for page, side in [(-2,2200),(-1,1600)]:
         assert f'{side} × {side}' in album.pages[page].extract_text()
 print('Проверены общая часть сцен, 11 проходов, контрольные размеры, ведомость электрики и листы санузла.')
