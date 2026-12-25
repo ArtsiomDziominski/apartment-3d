@@ -35,6 +35,21 @@
       "geometryImage": "source/gostinaya.jpg"
     },
     {
+      "source": "k-stolovoy",
+      "key": "living-kitchen",
+      "title": "Из гостиной к кухне",
+      "group": "Из гостиной к кухне",
+      "room": "kitchen",
+      "note": "Стол у перегородки. За углом слева открыт вход в спальню, прямо — дверь ванной",
+      "prompt": "Transform this exact 3D reference view of a compact apartment into one meticulously photorealistic architectural photograph, landscape 16:10 edge to edge. Keep exact camera, spatial proportions, wall shapes, openings, every piece of furniture and equipment in place, including cropped objects. Photographic microtexture, subtle bevels, realistic reflections, ambient bounce, soft contact shadows, neutral white balance, refined contemporary European interior. No added decor or objects, no text, logos, people, dogs or watermark. Image ONE is the exact framing and architecture for this new photo. Images TWO and THREE show the same apartment from different angles ONLY for matching finishes of dining table, chairs, TV unit and kitchen. Do not use angles of images 2 or 3. Exact view of image 1: Left: TV with soft warm halo over low taupe unit and compact medium oak dining table on slim black legs with two straight taupe upholstered dining chairs on oak legs BOTH side by side facing solid warm greige wall. Plate of two fruits. Wall behind the table ends at a square corner directly to the right of the table. CRITICAL preserve the open bedroom entrance in the perpendicular return wall, just behind this corner at left of center. We MUST see part of a white bed with ivory linens and one black nightstand through this white-trimmed opening. Separate CLOSED warm white bathroom door with black lever faces us straight ahead, leave it CLOSED. On the RIGHT, straight kitchen run with mushroom taupe matte lower cabinets, white dishwasher, ivory upper cabinets with slim black handles and warm under-cabinet light, pale warm stone counter and continuous slab splashback, black induction hob at back, sink foreground, white refrigerator edge cropped at extreme right. Continuous oak plank floor throughout. Natural daylight from off-frame left. Do not add windows or doors. Retain exact perspective of image ONE, clear details, inviting daylight.",
+      "image": "renders/living-kitchen.jpg",
+      "geometryImage": "source/k-stolovoy.jpg",
+      "finishReferences": [
+        "renders/living-entry.jpg",
+        "renders/kitchen-front.jpg"
+      ]
+    },
+    {
       "key": "kitchen-front",
       "source": "kuhnya",
       "room": "kitchen",
@@ -140,6 +155,7 @@
     "views": [
       "living-entry",
       "living-sofa",
+      "living-kitchen",
       "kitchen-front",
       "kitchen-side",
       "hall",
@@ -150,6 +166,6 @@
       "bath-reverse",
       "living-evening"
     ],
-    "change": "Заново созданы все 11 ракурсов. Прямая перегородка спальни, стол на двоих в гостиной, рейки у рабочего места, удлинённый шкаф, единый пол кухни и гостиной, квадратные потолочные треки."
+    "change": "Заново созданы все 12 ракурсов. Прямая перегородка спальни, стол на двоих в гостиной, рейки у рабочего места, удлинённый шкаф, единый пол кухни и гостиной, квадратные потолочные треки. Добавлен вид из гостиной к кухне с открытым входом в спальню."
   }
 }

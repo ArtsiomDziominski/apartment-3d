@@ -6,8 +6,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'proekt/realistic/source');
 const temp = path.join(root, 'tmp/palette/capture.html');
-const shots = ['vhod','gostinaya','kuhnya','kuhnya-sboku','prihozhaya','spalnya','bed-head','stol','vannaya','bath-reverse','podsvetka'];
+const shots = ['vhod','gostinaya','k-stolovoy','kuhnya','kuhnya-sboku','prihozhaya','spalnya','bed-head','stol','vannaya','bath-reverse','podsvetka'];
 const extra = {
+  'k-stolovoy': {name:'Из гостиной к кухне',mode:'walk',p:[1.75,4.54],t:[4,1.03,3.87],eye:1.35,fov:80,doors:{bed:1,bath:0}},
   'vhod': {name:'Гостиная со стороны прихожей',mode:'walk',p:[1.04,4.37],t:[2.06,1.2,1.78],eye:1.48,fov:70},
   'podsvetka': {name:'Гостиная вечером',mode:'walk',p:[0.86,3.79],t:[2.69,1.25,1.83],eye:1.42,fov:67,off:['living','kitchen','worktop','hall'],night:true},
   'bed-head': {name:'Спальня. Изголовье',mode:'walk',p:[4.35,1.15],t:[5.8,1.1,3.38],fov:74},

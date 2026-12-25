@@ -21,6 +21,11 @@ CONFIG = {name: json.loads((ROOT / f'proekt/variants/{name}/generation.json').re
           for name in ['light', 'dark']}
 
 
+for name, data in CONFIG.items():
+    if [v['key'] for v in data['views']] != [v['key'] for v in base.VIEWS]:
+        raise ValueError(f'Порядок ракурсов не совпадает с основным альбомом: {name}')
+
+
 def build_pdf(name, data):
     assets = ROOT / f'proekt/variants/{name}'
     pdf = ROOT / f'proekt/photoreal-{name}.pdf'
@@ -34,17 +39,12 @@ def build_pdf(name, data):
     base.text(c, 30, 94, data['title'].upper() + ' · ИИ-ВИЗУАЛИЗАЦИИ', 12, True, '#D5C4AB')
     base.text(c, 30, 55, 'Квартира 36,73 м²', 28, True, '#FFFFFF')
     base.text(c, 30, 26, data['summary'], 11, color='#D9D5CC')
-    base.text(c, W - 190, 94, '11 ракурсов · 25.12.2026', 10, color='#D5C4AB')
+    base.text(c, W - 190, 94, f'{len(base.VIEWS)} ракурсов · 25.12.2026', 10, color='#D5C4AB')
     c.showPage()
     c.bookmarkPage('contents'); c.addOutlineEntry('Содержание', 'contents')
     base.text(c, 32, H - 55, 'Содержание', 28, True)
-    rows = [('Цвета и материалы', '03', 'palette'), ('Планировка', '04', 'plan'),
-            ('Гостиная', '05-06', 'living-entry'), ('Кухня', '07-08', 'kitchen-front'),
-            ('Прихожая', '09', 'hall'), ('Спальня и рабочее место', '10-12', 'bedroom-window'),
-            ('Ванная', '13-14', 'bath-main'), ('Вечерний свет', '15', 'living-evening'),
-            ('Основной свет в 3D', '16–17', 'svet-gostinaya')]
-    for i, (title, nums, dest) in enumerate(rows):
-        y = H - 105 - 34 * i
+    for i, (title, nums, dest) in enumerate(base.contents()):
+        y = H - 101 - 30 * i
         base.text(c, 32, y, title, 13); base.text(c, 370, y, nums, 11, color=base.ACCENT)
         c.setStrokeColor(HexColor('#E5E1DA')); c.line(32, y - 11, 421, y - 11)
         c.linkRect('', dest, (30, y - 12, 424, y + 18), thickness=0)
@@ -137,10 +137,10 @@ section{scroll-margin-top:20px}section>h2{font-size:22px;margin-bottom:12px}
     (ROOT / 'color-variants.html').write_text(f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Все варианты отделки · квартира 36,73 м²</title>
-<meta name="description" content="Три отдельных PDF квартиры: дуб и грейж, светлая и тёмная отделка. По 11 фотореалистичных видов и 17 страниц в каждом. Сравнение одинаковых ракурсов.">
+<meta name="description" content="Три отдельных PDF квартиры: дуб и грейж, светлая и тёмная отделка. По {len(base.VIEWS)} фотореалистичных видов и {base.PAGE_COUNT} страниц в каждом. Сравнение одинаковых ракурсов.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;display=swap"><style>{css}</style></head>
 <body><main><a class="back" href="./">Меню</a><h1>Все варианты отделки</h1>
-<p class="lead">Сравните три варианта отделки с одних и тех же ракурсов. В каждом PDF 17 страниц А4 с палитрой, планом, 11 ИИ-визуализациями и двумя видами потолка из 3D-модели.</p>
+<p class="lead">Сравните три варианта отделки с одних и тех же ракурсов. В каждом PDF {base.PAGE_COUNT} страниц А4 с палитрой, планом, {len(base.VIEWS)} ИИ-визуализациями и двумя видами потолка из 3D-модели.</p>
 <div class="variants">{''.join(cards)}</div>
 <p class="small" style="margin-top:20px">Обновлено 25.12.2026. {base.LAYOUT} В спальне рабочее место отделено от кровати поворотными рейками. Под каждым ракурсом можно раскрыть снимок 3D-модели. Детали ИИ-визуализаций могут отличаться от модели. Размеры и расположение оборудования смотрите в <a href="proekt.html">техническом проекте</a>. Во всех вариантах — выбранные компактные бра с поворотной нижней частью. <a href="3d.html#bra">Проверить бра в 3D</a>. <a href="visual.html">Альбом обновлённой 3D-модели</a>.</p>
 <p class="small">На тёмной стене спальни — антрацитовые розетки Schneider Electric Sedna Design: SDD114021 и рамка SDD314801. <a href="https://www.elektrika.lv/en/installation/switches-and-sockets/sockets/sedna-design?tabular=t" target="_blank" rel="noopener">Посмотреть серию в магазине</a>. Внешний вид в ИИ-визуализации приблизительный.</p>

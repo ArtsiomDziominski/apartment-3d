@@ -70,6 +70,18 @@
     },
     {
       "variant": "light",
+      "key": "living-kitchen",
+      "title": "Из гостиной к кухне",
+      "group": "Из гостиной к кухне",
+      "room": "kitchen",
+      "note": "Стол у перегородки. За углом слева открыт вход в спальню, прямо — дверь ванной",
+      "prompt": "Exact material and color edit of photo ONE. Photo TWO is only for COLOR matching kitchen surfaces. Preserve the precise perspective, aspect ratio 16:10, room dimensions, positions and all objects of photo ONE. Preserve the rectangular dining table with two chairs side by side facing the wall, TV, the sharp right angle of the bedroom partition and OPEN doorway with bed and nightstand visible on its return face immediately to left of CLOSED bathroom door straight ahead. No new openings, no added decor or people, no labels, text or logos. Daylight from left as shown. LIGHT palette: warm milk-white and very pale greige walls INCLUDING the previously charcoal accent wall, ivory upholstery, sand/linen textiles, pale natural white-oak wood with visible grain, light stone. Airy but realistic, neutral white balance, detail retained in whites. Existing metal handles and thin furniture legs stay refined black, not all-white. Kitchen upper and lower cabinet fronts matte warm ivory, pale oak side panel and hallway wardrobe. Countertop and backsplash light ivory stone with subtle beige veins. Continuous pale white oak plank floor throughout kitchen and corridor to the kitchen plinth. No floor tile. Refrigerator and dishwasher remain white, oven/hob black, faucet brushed nickel. Existing open drawer/door preserved. Very pale white oak dining table and TV cabinet top, ivory linen chairs with light oak legs, warm white TV cabinet. White bedding, ivory bedside stand.",
+      "image": "renders/living-kitchen.jpg",
+      "inputImage": "proekt/realistic/renders/living-kitchen.jpg",
+      "finishReference": "proekt/variants/light/renders/kitchen-front.jpg"
+    },
+    {
+      "variant": "light",
       "key": "kitchen-front",
       "title": "Кухня. Основной вид",
       "group": "Кухня",
@@ -174,6 +186,7 @@
     "views": [
       "living-entry",
       "living-sofa",
+      "living-kitchen",
       "kitchen-front",
       "kitchen-side",
       "hall",
@@ -184,6 +197,6 @@
       "bath-reverse",
       "living-evening"
     ],
-    "change": "Заново созданы все 11 ракурсов. Прямая перегородка спальни, стол на двоих в гостиной, рейки у рабочего места, удлинённый шкаф, единый пол кухни и гостиной, квадратные потолочные треки."
+    "change": "Заново созданы все 12 ракурсов. Прямая перегородка спальни, стол на двоих в гостиной, рейки у рабочего места, удлинённый шкаф, единый пол кухни и гостиной, квадратные потолочные треки. Добавлен вид из гостиной к кухне с открытым входом в спальню."
   }
 }

@@ -4,6 +4,7 @@ Dependencies: Pillow, ReportLab, Poppler.
 from pathlib import Path
 from io import BytesIO
 import json
+from itertools import groupby
 import subprocess
 from PIL import Image, ImageOps
 from reportlab.pdfgen import canvas
@@ -62,8 +63,24 @@ LIGHTS = [
 ]
 
 
+PAGE_COUNT = 4 + len(VIEWS) + len(LIGHTS)
+
+
+def contents():
+    yield 'Цвета и материалы', '03', 'palette'
+    yield 'Планировка', '04', 'plan'
+    page = 5
+    for group, views in groupby(VIEWS, key=lambda v: v['group']):
+        items = list(views)
+        end = page + len(items) - 1
+        label = 'Спальня и рабочее место' if group == 'Спальня' else group
+        yield label, f'{page:02d}–{end:02d}' if page != end else f'{page:02d}', items[0]['key']
+        page = end + 1
+    yield 'Основной свет в 3D', f'{page:02d}–{PAGE_COUNT:02d}', LIGHTS[0][0]
+
+
 def lighting_pages(c):
-    for num, (key, title, note) in enumerate(LIGHTS, 16):
+    for num, (key, title, note) in enumerate(LIGHTS, 5 + len(VIEWS)):
         c.bookmarkPage(key)
         c.addOutlineEntry(title, key)
         image(c, ROOT / 'proekt/visual' / (key+'.jpg'), 28, 83, W-56, H-108)
@@ -87,18 +104,13 @@ def build_pdf():
     text(c, 30, 94, 'ИИ-ВИЗУАЛИЗАЦИИ ИНТЕРЬЕРА', 10, color='#D5C4AB')
     text(c, 30, 55, 'Квартира 36,73 м²', 28, True, '#FFFFFF')
     text(c, 30, 26, 'Дуб, грейж и графит', 12, color='#D9D5CC')
-    text(c, W - 190, 26, '11 ракурсов · 25.12.2026', 10, color='#D5C4AB')
+    text(c, W - 190, 26, f'{len(VIEWS)} ракурсов · 25.12.2026', 10, color='#D5C4AB')
     c.showPage()
     c.bookmarkPage('contents')
     c.addOutlineEntry('Содержание', 'contents')
     text(c, 32, H - 55, 'Содержание', 28, True)
-    rows = [('Цвета и материалы', '03', 'palette'), ('Планировка', '04', 'plan'),
-            ('Гостиная', '05-06', 'living-entry'), ('Кухня', '07-08', 'kitchen-front'),
-            ('Прихожая', '09', 'hall'), ('Спальня и рабочее место', '10-12', 'bedroom-window'),
-            ('Ванная', '13-14', 'bath-main'), ('Вечерний свет', '15', 'living-evening'),
-            ('Основной свет в 3D', '16–17', 'svet-gostinaya')]
-    for i, (title, nums, dest) in enumerate(rows):
-        y = H - 105 - 34 * i
+    for i, (title, nums, dest) in enumerate(contents()):
+        y = H - 101 - 30 * i
         text(c, 32, y, title, 13)
         text(c, 370, y, nums, 11, color=ACCENT)
         c.setStrokeColor(HexColor('#E5E1DA'))
@@ -149,7 +161,7 @@ def build_site():
     (ASSETS / 'pages.json').write_text(json.dumps([
         {'page':i,'title':t} for i,t in enumerate(['Обложка','Содержание','Цвета и материалы','Планировка квартиры']+[v['title'] for v in VIEWS]+[v[1] for v in LIGHTS],1)
     ],ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
-    print(f'{PDF}: 17 pages, {size} MB, {len(VIEWS)} generated views')
+    print(f'{PDF}: {PAGE_COUNT} pages, {size} MB, {len(VIEWS)} generated views')
 
 
 if __name__ == '__main__':
