@@ -23,7 +23,7 @@ def main(source):
     photos = {'X8':'obzor', 'X10':'gostinaya', 'X11':'kuhnya', 'X12':'spalnya',
               'X13':'vannaya', 'X23':'obzor-okna', 'X26':'vhod', 'X27':'prihozhaya',
               'X30':'podsvetka', 'X33':'kuhnya-sboku', 'X36':'shkaf', 'X39':'stol',
-              'X40':'polki', 'X43':'bath-reverse', 'X46':'obzor-night', 'X47':'vhod-night'}
+              'X40':'polki', 'X43':'sanuzel', 'X46':'obzor-night', 'X47':'vhod-night'}
     replaced = set()
     photos.update({f'X{885+i}':f'palette-{i}' for i in range(6)})
     for page in writer.pages:

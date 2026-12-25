@@ -8,8 +8,9 @@ import json
 import os
 import subprocess
 
-from PIL import Image
+from PIL import Image, ImageOps
 from pypdf import PdfReader, PdfWriter
+from pypdf.generic import NumberObject
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
@@ -85,8 +86,9 @@ def plan():
     block(4.505,5.25,5.24,5.49)
     block(4.68,5.06,4.70,5.24,r=23)
     text(4.87,5.005,'05',11)
-    text(4.62,5.02,'09',10)
-    text(4.62,5.17,'08')
+    text(5.15,5.08,'09',10)
+    block(4.55,4.60,4.93,5.42,'#c5b3d5')
+    text(4.62,4.84,'08')
     text(5.35,4.44,'ВАННАЯ',11,SUB)
     text(4.38,4.15,'Вход  →',9,SUB)
     text(2.98,4.71,'КУХНЯ',11,SUB)
@@ -106,6 +108,7 @@ def plan():
                 b=5.31
             if ident=='05': a+=-.065 if k=='Х' else .065
             if ident=='08': b=5.31 if level==1.55 else 5.43
+            if ident=='09': a=5.095 if k=='Х' else 5.21
             mark(x(a),y(b),k)
     for ident,_,a,level,b in (s for s in DATA['sensors'] if len(s)==5):
         badge(x(2.46 if ident=='Д1' else a),y(b)+(7 if ident=='Д2' else 0),ident)
@@ -170,21 +173,66 @@ def sheet18():
     label(1101,813,'18  /  36',12,True,TEAL)
 
 
-def shower_symbol():
-    # Symbol on elevation 12. No mounting heights assigned.
+def bathroom_elevations():
+    # 10: the service box faces the viewer. +X is to the viewer's left.
+    rect(668,110,51,85,'#f7f3ec')
+    label(480,51,'Короб до 1200, душ 09 у тумбы, розетка В2 сбоку, зеркало В4. Вид от двери.',6.8,False,SUB)
     c.saveState()
     c.setStrokeColor(HexColor(TEAL))
-    c.setLineWidth(1.1)
+    c.setLineWidth(.8)
     c.setLineCap(1)
-    c.circle(575,H-639,3.8,stroke=1)
-    c.line(575,H-639,578,H-636)
-    c.bezier(575,H-643,575,H-682,588,H-682,588,H-638)
-    c.setLineWidth(2.3)
-    c.line(588,H-638,588,H-630)
-    c.line(588,H-630,584,H-628)
-    c.line(584,H-628,583,H-630)
-    label(578,621,'09',9,True,TEAL)
+    c.translate(2,0)
+    c.circle(670,H-259,2.5,stroke=1)
+    c.line(670,H-259,671,H-255)
+    c.bezier(670,H-262,670,H-328,664,H-328,664,H-263)
+    c.setLineWidth(1.7)
+    c.line(664,H-263,664,H-248)
+    c.line(664,H-248,666,H-247)
+    label(679,258,'09',8,True,TEAL)
     c.restoreState()
+    # 12: rail on the kitchen partition, side outlets at the corner.
+    label(480,437,'Полотенцесушитель 08 на перегородке с кухней, под вытяжкой В3. Вид из ванной.',6.8,False,SUB)
+    c.saveState()
+    c.setStrokeColor(HexColor('#7a8990'))
+    c.setLineWidth(1.4)
+    for x in (536,580):
+        c.line(x,H-501,x,H-577)
+    for i in range(9):
+        c.line(536,H-507-8*i,580,H-507-8*i)
+    for y in (505,572):
+        c.line(529,H-y,536,H-y)
+    c.restoreState()
+    label(585,526,'08',8,True,TEAL)
+
+
+def update_bathroom(doc):
+    # Only the two original caption blocks and elevation subtitles in bcb6098.
+    for number in (10,32):
+        page=doc.pages[number-1]
+        stream=page.get_contents()
+        skip=False
+        retained=[]
+        for args,op in stream.operations:
+            if op==b'Tm':
+                x,y=args[4:6]
+                if number==32 and x==-12.0625 and y==0:
+                    # Offset the 1150 dimension text, leaving its witness lines intact.
+                    args[5]=NumberObject(-16)
+                if number==32 and x==74.15625 and y==130.96875:
+                    args[4]=NumberObject(139)
+                    args[5]=NumberObject(75)
+                skip=(number==10 and x>970 and 10210<y<10303 or
+                      number==10 and x>995 and y==10363 or
+                      number==32 and x>630 and y in (34880,35395))
+            if op==b'ET': skip=False
+            if not (skip and op in [b'Tj',b'TJ']):
+                retained.append((args,op))
+        stream.operations=retained
+        page.replace_contents(stream)
+    for picture in doc.pages[9].images:
+        name={'X13.jpg':'vannaya','X43.jpg':'sanuzel'}[picture.name]
+        with Image.open(OUT/'visual'/f'{name}.jpg') as image:
+            picture.replace(ImageOps.fit(image,picture.image.size),quality=94,subsampling=0)
 
 
 def controls():
@@ -206,7 +254,7 @@ def controls():
 
 
 kitchen = 'В тумбе мойки 01 с фильтром 02 предусмотреть отдельный ввод ХВС с краном и собственный вывод канализации для ПММ 03. Проверить смену колб, доступ к кранам и проход шлангов. Д1 в тумбе, Д2 под ПММ. См. лист 18.'
-bath = 'Стиральная машина 04, унитаз на инсталляции 05, раковина 06, ванна с душем и изливом 07. Оставить ревизии. Уточнить контур полотенцесушителя 08. Гигиенический душ 09 со скрытым смесителем у унитаза показан на листе 18.'
+bath = 'Стиральная машина 04, унитаз на инсталляции 05, раковина 06, ванна с душем и изливом 07. Оставить ревизии. Полотенцесушитель 08 на перегородке с кухней. Контур уточнить. Гигиенический душ 09 со скрытым смесителем у унитаза показан на листе 18.'
 notes = {
     2: (190,'Сантехника и защита от протечек','Лист 18 — выводы и датчики «Нептун». Листы 22–26 — резерв электрики. Листы 31–33 — доступ к узлам и привязки к мебели.'),
     7: (268,'Сантехника кухни',kitchen),
@@ -244,6 +292,7 @@ def build(source):
     doc=PdfWriter(clone_from=str(source))
     if len(doc.pages)!=36 or 'Нептун' in doc.pages[17].extract_text():
         raise ValueError('Use the 36-sheet source before this revision')
+    update_bathroom(doc)
     changed=sorted([18,26,*notes])
     for number in changed:
         buf=BytesIO()
@@ -260,15 +309,18 @@ def build(source):
             if title: label(x,y,title,11,True,TEAL)
             end=para(x,y+18,210 if number in (22,25) else 1159-x,value,9 if number==33 else 10,14)
             assert end<726,(number,end)
+            if number==10:
+                para(731,80,425,'Ванна 170 × 70 см с изливом и двумя лейками. У двери стиральная машина 60 × 45 см и полки. Умывальник на подвесной тумбе, над ним зеркало с подсветкой. Справа от сидящего на унитазе, у тумбы, гигиенический душ со скрытым смесителем. Водяной полотенцесушитель 50 × 80 см расположен на перегородке с кухней под вытяжкой. Боковое подключение в углу.',9,13)
+                label(750,192,'— Унитаз, гигиенический душ у тумбы и полотенцесушитель на стене у двери',9)
             if number==32:
                 assert end<626
-                shower_symbol()
+                bathroom_elevations()
                 rect(905,625,260,91,PALE,r=4)
                 label(915,642,'09   /   Гигиенический душ',11,True,TEAL)
                 mark(922,659,'Х')
                 mark(940,659,'Г')
                 label(951,662,'→  скрытый смеситель  →  шланг и лейка',9.5,True)
-                para(915,679,240,'Стена 12, слева от сидящего, между дверью и коробом. Высота условна. Проверить глубину, ход шланга и проводку Вк3 и Вк6 со стороны кухни.',9.5,13)
+                para(915,679,240,'Стена 10, справа от сидящего, у умывальника. Высота условна. Сверить с рамой, розеткой В2 и ящиками тумбы. Проверить ход шланга.',9.5,13)
         c.save()
         layer=PdfReader(buf).pages[0]
         if number==18:

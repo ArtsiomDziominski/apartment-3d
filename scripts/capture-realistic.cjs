@@ -15,7 +15,7 @@ const extra = {
   fs.mkdirSync(out,{recursive:true});fs.mkdirSync(path.dirname(temp),{recursive:true});
   const original=fs.readFileSync(path.join(root,'3d.html'),'utf8');
   const additions=Object.entries(extra).map(([k,v])=>`${JSON.stringify(k)}:${JSON.stringify(v)},`).join('\n');
-  fs.writeFileSync(temp,original.replace('const VIEWS={','const VIEWS={\n'+additions));
+  fs.writeFileSync(temp,original.replace('<head>', '<head><base href="../../">').replace('const VIEWS={','const VIEWS={\n'+additions));
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page=await browser.newPage({viewport:{width:2560,height:1600},colorScheme:'light'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

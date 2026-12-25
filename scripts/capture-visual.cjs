@@ -4,7 +4,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..');
-const shots = ['obzor','obzor-okna','sverhu','vhod','prihozhaya','gostinaya','kuhnya','kuhnya-sboku','spalnya','stol','shkaf','polki','vannaya','obzor~night','vhod~night','podsvetka'];
+const shots = ['obzor','obzor-okna','sverhu','vhod','prihozhaya','gostinaya','kuhnya','kuhnya-sboku','spalnya','stol','shkaf','polki','vannaya','gig-dush','sanuzel','obzor~night','vhod~night','podsvetka'];
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page = await browser.newPage({viewport:{width:2560,height:1600}, deviceScaleFactor:1, colorScheme:'light'});
@@ -15,6 +15,7 @@ const shots = ['obzor','obzor-okna','sverhu','vhod','prihozhaya','gostinaya','ku
     await page.waitForFunction(() => document.title === 'ok', null, {timeout:30000});
     await page.addStyleTag({content:'.cap,#labels{display:none!important}'});
     await page.screenshot({path:path.join(root,'proekt/visual',shot.replace('~','-')+'.jpg'),type:'jpeg',quality:94});
+    if(shot==='vannaya') await page.screenshot({path:path.join(root,'screenshots/11-vannaya.png')});
     console.log(shot);
   }
   await page.goto(`${pathToFileURL(path.join(root,'plan.html')).href}#print`, {waitUntil:'networkidle'});

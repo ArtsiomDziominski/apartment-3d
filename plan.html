@@ -77,6 +77,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <a class="tool" href="3d.html">3D-модель</a>
 </nav>
 
+<script src="bathroom.js"></script>
 <script src="plumbing-data.js"></script>
 <script src="plumbing.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -778,22 +779,14 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
 {const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
  tw(4.495,6.58,3.565,3.575,2.065);tw(6.57,6.58,3.565,5.5,1.915);tw(4.495,6.58,5.49,5.5,2.065);tw(4.495,4.505,4.425,5.5,1.065);tw(4.495,4.505,3.565,3.615,0.04);}
 // wall-hung toilet on a concealed frame: a tiled frame box to 1.2 with the flush plate across the whole wall from the door wall to the vanity;
-// above it the tiled wall with the water towel warmer
+// service box below the tiled back wall
 {const X1=4.505,X2=5.25,Z1=5.24,Z2=5.49,XM=(X1+X2)/2,tm=mat.wallTile.clone(),P={p:groups.hung},C=mat.upperC,t=0.018;
  tm.map=rep(wallTileT,(X2-X1)/0.3,1.2/0.6);tm.clippingPlanes=[clip];box(X1,X2,0,1.19,Z1,Z2,tm);box(X1,X2,1.19,1.2,Z1-0.01,Z2,M('#f4f2ee',0.45));
  box(XM-0.11,XM+0.11,0.95,1.1,Z1-0.006,Z1,M('#eceae6',0.3));box(XM-0.095,XM-0.005,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);box(XM+0.005,XM+0.095,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);
  cyl(4.6,1.255,5.36,0.055,0.1,M('#f6f4ef',0.9));cyl(4.73,1.255,5.36,0.055,0.1,M('#f6f4ef',0.9));cyl(5.1,1.27,5.37,0.035,0.14,M('#cfd8d6',0.3));
- // water towel warmer over the box: chrome ladder 500×800 from 1.5 to 2.3 on the back wall, 7 cm off it; side connection into the side wall
- // in the corner at 1.55 and 2.25 (700 apart); two hooks on each upright, a towel on the bars
- {const ch=mat.chrome,zt=5.42,xa=4.58,xb=5.05,PI=Math.PI;
-  [xa,xb].forEach(x=>cyl(x,1.9,zt,0.0125,0.8,ch,P));
-  for(let y=1.56;y<2.25;y+=0.085)cyl((xa+xb)/2,y,zt,0.008,xb-xa,ch,{rz:PI/2,seg:8,...P});
-  [1.6,2.2].forEach(y=>cyl(xb,y,5.4525,0.006,0.065,ch,{rx:PI/2,...P}));
-  [1.55,2.25].forEach(y=>{cyl((X1+xa)/2,y,zt,0.0125,xa-X1,ch,{rz:PI/2,...P});cyl(X1+0.002,y,zt,0.022,0.004,ch,{rz:PI/2,...P});});
-  box(4.68,4.95,1.86,2.1,zt-0.014,zt+0.014,M('#cfd8d6',0.95),P);
-  [xa,xb].forEach(x=>[1.72,2.08].forEach(y=>{cyl(x,y,zt-0.03,0.004,0.045,ch,{rx:PI/2,...P});cyl(x,y+0.014,zt-0.052,0.004,0.03,ch,P);}));}
  box(4.69,5.05,0.2,0.4,4.97,Z1,mat.ceramic);cyl(4.87,0.3,4.93,0.13,0.2,mat.ceramic,{rt:0.19,sz:1.2});cyl(4.87,0.415,4.93,0.19,0.03,mat.ceramic,{sz:1.237});
  block(X1,X2,Z1,Z2);block(4.68,5.06,4.7,Z1);}
+addBathroomFixtures({S,groups,mat,M,cyl,sph,box});
 // wall-hung vanity under the sink: two drawers
 {const m=mat.ward,c=mat.wardC;box(5.27,5.288,0.32,0.78,4.94,5.48,m);box(5.812,5.83,0.32,0.78,4.94,5.48,m);box(5.288,5.812,0.32,0.338,4.94,5.48,m);
  box(5.288,5.812,0.762,0.78,4.94,5.48,m);box(5.288,5.812,0.338,0.762,5.462,5.48,c,{cast:false});

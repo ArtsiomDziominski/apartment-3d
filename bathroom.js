@@ -1,0 +1,82 @@
+// Общий узел для обеих сцен. Модель оборудования условная, см. docs/PLUMBING.md.
+function addBathroomFixtures({S,groups,mat,M,cyl,sph,box}) {
+  const ch=mat.chrome, pi=Math.PI, alongX={rz:pi/2}, alongZ={rx:pi/2};
+  const P={p:groups.hung}, Px={...P,...alongX}, Pz={...P,...alongZ};
+  const wall=4.505, x=wall+.07, a=4.94, b=5.41;
+  // Лестница на перегородке с кухней. Подводки сбоку возвращаются в ту же стену.
+  for (const z of [a,b]) {
+    cyl(x,1.9,z,.0125,.8,ch,P);
+    for(const y of [1.62,2.18]){
+      cyl(wall+.035,y,z,.007,.07,ch,Px);
+      cyl(wall+.003,y,z,.019,.006,ch,Px);
+    }
+    for(const y of [1.72,2.08]){
+      cyl(x+.03,y,z,.004,.05,ch,Px);
+      cyl(x+.053,y+.014,z,.004,.03,ch,P);
+    }
+  }
+  for(let i=0;i<9;i++)cyl(x,1.56+i*.085,(a+b)/2,.008,b-a,ch,Pz);
+  for (const y of [1.55,2.25]){
+    cyl(x,y,5.435,.0125,.05,ch,Pz);
+    sph(x,y,5.46,.0125,.0125,.0125,ch,P);
+    cyl(wall+.035,y,5.46,.0125,.07,ch,Px);
+    cyl(wall+.003,y,5.46,.022,.006,ch,Px);
+  }
+  box(x+.014,x+.03,1.86,2.1,5.04,5.31,M('#cfd8d6',.95),P);
+
+  // Унитаз смотрит в сторону -Z. Справа от сидящего — +X, к умывальнику.
+  const unit=new THREE.Group();
+  unit.name='09 · Гигиенический душ';
+  unit.position.set(5.155,0,5.24);
+  S.add(unit);
+  const metal=M('#e8ebed',.16,.94), seam=M('#32373a',.41,.45);
+  const v=(...args)=>new THREE.Vector3(...args);
+  function rod(start,end,r,m=metal,top=r,n=32){
+    const A=v(...start),B=v(...end),d=B.clone().sub(A),mid=A.lerp(B,.5);
+    const mesh=cyl(mid.x,mid.y,mid.z,r,d.length(),m,{rt:top,p:unit,seg:n});
+    mesh.quaternion.setFromUnitVectors(v(0,1,0),d.normalize());
+    return mesh;
+  }
+  function disc(u,y,z,len,r,m=metal,top=r){
+    return rod([u,y,z],[u,y,z-len],r,m,top,48);
+  }
+  const u=-.038, h=.765;
+  disc(u,h,0,.003,.045,seam);
+  disc(u,h,-.003,.006,.045,metal,.043);
+  disc(u,h,-.009,.029,.023);
+  disc(u,h,-.038,.002,.021,seam);
+  disc(u,h,-.040,.025,.023,metal,.022);
+  rod([u,h,-.057],[u-.009,h+.076,-.068],.0045);
+  for (const [dx,tint] of [[-.011,'#305e89'],[.011,'#b33f32']])
+    sph(u+dx,h-.009,-.065,.002,.002,.001,M(tint,.3),{p:unit});
+  // Поворотный вывод шланга и настенный держатель лейки.
+  const t=.041;
+  disc(u,.661,0,.006,.026);disc(u,.661,-.006,.042,.014);
+  rod([u,.663,-.035],[u,.62,-.035],.011);
+  disc(t,.765,0,.006,.024);disc(t,.765,-.006,.062,.011);
+  rod([t,.753,-.066],[t,.778,-.066],.018);
+  rod([t,.705,-.066],[t,.752,-.066],.009,metal,.012);
+  rod([t,.777,-.066],[t,.899,-.079],.011,metal,.013);
+  rod([t,.899,-.079],[t,.913,-.102],.013,metal,.017);
+  sph(t,.898,-.079,.013,.013,.013,metal,{p:unit});
+  rod([t,.913,-.102],[t,.914,-.109],.017,metal,.016);
+  disc(t,.914,-.109,.002,.013,seam);
+  for(let i=0;i<10;i++){
+    const angle=i*pi/5;
+    disc(t+.009*Math.cos(angle),.914+.009*Math.sin(angle),-.111,.001,.0012,metal);
+  }
+  rod([t,.888,-.069],[t,.872,-.051],.004);
+  rod([t,.872,-.051],[t,.828,-.052],.004,metal,.003);
+  for (const [dx,y,z] of [[u,.62,-.035],[t,.705,-.066]]){
+    rod([dx,y,z],[dx,y-.026,z],.011,metal,.009);
+    rod([dx,y-.026,z],[dx,y-.032,z],.008,seam);
+  }
+  const curve=new THREE.CatmullRomCurve3([
+    v(u,.588,-.035),v(-.046,.408,-.051),v(-.046,.219,-.083),
+    v(-.031,.143,-.102),v(0,.123,-.116),v(.035,.143,-.121),
+    v(.052,.22,-.118),v(.048,.443,-.092),v(t,.673,-.066)
+  ]);
+  const hose=new THREE.Mesh(new THREE.TubeGeometry(curve,96,.0065,12,false),M('#afb5ba',.29,.82));
+  hose.castShadow=hose.receiveShadow=true;unit.add(hose);
+  return unit;
+}

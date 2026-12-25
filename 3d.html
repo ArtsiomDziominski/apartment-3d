@@ -117,6 +117,7 @@ body.shot .pal{display:none}
 </button>
 <div class="cap" id="cap"></div>
 
+<script src="bathroom.js"></script>
 <script src="plumbing-data.js"></script>
 <script src="plumbing.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -821,22 +822,14 @@ lampHit(cyl(6.45,0.76,1.05,0.06,0.02,mat.black),'desk');lampHit(cyl(6.45,0.95,1.
 {const tw=(x1,x2,z1,z2,L)=>{const m=mat.wallTile.clone();m.map=rep(wallTileT,L/0.3,CEIL/0.6);m.clippingPlanes=[clip];box(x1,x2,0,CEIL,z1,z2,m,{cast:false});};
  tw(4.495,6.58,3.565,3.575,2.065);tw(6.57,6.58,3.565,5.5,1.915);tw(4.495,6.58,5.49,5.5,2.065);tw(4.495,4.505,4.425,5.5,1.065);tw(4.495,4.505,3.565,3.615,0.04);}
 // wall-hung toilet on a concealed frame: a tiled frame box to 1.2 with the flush plate across the whole wall from the door wall to the vanity;
-// above it the tiled wall with the water towel warmer
+// service box below the tiled back wall
 {const X1=4.505,X2=5.25,Z1=5.24,Z2=5.49,XM=(X1+X2)/2,tm=mat.wallTile.clone(),P={p:groups.hung},C=mat.upperC,t=0.018;
  tm.map=rep(wallTileT,(X2-X1)/0.3,1.2/0.6);tm.clippingPlanes=[clip];box(X1,X2,0,1.19,Z1,Z2,tm);box(X1,X2,1.19,1.2,Z1-0.01,Z2,M('#f4f2ee',0.45));
  box(XM-0.11,XM+0.11,0.95,1.1,Z1-0.006,Z1,M('#eceae6',0.3));box(XM-0.095,XM-0.005,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);box(XM+0.005,XM+0.095,0.965,1.085,Z1-0.009,Z1-0.006,mat.chrome);
  cyl(4.6,1.255,5.36,0.055,0.1,M('#f6f4ef',0.9));cyl(4.73,1.255,5.36,0.055,0.1,M('#f6f4ef',0.9));cyl(5.1,1.27,5.37,0.035,0.14,M('#cfd8d6',0.3));
- // water towel warmer over the box: chrome ladder 500×800 from 1.5 to 2.3 on the back wall, 7 cm off it; side connection into the side wall
- // in the corner at 1.55 and 2.25 (700 apart); two hooks on each upright, a towel on the bars
- {const ch=mat.chrome,zt=5.42,xa=4.58,xb=5.05,PI=Math.PI;
-  [xa,xb].forEach(x=>cyl(x,1.9,zt,0.0125,0.8,ch,P));
-  for(let y=1.56;y<2.25;y+=0.085)cyl((xa+xb)/2,y,zt,0.008,xb-xa,ch,{rz:PI/2,seg:8,...P});
-  [1.6,2.2].forEach(y=>cyl(xb,y,5.4525,0.006,0.065,ch,{rx:PI/2,...P}));
-  [1.55,2.25].forEach(y=>{cyl((X1+xa)/2,y,zt,0.0125,xa-X1,ch,{rz:PI/2,...P});cyl(X1+0.002,y,zt,0.022,0.004,ch,{rz:PI/2,...P});});
-  box(4.68,4.95,1.86,2.1,zt-0.014,zt+0.014,M('#cfd8d6',0.95),P);
-  [xa,xb].forEach(x=>[1.72,2.08].forEach(y=>{cyl(x,y,zt-0.03,0.004,0.045,ch,{rx:PI/2,...P});cyl(x,y+0.014,zt-0.052,0.004,0.03,ch,P);}));}
  box(4.69,5.05,0.2,0.4,4.97,Z1,mat.ceramic);cyl(4.87,0.3,4.93,0.13,0.2,mat.ceramic,{rt:0.19,sz:1.2});cyl(4.87,0.415,4.93,0.19,0.03,mat.ceramic,{sz:1.237});
  block(X1,X2,Z1,Z2);block(4.68,5.06,4.7,Z1);}
+addBathroomFixtures({S,groups,mat,M,cyl,sph,box});
 // wall-hung vanity under the sink: two drawers
 {const m=mat.ward,c=mat.wardC;box(5.27,5.288,0.32,0.78,4.94,5.48,m);box(5.812,5.83,0.32,0.78,4.94,5.48,m);box(5.288,5.812,0.32,0.338,4.94,5.48,m);
  box(5.288,5.812,0.762,0.78,4.94,5.48,m);box(5.288,5.812,0.338,0.762,5.462,5.48,c,{cast:false});
@@ -1067,9 +1060,11 @@ const VIEWS={
   'bra':{name:'Бра в спальне',sub:'Нажмите на нижнюю головку — изменить наклон; на верхний корпус — включить или выключить свет.',mode:'walk',p:[4.35,1.15],t:[5.8,1.35,3.38],fov:74},
   'shkaf':{name:'Шкаф в спальне',sub:'у окна заглушка 24 см: крайняя дверь открывается на 90° мимо подоконника',mode:'walk',p:[4.8,2.95],t:[4.3,0.95,0.1],fov:70,flaps:{sd0:1}},
   'polki':{name:'Полки за дверью спальни',sub:'открытые полки 60×58, угол к проходу срезан под 45°; дверь из кухни открывается к перегородке',mode:'walk',p:[4.72,2.78],t:[3.7,1.15,2.35],fov:78,doors:{bed:0}},
-  'vannaya':{name:'Ванная',sub:'ванна 170×70 с тропическим душем, смеситель раковины на столешнице; унитаз на инсталляции, над ним водяной полотенцесушитель с крючками, в углу вытяжка; у двери полки и стиральная машина',mode:'walk',p:[4.43,3.97],t:[6.3,0.85,4.75],fov:74},
+  'gig-dush':{name:'Гигиенический душ',sub:'справа от сидящего на унитазе, у умывальника. Вид и высота условные',mode:'walk',p:[5.06,4.14],t:[5.086,.675,5.24],eye:1.035,fov:66,doors:{bath:0}},
+  'sanuzel':{name:'Стена с инсталляцией',sub:'гигиенический душ у тумбы, полотенцесушитель на перегородке с кухней',mode:'walk',p:[5.035,3.84],t:[4.93,1.19,5.24],eye:1.24,fov:101,doors:{bath:0}},
+  'vannaya':{name:'Ванная',sub:'ванна 170×70 с тропическим душем, смеситель раковины на столешнице; у умывальника гигиенический душ, водяной полотенцесушитель на перегородке с кухней, в углу вытяжка; у двери полки и стиральная машина',mode:'walk',p:[4.43,3.97],t:[6.3,0.85,4.75],fov:74},
 };
-const CHIPS=[['vhod','Вход'],['prihozhaya','Прихожая'],['gostinaya','Гостиная'],['kuhnya','Кухня'],['vent','Вентиляция'],['spalnya','Спальня'],['stol','Рабочее место'],['shkaf','Шкаф у окна'],['polki','Полки за дверью'],['vannaya','Ванная'],['sverhu','Сверху']];
+const CHIPS=[['vhod','Вход'],['prihozhaya','Прихожая'],['gostinaya','Гостиная'],['kuhnya','Кухня'],['vent','Вентиляция'],['spalnya','Спальня'],['stol','Рабочее место'],['shkaf','Шкаф у окна'],['polki','Полки за дверью'],['vannaya','Ванная'],['sanuzel','Инсталляция'],['gig-dush','Гигиенический душ'],['sverhu','Сверху']];
 const LABELS=[['Гостиная',2.55,1.3,1.45],['Кухня',3.0,1.3,4.3],['Прихожая',1.1,1.3,4.25],['Спальня',4.75,1.3,0.9],['Ванная',5.25,1.3,4.25],['Балкон',2.4,1.1,-1.0]];
 
 const st={mode:'over',cut:true,o:Object.assign({},VIEWS.obzor.o),pos:{x:1.1,z:5.1},yaw:0,pitch:0,keys:{},target:null,current:'obzor'};
@@ -1077,7 +1072,7 @@ const RUL={on:false,a:null,b:null,hover:null,mx:0,my:0,want:false};   // ruler: 
 let dirty=true, anim=null, sceneBg=new THREE.Color('#E4DDD2'), nightBg=new THREE.Color('#15171c');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function readBg(){const v=getComputedStyle(document.documentElement).getPropertyValue('--scene').trim();if(v)sceneBg=new THREE.Color(v);applyVisuals();}
-function walkFov(){const a=vw()/vh();if(st.current==="vent"&&a<1)return Math.min(112,2*Math.atan(0.69/a)*180/Math.PI);if(st.wf&&a>=1.2)return st.wf;return a<1?82:a<1.4?70:62;}
+function walkFov(){const a=vw()/vh();if(st.current==="sanuzel")return a<.8?110:101;if(st.current==="vent"&&a<1)return Math.min(112,2*Math.atan(0.69/a)*180/Math.PI);if(st.wf&&a>=1.2)return st.wf;return a<1?82:a<1.4?70:62;}
 function applyVisuals(){const over=st.mode==='over';
   const inspect=st.current==='vent'&&!over;
   groups.ceil.children.forEach(m=>{if(m.name==='stretchPanel')m.visible=!inspect;});
@@ -1089,13 +1084,14 @@ function applyVisuals(){const over=st.mode==='over';
       :'Тяните мышью — вращать · колесо — масштаб · правая кнопка — сдвиг · нажмите на пол — встать там, на выключатель — свет, на собачку — погладить · N — ночь')
     :(coarse?'Проведите пальцем — осмотреться · нажмите на пол — перейти туда · на дверь или дверцу — открыть, на выключатель — свет, на собачку — погладить, на розетку — для чего она'
       :'Тяните мышью — осмотреться · W A S D или стрелки — идти · Shift — быстрее · нажмите на пол — перейти туда, на дверь или дверцу — открыть, на выключатель — свет, на собачку — погладить, на розетку — для чего она · N — ночь');
+  if(VIEWS[st.current]?.eye&&!over)$('hint').textContent=VIEWS[st.current].sub;
   if(st.current==='vent'&&!over)$('hint').textContent='Полотно и планка скрыты. Кухня → над холодильником, ванная → над индукцией. Привязки условны.';
   if(RUL.on)$('hint').textContent='Рулетка: нажмите на первую точку, потом на вторую — покажу расстояние; следующее нажатие начнёт новый замер'
     +(coarse?'':' · с Shift — строго по горизонтали или вертикали · Esc — выйти');
   labelEls.forEach(e=>e.hidden=!over);dirty=true;}
 function placeCamera(){
   if(st.mode==='over'){const o=st.o,D=o.dist*Math.max(1,Math.pow(1.3*vh()/vw(),0.75));cam.fov=40;cam.position.set(o.tx+D*Math.sin(o.phi)*Math.sin(o.theta),D*Math.cos(o.phi)+0.3,o.tz+D*Math.sin(o.phi)*Math.cos(o.theta));cam.up.set(0,1,0);cam.lookAt(o.tx,0.3,o.tz);}
-  else{cam.fov=walkFov();cam.position.set(st.pos.x,EYE,st.pos.z);const cp=Math.cos(st.pitch);cam.lookAt(st.pos.x+Math.sin(st.yaw)*cp,EYE+Math.sin(st.pitch),st.pos.z-Math.cos(st.yaw)*cp);}
+  else{const eye=VIEWS[st.current]?.eye||EYE;cam.fov=walkFov();cam.position.set(st.pos.x,eye,st.pos.z);const cp=Math.cos(st.pitch);cam.lookAt(st.pos.x+Math.sin(st.yaw)*cp,eye+Math.sin(st.pitch),st.pos.z-Math.cos(st.yaw)*cp);}
   cam.aspect=vw()/vh();cam.updateProjectionMatrix();}
 function setView(name,animate){const v=VIEWS[name];if(!v)return;st.current=name;st.target=null;st.wf=v.fov||null;
   const ds=Object.assign({bed:1,bath:1},v.doors||{});for(const k in ds){doors[k].goal=ds[k];setDoor(k,ds[k]);}
@@ -1103,7 +1099,7 @@ function setView(name,animate){const v=VIEWS[name];if(!v)return;st.current=name;
   const fromP=cam.position.clone(),fromQ=cam.quaternion.clone(),fromF=cam.fov,wasOver=st.mode==='over';
   st.mode=v.mode;
   if(v.mode==='over')st.o=Object.assign({},v.o);
-  else{st.pos={x:v.p[0],z:v.p[1]};const dx=v.t[0]-v.p[0],dz=v.t[2]-v.p[1];st.yaw=Math.atan2(dx,-dz);st.pitch=Math.atan2(v.t[1]-EYE,Math.hypot(dx,dz));}
+  else{st.pos={x:v.p[0],z:v.p[1]};const dx=v.t[0]-v.p[0],dz=v.t[2]-v.p[1];st.yaw=Math.atan2(dx,-dz);st.pitch=Math.atan2(v.t[1]-(v.eye||EYE),Math.hypot(dx,dz));}
   placeCamera();
   if(animate&&!reduced){anim={t0:performance.now(),dur:750,fromP,fromQ,fromF,toP:cam.position.clone(),toQ:cam.quaternion.clone(),toF:cam.fov,late:wasOver&&v.mode==='walk'};
     if(!anim.late)applyVisuals();cam.position.copy(fromP);cam.quaternion.copy(fromQ);cam.fov=fromF;cam.updateProjectionMatrix();}
@@ -1124,7 +1120,9 @@ function dSeg(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a
 function blocked(x,z){if(x<PR||x>6.58-PR||z<PR||z>5.5-PR)return true;
   for(const k in doors){const d=doors[k],a=doorAngle(d);if(dSeg(x,z,[d.hx,d.hz],[d.hx+Math.cos(a)*d.len,d.hz+Math.sin(a)*d.len])<PR+0.02)return true;}
   for(const p of obst){if(inPoly(x,z,p))return true;for(let i=0;i<p.length;i++)if(dSeg(x,z,p[i],p[(i+1)%p.length])<PR)return true;}return false;}
-function tryMove(dx,dz){let ok=false;if(!blocked(st.pos.x+dx,st.pos.z)){st.pos.x+=dx;ok=true;}if(!blocked(st.pos.x,st.pos.z+dz)){st.pos.z+=dz;ok=true;}return ok;}
+function tryMove(dx,dz){
+  if(VIEWS[st.current]?.eye){st.current='';st.wf=null;applyVisuals();}
+  let ok=false;if(!blocked(st.pos.x+dx,st.pos.z)){st.pos.x+=dx;ok=true;}if(!blocked(st.pos.x,st.pos.z+dz)){st.pos.z+=dz;ok=true;}return ok;}
 
 // ---------- labels
 const labelEls=LABELS.map(([t])=>{const e=document.createElement('div');e.className='rl';e.textContent=t;$('labels').appendChild(e);return e;});
