@@ -1,7 +1,7 @@
 // Цена хранится как введённая строка. Все денежные итоги считаем в копейках.
 const costRooms=[...overview,'common'];
 const costTitle=r=>r==='common'?'Общие расходы':rooms[r].title;
-const currencies=['руб.','BYN','RUB','USD','EUR'];
+const currencies=['BYN','RUB','USD','EUR','руб.'];
 const currency=()=>currencies.includes(data.money.currency)?data.money.currency:currencies[0];
 const money=c=>c==null?'—':num(c/100)+' '+currency();
 const roomUnits={wallblock:'шт.',graphite:'м²',paint:'л',primer:'л',waterproof:'м²',
