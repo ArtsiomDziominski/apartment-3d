@@ -261,7 +261,7 @@ wall(4.365,4.495,3.565,4.425,2.05,CEIL,false);   // wall over the bathroom door
 const CEILING_DROP=0.080,SLAB_Y=CEIL+CEILING_DROP;
 box(-0.2,6.78,SLAB_Y,SLAB_Y+0.01,-0.4,5.75,mat.ceil,{p:groups.ceil}).name='Плита · проектная отметка';
 for(const [a,b,z] of [[-0.2,0,0],[0,3.27,0.23],[3.27,3.99,0],[3.99,6.58,0.36],[6.58,6.78,0]]){
-  box(a,b,CEIL,CEIL+0.001,z,5.75,mat.ceil,{p:groups.ceil,cast:false});
+  box(a,b,CEIL,CEIL+0.001,z,5.75,mat.ceil,{p:groups.ceil,cast:false}).name='stretchPanel';
 }
 box(-0.2,6.78,CEIL,CEIL+0.001,-0.4,0,mat.ceil,{p:groups.ceil,cast:false});
 
@@ -611,46 +611,93 @@ box(2.33,3.745,1.503,1.508,5.23,5.25,lampMat('kitchen',mat.led),{cast:false,p:gr
  [2.93,3.05,3.17].forEach(x=>{cyl(x,1.57,5.29,0.042,0.085,mat.ceramic,P);cyl(x,1.9,5.37,0.035,0.11,gl,P);});
  [3.4,3.51,3.62].forEach((x,i)=>{cyl(x,1.607,5.32,0.05,0.16,gl,P);cyl(x,1.692,5.32,0.052,0.02,i===1?mat.oak:mat.black,P);});
  box(2.42,2.69,2.432,2.55,5.23,5.45,M('#d9cbb4',0.9),P);box(2.92,3.22,2.432,2.56,5.23,5.45,M('#c9b89c',0.9),P);}
-// hood column at the bath wall: built-in hood 60 cm, the duct hidden in the cabinets above
-box(3.757,4.353,1.65,1.78,5.17,5.49,mat.steel,{p:groups.hung});box(3.757,4.353,1.65,1.78,5.15,5.17,M('#2b2b2e',0.3,0.4),{p:groups.hung});
-box(3.79,4.32,1.646,1.65,5.19,5.47,M('#8e9397',0.35,0.7),{cast:false,p:groups.hung});
-// Nominal internal routes, sheet 33. Bend, openings and endpoints are illustrative.
+// Elica ERA BL/A/52 PRF0182028. Keep the base at 1.65 m and the door at 1.78 m.
+// Nominal housing and trim only; the product template determines the cutout.
+// Nominal ceiling routes, sheet 33. Bend, openings and endpoints are illustrative.
 // The final shaft position and adapter dimensions require a site survey.
 {
  const P={p:groups.hung},casePart=(...dims)=>box(...dims,mat.upperC,P);
- const kitchen={w:0.204,h:0.060,info:'Кухонная вытяжка · 60 × 204 мм · отдельный канал внутри шкафов'};
- const bath={w:0.120,h:0.060,info:'Ванная · 60 × 120 мм · отдельный канал от вентилятора В3'};
- const kx=4.055,kz=5.32,ky=2.32,by=2.52,bz=5.35;
+ const kitchen={w:0.204,h:0.060,info:'Elica ERA BL/A/52 · Ø120 → Ø125 → 60 × 204 мм · к шахте над холодильником'};
+ const bath={w:0.120,h:0.060,info:'S&P SILENT-100 CZ · Ø100 → 60 × 120 мм · к шахте над индукцией'};
+ const kx=4.055,kz=5.32,ky=(CEIL+SLAB_Y)/2,by=2.52,bz=5.35,bx=4.19;
  // Coloured joint markers correspond to the schematic on sheet 33.
  const duct=M('#c4cbcf',0.42),hoodBand=M('#b65c29',0.45),fanBand=M('#23788a',0.45);
  const identify=(mesh,run)=>{mesh.name=run.info;mesh.userData.sock=run.info;return mesh;};
- // Preserve the carcass and leave the two panels at the tier joint open for the riser.
- casePart(3.755,3.771,1.78,TOPC,5.17,5.49);
- casePart(4.339,4.355,1.78,by-bath.h/2,5.17,5.49);
- casePart(4.339,4.355,by+bath.h/2,TOPC,5.17,5.49);
- casePart(4.339,4.355,by-bath.h/2,by+bath.h/2,5.17,bz-bath.w/2);
- casePart(4.339,4.355,by-bath.h/2,by+bath.h/2,bz+bath.w/2,5.49);
- casePart(3.771,4.339,1.796,TOPC-0.016,5.482,5.49);
- casePart(3.771,4.339,TOPC-0.016,TOPC,5.17,5.49);
- for(const [lo,hi] of [[1.78,1.796],[2.134,2.166]]){
-   const l=kx-kitchen.h/2,r=kx+kitchen.h/2;
+ const hoodInfo='Elica ERA BL/A/52 · PRF0182028 · 535 × 300 × 177 мм · выход Ø120';
+ const hood=(...args)=>{const m=box(...args,P);m.userData.sock=hoodInfo;m.name='Elica ERA BL/A/52';};
+ const bottom=1.65,top=bottom+0.177,trim=bottom+0.005;
+ const enamel=M('#1e2022',0.34,0.42),mesh=M('#55595b',0.55,0.55);
+ hood(kx-0.2675,kx+0.2675,bottom,trim,kz-0.15,kz+0.15,enamel);
+ hood(kx-0.2465,kx+0.2465,trim,top,kz-0.1285,kz+0.1285,mat.steel);
+ hood(kx-0.215,kx+0.215,bottom-0.001,bottom,kz-0.113,kz+0.068,mesh);
+ for(let j=-19;j<=19;j++)hood(kx+j*0.011-0.001,kx+j*0.011+0.001,bottom-0.002,bottom-0.001,kz-0.113,kz+0.068,enamel);
+ for(const dx of [-0.145,0.145])hood(kx+dx-0.043,kx+dx+0.043,bottom-0.001,bottom,kz+0.09,kz+0.108,mat.ceramic);
+ // Fixed fascia in front of the housing, two existing hinged doors above.
+ box(3.757,4.353,trim,1.778,5.152,5.17,mat.upper,P);
+ casePart(3.755,3.771,trim,TOPC,5.17,5.49);
+ casePart(4.339,4.355,trim,by-0.05,5.17,5.49);
+ casePart(4.339,4.355,by+0.05,TOPC,5.17,5.49);
+ casePart(4.339,4.355,by-0.05,by+0.05,5.17,bz-0.05);
+ casePart(4.339,4.355,by-0.05,by+0.05,bz+0.05,5.49);
+ casePart(3.771,4.339,trim,TOPC-0.016,5.482,5.49);
+
+ const panel=(lo,hi,w,depth)=>{
+   const l=kx-w/2,r=kx+w/2;
    casePart(3.771,l,lo,hi,5.17,5.482);casePart(r,4.339,lo,hi,5.17,5.482);
-   casePart(l,r,lo,hi,5.17,kz-kitchen.w/2);casePart(l,r,lo,hi,kz+kitchen.w/2,5.482);
+   casePart(l,r,lo,hi,5.17,kz-depth/2);casePart(l,r,lo,hi,kz+depth/2,5.482);
+ };
+ panel(trim,trim+0.016,0.495,0.260);
+ panel(2.134,2.166,kitchen.h,kitchen.w);
+ // Two risers through the cabinet roof. The front filler supports the ceiling profile.
+ const roof=(l,r,z1,z2)=>casePart(l,r,TOPC-0.016,TOPC,z1,z2);
+ roof(3.771,kx-0.03,5.17,5.482);roof(kx+0.03,bx-0.06,5.17,5.482);roof(bx+0.06,4.339,5.17,5.482);
+ roof(kx-0.03,kx+0.03,5.17,kz-0.102);roof(kx-0.03,kx+0.03,kz+0.102,5.482);
+ roof(bx-0.06,bx+0.06,5.17,bz-0.03);roof(bx-0.06,bx+0.06,bz+0.03,5.482);
+ // Schematic round-to-flat adaptors, not fabrication drawings.
+ function adapter(spec,r,point){
+   const vertices=[],indices=[];
+   for(let i=0;i<=32;i++){
+     const a=2*Math.PI*i/32,u=Math.cos(a),v=Math.sin(a),s=Math.max(Math.abs(u),Math.abs(v));
+     vertices.push(...point(0,r*u,r*v),...point(1,spec.h*u/(2*s),spec.w*v/(2*s)));
+     const j=2*i;if(i<32)indices.push(j,j+1,j+2,j+2,j+1,j+3);
+   }
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+   geo.setIndex(indices);geo.computeVertexNormals();
+   const m=new THREE.Mesh(geo,M('#c4cbcf',0.42,0,{side:THREE.DoubleSide}));
+   groups.hung.add(identify(m,spec));
  }
+ const neck=top+0.055,flat=neck+0.178;
+ identify(cyl(kx,(top+neck)/2,kz,0.060,neck-top,duct,{...P,rt:0.0625}),kitchen);
+ adapter(kitchen,0.0625,(t,u,v)=>[kx+u,neck+t*0.178,kz+v]);
+ identify(cyl(4.4175,by,bz,0.05,0.175,duct,{...P,rz:Math.PI/2}),bath);
+ // Conceptual turning transition from the wall outlet, subject to fitting selection.
+ adapter(bath,0.05,(t,u,v)=>[4.33*(1-t)+(bx+u)*t,(by+u)*(1-t)+2.62*t,bz+v]);
+ identify(box(bx-0.06,bx+0.06,2.62,ky-0.075,bz-0.03,bz+0.03,fanBand,P),bath);
  const run=(spec,x1,x2,y,z,m=duct,lip=0)=>identify(box(x1,x2,y-spec.h/2-lip,y+spec.h/2+lip,z-spec.w/2-lip,z+spec.w/2+lip,m,P),spec);
  const radius=0.075,cx=kx-radius,cy=ky-radius,half=kitchen.h/2;
- identify(box(kx-half,kx+half,1.78,cy,kz-kitchen.w/2,kz+kitchen.w/2,duct,P),kitchen);
+ identify(box(kx-half,kx+half,flat,cy,kz-kitchen.w/2,kz+kitchen.w/2,duct,P),kitchen);
  const bend=new THREE.Shape();
  bend.absarc(cx,cy,radius+half,0,Math.PI/2,false);
  bend.absarc(cx,cy,radius-half,Math.PI/2,0,true);bend.closePath();
  const elbow=new THREE.Mesh(new THREE.ExtrudeGeometry(bend,{depth:kitchen.w,bevelEnabled:false}),duct);
  elbow.position.z=kz-kitchen.w/2;elbow.receiveShadow=true;groups.hung.add(identify(elbow,kitchen));
- run(kitchen,3.771,cx,ky,kz);run(kitchen,cx-0.018,cx,ky,kz,hoodBand,0.003);
- run(bath,3.771,4.505,by,bz);run(bath,4.30,4.32,by,bz,fanBand,0.003);
+ run(kitchen,2.15,cx,ky,kz);run(kitchen,cx-0.16,cx-0.13,ky,kz,hoodBand,0.003);
+ // Rear wall connections, centred approximately over the fridge and the induction module.
+ const corner=new THREE.Shape();
+ corner.absarc(0,0,0.232,Math.PI/2,Math.PI,false);
+ corner.absarc(0,0,0.028,Math.PI,Math.PI/2,true);corner.closePath();
+ const fridgeTurn=new THREE.Mesh(new THREE.ExtrudeGeometry(corner,{depth:kitchen.h,bevelEnabled:false}),duct);
+ fridgeTurn.rotation.x=-Math.PI/2;fridgeTurn.position.set(2.15,ky-0.03,kz+0.13);groups.hung.add(identify(fridgeTurn,kitchen));
+ identify(box(1.918,2.122,ky-0.03,ky+0.03,kz+0.13,5.5,hoodBand,P),kitchen);
+ const turn=new THREE.Mesh(new THREE.ExtrudeGeometry(bend,{depth:bath.w,bevelEnabled:false}),duct);
+ turn.rotation.y=Math.PI/2;turn.position.set(bx-bath.w/2,0,bz+kx);groups.hung.add(identify(turn,bath));
+ const bathRun=(a,b,m,lip)=>identify(box(bx-0.06-lip,bx+0.06+lip,ky-0.03-lip,ky+0.03+lip,a,b,m,P),bath);
+ bathRun(bz+radius,5.5,fanBand,0);
 }
 sdoor('h1',3.755,4.355,1.78,2.15,5.17,true);sdoor('h2',3.755,4.355,2.15,TOPC,5.17,true);
 // all wall cabinets over the worktop 32 deep, both tiers in one plane; only the cabinet over the fridge is 60. The 5 cm filler over them, flush: the stretch ceiling's profile is fixed to it
-box(1.72,2.32,TOPC,CEIL,4.87,5.49,mat.upper,{p:groups.hung});box(2.32,4.355,TOPC,CEIL,5.17,5.49,mat.upper,{p:groups.hung});
+const fridgeFiller=box(1.72,2.32,TOPC,CEIL,4.87,5.49,mat.upper,{p:groups.hung});
+const ventFiller=box(2.32,4.355,TOPC,CEIL,5.17,5.188,mat.upper,{p:groups.hung});
 cyl(3.45,1.052,5.29,0.075,0.2,mat.ceramic);box(3.3,3.63,0.95,0.962,5.19,5.44,mat.oak);cyl(2.95,0.992,5.24,0.12,0.07,mat.ceramic,{rt:0.14});
 sph(2.92,1.042,5.22,0.045,0.045,0.045,M('#d9822b',0.6));sph(2.99,1.042,5.26,0.045,0.045,0.045,M('#c43b2e',0.6));
 cyl(2.76,1.032,5.42,0.03,0.16,M('#e9e4da',0.4));
@@ -833,12 +880,18 @@ lampHit(cyl(5.74,1.1,5.4735,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:fals
  box(5.95,6.5,0.95,1.06,3.595,3.765,M('#f3efe8',0.95));
  [6.05,6.3].forEach(x=>cyl(x,1.71,3.685,0.05,0.12,M('#dfe7e8',0.3)));}
 // exhaust fan in the corner on the kitchen wall, over the towel warmer: right key of Вк3 by the door, cable output В3 behind it;
-// the duct goes through the wall into the kitchen top cabinets and with the hood duct to the vent shaft; a green dot shows it runs
+// the duct rises just beyond the partition to its own ceiling run; a green dot shows it runs
 {const F=M('#f4f3f0',0.35),G=M('#d6d5d1',0.5),P={p:groups.hung,cast:false},x=4.505,y=2.52,z=5.35,
-   info='В3 · вентилятор ванной на высоте 252 см · правая клавиша Вк3 · канал 60 × 120 мм через стену в верхние шкафы кухни',mk=o=>{o.userData.sock=info;return o;};
- mk(box(x,x+0.012,y-0.08,y+0.08,z-0.08,z+0.08,F,P));
- for(let i=-3;i<=3;i++)mk(box(x+0.012,x+0.016,y+i*0.018-0.003,y+i*0.018+0.003,z-0.058,z+0.058,G,P));
- mk(cyl(x+0.0125,y-0.066,z+0.066,0.0035,0.002,lampMat('fan',M('#8fd19e',0.4,0,{emissive:'#39d46a',emissiveIntensity:1.4})),{rz:Math.PI/2,...P}));}
+   info='В3 · Soler & Palau SILENT-100 CZ · 158 × 158 мм · Ø100 · правая клавиша Вк3',
+   mk=o=>{o.name='SILENT-100 CZ';o.userData.sock=info;return o;};
+ mk(box(x,x+0.022,y-0.079,y+0.079,z-0.079,z+0.079,F,P));
+ mk(cyl(x+0.023,y,z,0.065,0.002,M('#575a5b',0.7),{rz:Math.PI/2,...P}));
+ for(let i=-7;i<=7;i++){
+   const half=Math.sqrt(0.065**2-(i*0.0085)**2);
+   mk(box(x+0.024,x+0.025,y+i*0.0085-0.002,y+i*0.0085+0.002,z-half,z+half,F,P));
+ }
+ mk(cyl(x+0.025,y,z,0.021,0.002,G,{rz:Math.PI/2,...P}));
+ mk(cyl(x+0.023,y-0.065,z+0.065,0.0035,0.002,lampMat('fan',M('#8fd19e',0.4,0,{emissive:'#39d46a',emissiveIntensity:1.4})),{rz:Math.PI/2,...P}));}
 
 // ---------- ceiling lights (hidden with the ceiling in the overview)
 const disk=(x,z,r,k)=>cyl(x,CEIL-0.02,z,r,0.035,lampMat(k,mat.bulb),{p:groups.ceil,cast:false});
@@ -1003,7 +1056,7 @@ const VIEWS={
   'gostinaya':{name:'Гостиная',sub:'диван с картиной над ним, по краям узкая тумба у окна и тумба у торца дивана: внизу гараж робота-пылесоса, выше полка; торшер у окна',mode:'walk',p:[2.72,0.5],t:[0.5,1.0,2.7]},
   'podsvetka':{name:'Гостиная вечером',sub:'люстра выключена, горит подсветка: лента в нише карниза над шторами и за телевизором',mode:'walk',p:[1.74,3.45],t:[1.74,1.35,0],fov:66,off:['living','kitchen','hall'],night:true},
   'kuhnya':{name:'Кухня из гостиной',sub:'над мойкой сушка для посуды, выше хранение; под мойкой фильтр для питьевой воды; стыки верхних и нижних шкафов совпадают; под индукцией духовка с СВЧ',mode:'walk',p:[1.6,2.75],t:[3.5,1.15,5.25],fov:66,flaps:{u0:1}},
-  'vent':{name:'Вентиляция',sub:'вверху канал ванной 60 × 120 мм, ниже канал вытяжки 60 × 204 мм',mode:'walk',p:[3.90,3.91],t:[4.05,2.19,5.32],fov:54,flaps:{h1:1,h2:1}},
+  'vent':{name:'Вентиляция',sub:'раздельные каналы над натяжным потолком',mode:'walk',p:[3.88,3.77],t:[3.38,2.39,5.32],fov:61,flaps:{h1:1,h2:1}},
   'kuhnya-sboku':{name:'Кухня сбоку',sub:'от двери ванной: индукция, под ней духовка 60×45 и ящик; дверца духовки откидывается, ящики выдвигаются; посудомойка, мойка, холодильник',mode:'walk',p:[4.2,3.75],t:[2.4,0.9,5.25],fov:70,flaps:{dr2:1,ov:1}},
   'stol':{name:'Рабочее место',sub:'офисный стул, над столом доска для заметок 90×60, под столом у ног 4 розетки; слева на простенке навесная книжная полка, от кровати отделяет реечная перегородка — нажмите на рейку, и все повернутся на 45°; окно с низким подоконником и батарея под ним',mode:'walk',p:[4.6,1.0],t:[6.4,1.0,0.45],fov:70},
   'spalnya':{name:'Спальня',sub:'кровать 160×200, на изголовье полка для телефона, над ней по бокам розетки и бра; рабочий стол у окна за реечной перегородкой; рейки поворачиваются на 45° нажатием',mode:'walk',p:[4.15,2.95],t:[6.1,0.85,1.2],fov:70},
@@ -1020,8 +1073,11 @@ const RUL={on:false,a:null,b:null,hover:null,mx:0,my:0,want:false};   // ruler: 
 let dirty=true, anim=null, sceneBg=new THREE.Color('#E4DDD2'), nightBg=new THREE.Color('#15171c');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function readBg(){const v=getComputedStyle(document.documentElement).getPropertyValue('--scene').trim();if(v)sceneBg=new THREE.Color(v);applyVisuals();}
-function walkFov(){const a=vw()/vh();if(st.wf&&a>=1.2)return st.wf;return a<1?82:a<1.4?70:62;}
+function walkFov(){const a=vw()/vh();if(st.current==="vent"&&a<1)return Math.min(112,2*Math.atan(0.69/a)*180/Math.PI);if(st.wf&&a>=1.2)return st.wf;return a<1?82:a<1.4?70:62;}
 function applyVisuals(){const over=st.mode==='over';
+  const inspect=st.current==='vent'&&!over;
+  groups.ceil.children.forEach(m=>{if(m.name==='stretchPanel')m.visible=!inspect;});
+  ventFiller.visible=fridgeFiller.visible=!inspect;
   groups.ceil.visible=!over;groups.outdoor.visible=!over;groups.capTop.visible=over&&!st.cut;groups.capCut.visible=over&&st.cut;groups.hung.visible=!(over&&st.cut);
   R.localClippingEnabled=over&&st.cut;S.background=over?(NIGHT.on?nightBg:sceneBg):null;R.shadowMap.needsUpdate=true;
   $('mOver').setAttribute('aria-pressed',over);$('mWalk').setAttribute('aria-pressed',!over);$('cutBtn').hidden=!over;$('cutBtn').setAttribute('aria-pressed',st.cut);
@@ -1029,7 +1085,7 @@ function applyVisuals(){const over=st.mode==='over';
       :'Тяните мышью — вращать · колесо — масштаб · правая кнопка — сдвиг · нажмите на пол — встать там, на выключатель — свет, на собачку — погладить · N — ночь')
     :(coarse?'Проведите пальцем — осмотреться · нажмите на пол — перейти туда · на дверь или дверцу — открыть, на выключатель — свет, на собачку — погладить, на розетку — для чего она'
       :'Тяните мышью — осмотреться · W A S D или стрелки — идти · Shift — быстрее · нажмите на пол — перейти туда, на дверь или дверцу — открыть, на выключатель — свет, на собачку — погладить, на розетку — для чего она · N — ночь');
-  if(st.current==='vent'&&!over)$('hint').textContent='Вверху — ванная 60 × 120 мм, ниже — кухня 60 × 204 мм. Продолжение до шахты уточняется.';
+  if(st.current==='vent'&&!over)$('hint').textContent='Полотно и планка скрыты. Кухня → над холодильником, ванная → над индукцией. Привязки условны.';
   if(RUL.on)$('hint').textContent='Рулетка: нажмите на первую точку, потом на вторую — покажу расстояние; следующее нажатие начнёт новый замер'
     +(coarse?'':' · с Shift — строго по горизонтали или вертикали · Esc — выйти');
   labelEls.forEach(e=>e.hidden=!over);dirty=true;}
