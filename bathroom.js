@@ -1,5 +1,5 @@
 // Общий узел для обеих сцен. Модель оборудования условная, см. docs/PLUMBING.md.
-function addBathroomFixtures({S,groups,mat,M,cyl,sph,box}) {
+function addBathroomFixtures({S,groups,mat,M,cyl,sph,box,flaps,TOPC,CEIL}) {
   const ch=mat.chrome, pi=Math.PI, alongX={rz:pi/2}, alongZ={rx:pi/2};
   const P={p:groups.hung}, Px={...P,...alongX}, Pz={...P,...alongZ};
   const wall=4.505, x=wall+.07, a=4.94, b=5.41;
@@ -24,6 +24,26 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box}) {
   }
   box(x+.014,x+.03,1.86,2.1,5.04,5.31,M('#cfd8d6',.95),P);
 
+  // Открытая ниша 1,20–1,55 м. Слева по X оставлен доступ к вытяжке.
+  const cabinet=new THREE.Group();
+  cabinet.name='Шкаф над инсталляцией';
+  groups.hung.add(cabinet);
+  const low=4.68, high=5.25, y0=1.55, front=5.24, back=5.49, panel=.018;
+  const body={p:cabinet}, face=mat.ward, inside=mat.wardC;
+  for (const edge of [low,high-panel])
+    box(edge,edge+panel,y0,TOPC,front+.02,back,face,body);
+  box(low+panel,high-panel,y0,TOPC,back-.008,back,inside,body);
+  for (const level of [y0,1.92,2.28,TOPC-panel])
+    box(low+panel,high-panel,level,level+panel,front+.02,back-.008,inside,body);
+  box(low,high,TOPC,CEIL,front,back,face,body).name='Планка под натяжной потолок';
+  for(const [key,hinge,sign] of [['wcRail',low+.002,1],['wcSink',high-.002,-1]]){
+    const g=new THREE.Group();
+    g.position.set(hinge,0,front);
+    cabinet.add(g);
+    const width=(high-low)/2-.004;
+    box(0,sign*width,y0+.002,TOPC-.004,0,panel,face,{p:g}).userData.flap=key;
+    flaps[key]={g,t:0,goal:0,max:1.53,axis:'y',sign,width};
+  }
   // Унитаз смотрит в сторону -Z. Справа от сидящего — +X, к умывальнику.
   const unit=new THREE.Group();
   unit.name='09 · Гигиенический душ';
@@ -41,6 +61,14 @@ function addBathroomFixtures({S,groups,mat,M,cyl,sph,box}) {
     return rod([u,y,z],[u,y,z-len],r,m,top,48);
   }
   const u=-.038, h=.765;
+  // Подводы скрыты за плиткой. На экране их показывает слой «Сантехника».
+  const [, ...feeds]=plumbingData.outlets.find(([id])=>id==='09');
+  for(const [kind,x,,z] of feeds){
+    const offset=x-unit.position.x, depth=z-unit.position.z;
+    const pipe=M(kind==='Х'?'#1467ac':'#b43a2e',.6);
+    rod([offset,0,depth],[offset,h-.035,depth],.009,pipe);
+  }
+  disc(u,h,.085,.085,.05);
   disc(u,h,0,.003,.045,seam);
   disc(u,h,-.003,.006,.045,metal,.043);
   disc(u,h,-.009,.029,.023);

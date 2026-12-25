@@ -53,7 +53,13 @@ function mountPlumbing(cam, invalidate) {
     toggle.setAttribute('aria-pressed',on);
     document.body.classList.toggle('waterOn',on);
     canvas.hidden = panel.hidden = !on;
-    if (on) mode(leak);
+    if (on) {
+      mode(leak);
+      if (!leak && location.hash==='#gig-dush') {
+        select.selectedIndex=9;
+        describe();
+      }
+    }
     invalidate();
   }
   toggle.onclick = () => open(panel.hidden);
@@ -99,6 +105,22 @@ function mountPlumbing(cam, invalidate) {
       if (selected>=0 && !active) continue;
       const points = [];
       for (const [kind,x,y,z] of coords) {
+        // 09. Показать скрытое направление подачи только для выбранного узла.
+        if (active && id==='09' && cam.isPerspectiveCamera) {
+          const from=v.set(x,0,z).project(cam).clone();
+          const to=v.set(x,.73,z).project(cam);
+          if (Math.max(Math.abs(from.z),Math.abs(to.z))<=1) {
+            ctx.save();
+            ctx.translate((1+to.x)*w/2,(1-to.y)*h/2);
+            const dx=(from.x-to.x)*w/2, dy=(to.y-from.y)*h/2;
+            ctx.rotate(Math.atan2(-dx,dy));
+            ctx.strokeStyle=ctx.fillStyle=colors[kind];
+            ctx.setLineDash([6,4]);ctx.lineWidth=3;
+            ctx.beginPath();ctx.moveTo(0,6);ctx.lineTo(0,Math.hypot(dx,dy));ctx.stroke();
+            ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-5,10);ctx.lineTo(5,10);ctx.fill();
+            ctx.restore();
+          }
+        }
         // For unmeasured 03 and 09, anchor the symbol in the fixture zone only.
         v.set(x,y ?? 0.3,z).project(cam);
         if (Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))<=1)
