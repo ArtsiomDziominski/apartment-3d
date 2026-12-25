@@ -83,6 +83,7 @@ body.ruling #stage canvas{cursor:crosshair}
 body.shot .pal{display:none}
 @media (max-width:560px){.card{padding:8px 12px}.card .hint{font-size:11.5px}.seg button{padding:8px 12px}.tool{padding:9px 12px}}
 </style>
+<link rel="stylesheet" href="plumbing.css">
 </head>
 <body>
 
@@ -103,6 +104,7 @@ body.shot .pal{display:none}
   <button class="tool" id="cutBtn" type="button" aria-pressed="true">Срез стен</button>
   <button class="tool" id="palBtn" type="button" aria-expanded="false" aria-controls="pal">Цвета</button>
   <button class="tool" id="rulBtn" type="button" aria-pressed="false">Рулетка</button>
+  <button class="tool" id="waterBtn" type="button" aria-pressed="false">Сантехника</button>
   <a class="tool" href="plan.html">План</a>
 </nav>
 <section class="pal" id="pal" hidden aria-labelledby="palTitle">
@@ -115,6 +117,8 @@ body.shot .pal{display:none}
 </button>
 <div class="cap" id="cap"></div>
 
+<script src="plumbing-data.js"></script>
+<script src="plumbing.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -1423,6 +1427,8 @@ function rulerDraw(){const a=RUL.a,b=RUL.b||RUL.hover;rulG.visible=RUL.on&&!!a;i
   rulEl.innerHTML=lenTxt(L)+(hz>=0.02&&vt>=0.02?`<small>по горизонтали ${lenTxt(hz)} · по высоте ${lenTxt(vt)}</small>`:'');
   rulEl.hidden=false;rulEl.style.transform=`translate(${((tmpV.x+1)/2*vw()).toFixed(1)}px,${((1-tmpV.y)/2*vh()).toFixed(1)}px) translate(-50%,-135%)`;}
 
+const drawPlumbing = SHOT ? null : window.mountPlumbing?.(cam,()=>{dirty=true;});
+
 // ---------- loop
 let last=performance.now();
 function frame(now){if(!SHOT)requestAnimationFrame(frame);const dt=Math.min(0.05,(now-last)/1000);last=now;
@@ -1443,7 +1449,7 @@ function frame(now){if(!SHOT)requestAnimationFrame(frame);const dt=Math.min(0.05
   else{const k=st.keys;const tr=(k.tr?1:0)-(k.tl?1:0),z=(k.b?1:0)-(k.f?1:0);if(tr||z){st.o.theta-=tr*1.2*dt;st.o.dist=clamp(st.o.dist*Math.exp(z*dt*1.2),3,28);dirty=true;}if(dirty)placeCamera();}
   dog.tick(dt,now);
   if(RUL.want){RUL.want=false;const h=pick(RUL.mx,RUL.my);RUL.hover=h?rulSnap(h.point):null;dirty=true;}
-  if(dirty){dirty=false;try{rulerDraw();R.render(S,cam);placeLabels();}catch(err){console.warn(err);}}}
+  if(dirty){dirty=false;try{rulerDraw();R.render(S,cam);placeLabels();drawPlumbing?.();}catch(err){console.warn(err);}}}
 
 // ---------- start
 readBg();

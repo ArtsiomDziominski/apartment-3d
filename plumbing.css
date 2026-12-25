@@ -1,0 +1,10 @@
+#waterMap{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.waterOn #labels .rl:not(.rul),.waterOn #dims,.waterOn #lblBtn,
+.waterOn .card>p,.waterOn .card>h1{display:none}
+.waterOn .card{width:350px;max-height:45vh;overflow:auto}
+#waterPanel{font:400 13px/1.45 var(--f-ui)}
+#waterPanel select{font:inherit;width:100%;background:var(--bg);color:var(--fg);padding:5px;border:1px solid var(--line);border-radius:6px;margin:5px 0}
+#waterPanel a{color:var(--accent);font-weight:600}
+.waterModes{display:flex;gap:4px}
+.waterModes button{flex:1;cursor:pointer;color:var(--fg);background:transparent;font:600 13px/1 var(--f-ui);padding:8px;border-radius:6px;border:1px solid var(--line)}
+.waterModes button[aria-pressed=true]{background:#086a62;color:white}

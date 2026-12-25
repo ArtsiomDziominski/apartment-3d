@@ -52,6 +52,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @media (max-width:560px){.card{padding:8px 12px}.card .hint{font-size:11.5px}.rl{padding:3px 7px 4px}.rl b{font-size:11.5px}.rl span{font-size:10.5px}#dims text{font-size:10.5px}#dims .fl text{font-size:10px}}
 .back{display:inline-block;margin:0 0 3px;font:500 12px/1.3 var(--f-ui);color:var(--muted);text-decoration:none}.back:hover{color:var(--accent)}
 </style>
+<link rel="stylesheet" href="plumbing.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -72,9 +73,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
   <button class="tool" id="fitBtn" type="button">Вписать</button>
   <button class="tool" id="lblBtn" type="button" aria-pressed="true">Подписи</button>
+  <button class="tool" id="waterBtn" type="button" aria-pressed="false">Сантехника</button>
   <a class="tool" href="3d.html">3D-модель</a>
 </nav>
 
+<script src="plumbing-data.js"></script>
+<script src="plumbing.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -1057,6 +1061,12 @@ function fitIn(p){p={t:p.t+PADX,b:p.b+PADX,l:p.l+PADX,r:p.r+PADX};const aw=Math.
   const x0=vw()/2+(B.x0-cx)*ppm,z0=vh()/2+(B.z0-cz)*ppm;return {ppm,cx,cz,x0,z0,x1:x0+(B.x1-B.x0)*ppm,z1:z0+(B.z1-B.z0)*ppm};}
 function fitView(){if(PRINT){const m=8;return fitIn({t:m,b:m,l:m,r:m});}
   const card=document.querySelector('.card').getBoundingClientRect(),dock=document.querySelector('.dock').getBoundingClientRect();
+  if(document.body.classList.contains('waterOn')){
+    // Fit the kitchen and bathroom between the controls, leaving space for callouts.
+    const height=Math.max(80,dock.top-card.bottom);
+    const ppm=Math.min(vw()/5.35,height/3.55);
+    return {ppm,cx:4.36,cz:4.54+(vh()-card.bottom-dock.top)/(2*ppm)};
+  }
   const m=vw()<720?12:24,b=vh()-dock.top+6;
   const free=fitIn({t:m,b,l:m,r:m});
   if(free.x0>card.right+8||free.z0>card.bottom+8)return free;
@@ -1183,8 +1193,10 @@ function readBg(){const v=getComputedStyle(document.documentElement).getProperty
 const mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');if(mq&&mq.addEventListener)mq.addEventListener('change',readBg);
 new MutationObserver(readBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
+const drawPlumbing = PRINT ? null : window.mountPlumbing?.(cam,()=>{if(st.fitted)fit();dirty=true;});
+
 // ---------- render on demand
-function render(){try{placeCamera();R.render(S,cam);drawOverlay();}catch(err){console.warn(err);}}
+function render(){try{placeCamera();R.render(S,cam);drawOverlay();drawPlumbing?.();}catch(err){console.warn(err);}}
 addEventListener('resize',()=>{R.setSize(vw(),vh());if(st.fitted)fit();else st.fitPpm=fitView().ppm;render();dirty=false;});
 function frame(){requestAnimationFrame(frame);if(dirty){dirty=false;render();}}
 readBg();fit();R.shadowMap.needsUpdate=true;render();dirty=false;
