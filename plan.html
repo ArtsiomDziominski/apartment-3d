@@ -572,7 +572,40 @@ box(2.33,3.745,1.503,1.508,5.23,5.25,lampMat('kitchen',mat.led),{cast:false,p:gr
 // hood column at the bath wall: built-in hood 60 cm, the duct hidden in the cabinets above
 box(3.757,4.353,1.65,1.78,5.17,5.49,mat.steel,{p:groups.hung});box(3.757,4.353,1.65,1.78,5.15,5.17,M('#2b2b2e',0.3,0.4),{p:groups.hung});
 box(3.79,4.32,1.646,1.65,5.19,5.47,M('#8e9397',0.35,0.7),{cast:false,p:groups.hung});
-cab(3.755,4.355,1.78,2.15,5.17,5.49);cab(3.755,4.355,2.15,TOPC,5.17,5.49);cyl(4.055,(1.78+CEIL)/2,5.33,0.075,CEIL-1.78,mat.steel,{p:groups.hung});
+// Nominal internal routes, sheet 33. Bend, openings and endpoints are illustrative.
+// The final shaft position and adapter dimensions require a site survey.
+{
+ const P={p:groups.hung},casePart=(...dims)=>box(...dims,mat.upperC,P);
+ const kitchen={w:0.204,h:0.060,info:'Кухонная вытяжка · 60 × 204 мм · отдельный канал внутри шкафов'};
+ const bath={w:0.120,h:0.060,info:'Ванная · 60 × 120 мм · отдельный канал от вентилятора В3'};
+ const kx=4.055,kz=5.32,ky=2.32,by=2.52,bz=5.35;
+ // Coloured joint markers correspond to the schematic on sheet 33.
+ const duct=M('#c4cbcf',0.42),hoodBand=M('#b65c29',0.45),fanBand=M('#23788a',0.45);
+ const identify=(mesh,run)=>{mesh.name=run.info;mesh.userData.sock=run.info;return mesh;};
+ // Preserve the carcass and leave the two panels at the tier joint open for the riser.
+ casePart(3.755,3.771,1.78,TOPC,5.17,5.49);
+ casePart(4.339,4.355,1.78,by-bath.h/2,5.17,5.49);
+ casePart(4.339,4.355,by+bath.h/2,TOPC,5.17,5.49);
+ casePart(4.339,4.355,by-bath.h/2,by+bath.h/2,5.17,bz-bath.w/2);
+ casePart(4.339,4.355,by-bath.h/2,by+bath.h/2,bz+bath.w/2,5.49);
+ casePart(3.771,4.339,1.796,TOPC-0.016,5.482,5.49);
+ casePart(3.771,4.339,TOPC-0.016,TOPC,5.17,5.49);
+ for(const [lo,hi] of [[1.78,1.796],[2.134,2.166]]){
+   const l=kx-kitchen.h/2,r=kx+kitchen.h/2;
+   casePart(3.771,l,lo,hi,5.17,5.482);casePart(r,4.339,lo,hi,5.17,5.482);
+   casePart(l,r,lo,hi,5.17,kz-kitchen.w/2);casePart(l,r,lo,hi,kz+kitchen.w/2,5.482);
+ }
+ const run=(spec,x1,x2,y,z,m=duct,lip=0)=>identify(box(x1,x2,y-spec.h/2-lip,y+spec.h/2+lip,z-spec.w/2-lip,z+spec.w/2+lip,m,P),spec);
+ const radius=0.075,cx=kx-radius,cy=ky-radius,half=kitchen.h/2;
+ identify(box(kx-half,kx+half,1.78,cy,kz-kitchen.w/2,kz+kitchen.w/2,duct,P),kitchen);
+ const bend=new THREE.Shape();
+ bend.absarc(cx,cy,radius+half,0,Math.PI/2,false);
+ bend.absarc(cx,cy,radius-half,Math.PI/2,0,true);bend.closePath();
+ const elbow=new THREE.Mesh(new THREE.ExtrudeGeometry(bend,{depth:kitchen.w,bevelEnabled:false}),duct);
+ elbow.position.z=kz-kitchen.w/2;elbow.receiveShadow=true;groups.hung.add(identify(elbow,kitchen));
+ run(kitchen,3.771,cx,ky,kz);run(kitchen,cx-0.018,cx,ky,kz,hoodBand,0.003);
+ run(bath,3.771,4.505,by,bz);run(bath,4.30,4.32,by,bz,fanBand,0.003);
+}
 sdoor('h1',3.755,4.355,1.78,2.15,5.17,true);sdoor('h2',3.755,4.355,2.15,TOPC,5.17,true);
 // all wall cabinets over the worktop 32 deep, both tiers in one plane; only the cabinet over the fridge is 60. The 5 cm filler over them, flush: the stretch ceiling's profile is fixed to it
 box(1.72,2.32,TOPC,CEIL,4.87,5.49,mat.upper,{p:groups.hung});box(2.32,4.355,TOPC,CEIL,5.17,5.49,mat.upper,{p:groups.hung});
@@ -760,7 +793,7 @@ lampHit(cyl(5.74,1.1,5.4735,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:fals
 // exhaust fan in the corner on the kitchen wall, over the towel warmer: right key of Вк3 by the door, cable output В3 behind it;
 // the duct goes through the wall into the kitchen top cabinets and with the hood duct to the vent shaft; a green dot shows it runs
 {const F=M('#f4f3f0',0.35),G=M('#d6d5d1',0.5),P={p:groups.hung,cast:false},x=4.505,y=2.52,z=5.35,
-   info='В3 · вытяжной вентилятор Ø100 в углу на стене у кухни, центр на 252 см — правая клавиша Вк3 у двери; воздуховод через стену в верхние шкафы кухни к вентканалу',mk=o=>{o.userData.sock=info;return o;};
+   info='В3 · вентилятор ванной на высоте 252 см · правая клавиша Вк3 · канал 60 × 120 мм через стену в верхние шкафы кухни',mk=o=>{o.userData.sock=info;return o;};
  mk(box(x,x+0.012,y-0.08,y+0.08,z-0.08,z+0.08,F,P));
  for(let i=-3;i<=3;i++)mk(box(x+0.012,x+0.016,y+i*0.018-0.003,y+i*0.018+0.003,z-0.058,z+0.058,G,P));
  mk(cyl(x+0.0125,y-0.066,z+0.066,0.0035,0.002,lampMat('fan',M('#8fd19e',0.4,0,{emissive:'#39d46a',emissiveIntensity:1.4})),{rz:Math.PI/2,...P}));}
