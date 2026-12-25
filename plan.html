@@ -215,7 +215,13 @@ wall(4.365,4.495,4.425,5.5,0,CEIL,false);
 wall(4.365,4.495,3.565,3.615,0,2.05,true);   // new 5 cm stub: the doorway shifted toward the kitchen
 wall(4.365,4.495,3.565,4.425,2.05,CEIL,false);   // wall over the bathroom door
 // stretch ceiling, white satin film (casts the shadow that keeps daylight to the windows)
-box(-0.2,6.78,CEIL,CEIL+0.1,-0.4,5.75,mat.ceil,{p:groups.ceil});
+// Sheet 19. Nominal soffit at the lowest point; verify the slab on site.
+const CEILING_DROP=0.080,SLAB_Y=CEIL+CEILING_DROP;
+box(-0.2,6.78,SLAB_Y,SLAB_Y+0.01,-0.4,5.75,mat.ceil,{p:groups.ceil}).name='Плита · проектная отметка';
+for(const [a,b,z] of [[-0.2,0,0],[0,3.27,0.23],[3.27,3.99,0],[3.99,6.58,0.36],[6.58,6.78,0]]){
+  box(a,b,CEIL,CEIL+0.001,z,5.75,mat.ceil,{p:groups.ceil,cast:false});
+}
+box(-0.2,6.78,CEIL,CEIL+0.001,-0.4,0,mat.ceil,{p:groups.ceil,cast:false});
 
 // ---------- windows and balcony
 function win(x1,x2,y1,y2,o={}){const z1=-0.14,z2=-0.07,f=0.065;
@@ -403,22 +409,25 @@ blockCircle(0.3,0.21,0.16);
  const quad=(pts,uv,m,p)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts.flat(),3));
    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv.flat(),2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();
    const me=new THREE.Mesh(g,m);me.renderOrder=3;me.raycast=()=>{};p.add(me);return me;};
- const yc=CEIL-0.003,P={p:groups.hung,cast:false};
+ const yc=CEIL+0.04,P={p:groups.hung,cast:false};
  const wash=k=>glowBase(glowTex(16,256,(u,v)=>Math.pow(v,3)),0.55,k),W={ambient:wash('ambient')};
  const slotM=M('#d4cfc6',0.9,0,{emissive:'#ffd29a',emissiveIntensity:1.5});slotM.userData={dk:0.35};
  const edgeM=M('#f4f2ee',0.6),trackM=M('#e6e6e4',0.4,0.2);
  const tul=M('#fbf9f4',0.95,0,{transparent:true,opacity:0.2,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:[clip]});
  const drM=M('#cbbfae',0.95,0,{side:THREE.DoubleSide,clippingPlanes:[clip]});
  // a hanging sheet with folds: from the track down to 1 cm above the floor
- const sheet=(x1,x2,z,m,amp,per)=>{const w=x2-x1,h=CEIL-0.047,g=new THREE.PlaneGeometry(w,h,Math.max(2,Math.round(w/0.01)),1),q=g.attributes.position;
+ const sheet=(x1,x2,z,m,amp,per)=>{const w=x2-x1,h=yc-0.011,g=new THREE.PlaneGeometry(w,h,Math.max(2,Math.round(w/0.01)),1),q=g.attributes.position;
    for(let i=0;i<q.count;i++)q.setZ(i,amp*Math.sin((q.getX(i)+w/2)/per*Math.PI*2));g.computeVertexNormals();
    const me=new THREE.Mesh(g,m);me.position.set((x1+x2)/2,0.01+h/2,z);me.castShadow=m===drM;me.receiveShadow=true;if(m===tul)me.renderOrder=2;S.add(me);return me;};
  const wallWash=(x1,x2,y0,k)=>quad([[x1,y0,0.002],[x2,y0,0.002],[x2,yc,0.002],[x1,yc,0.002]],[[0,0],[1,0],[1,1],[0,1]],W[k],groups.hung);
  // niche x1..x2, depth d; tulle x t1..t2 on the track at zt, curtains t1..l and r..t2 on the second track 5 cm further in
  const niche=(k,x1,x2,d,t1,t2,zt,l,r)=>{
-   if(k)lampHit(box(x1,x2,yc,yc+0.002,0.004,d-0.012,lampMat(k,slotM),P),k);else box(x1,x2,yc,yc+0.002,0.004,d-0.012,M('#d4cfc6',0.9),P);
-   box(x1,x2,CEIL-0.012,CEIL,d-0.012,d,edgeM,P);
-   box(x1+0.01,x2-0.01,CEIL-0.034,CEIL-0.003,zt-0.008,zt+0.008,trackM,P);box(x1+0.01,x2-0.01,CEIL-0.034,CEIL-0.003,zt+0.042,zt+0.058,trackM,P);
+   // Flexy GARDINA2 02, 85 × 53 mm. Rail axes are schematic.
+   const face=zt+0.0675;
+   box(x1,x2,yc,CEIL+0.053,face-0.085,face,trackM,P).name='Flexy GARDINA2 02';
+   box(x1,x2,CEIL,CEIL+0.053,face-0.005,d,edgeM,P);
+   for(const row of [zt,zt+0.05])box(x1,x2,yc-0.001,yc+0.001,row-0.004,row+0.004,mat.black,P);
+   if(k)lampHit(box(x1,x2,yc-0.002,yc,face-0.016,face-0.005,lampMat(k,slotM),P),k);
    sheet(t1,t2,zt,tul,0.012,0.08);sheet(t1-0.02,l,zt+0.05,drM,0.022,0.12);sheet(r,t2+0.02,zt+0.05,drM,0.022,0.12);
    block(t1-0.02,l,zt+0.02,zt+0.08);block(r,t2+0.02,zt+0.02,zt+0.08);
    if(k)quad([[t1-0.02,0.45,zt+0.085],[t2+0.02,0.45,zt+0.085],[t2+0.02,yc,zt+0.085],[t1-0.02,yc,zt+0.085]],[[0,0],[1,0],[1,1],[0,1]],W[k],groups.hung);};
@@ -758,32 +767,48 @@ lampHit(cyl(5.74,1.1,5.4735,0.011,0.002,M('#f6f4ef',0.3),{rx:Math.PI/2,cast:fals
 
 // ---------- ceiling lights (hidden with the ceiling in the overview)
 const disk=(x,z,r,k)=>cyl(x,CEIL-0.02,z,r,0.035,lampMat(k,mat.bulb),{p:groups.ceil,cast:false});
-// magnetic chandeliers in the living room and the bedroom: built in like the kitchen and hall tracks — a magnetic track recessed flush
-// into the stretch ceiling as a U open towards the window (no side at z1) and filled with linear modules end to end, no spots
-function magLamp(k,x1,x2,z1,z2){const e=0.017;track(k,x1-e,z2,x2+e,z2);track(k,x1,z1,x1,z2-e);track(k,x2,z1,x2,z2-e);}
-magLamp('living',1.15,2.35,1.0,1.8);magLamp('bed',4.785,5.785,2.098,2.698);   // bedroom: centred between the slats and the headboard wall, and between the wardrobe and the outside wall
-// bathroom: four recessed spots Ø80 on Вк3, wired in a chain — two IP44 halfway between the door and the tub, two IP65 over the tub
-[[5.19,4.225],[5.19,5.075],[6.22,4.225],[6.22,5.075]].forEach(([x,z])=>{cyl(x,CEIL-0.003,z,0.048,0.006,M('#f4f2ee',0.5),{p:groups.ceil,cast:false});lampHit(cyl(x,CEIL-0.007,z,0.034,0.003,lampMat('bath',mat.led),{p:groups.ceil,cast:false}),'bath');});
-
-// magnetic track: black surface profile 22×45 mm on the ceiling; modules snap on anywhere along it —
-// ['line',s1,s2] a diffused linear module from s1 to s2 metres along the track, ['spot',s,tx,ty,tz] a spot aimed at a point
-// magnetic tracks recessed flush into the stretch ceiling and filled with linear modules end to end: one continuous strip of light, no spots
-function track(k,ax,az,bx,bz){const P={p:groups.ceil,cast:false},L=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/L,uz=(bz-az)/L;
-  seg(ax,az,bx,bz,0.034,CEIL-0.004,CEIL-0.001,mat.black,P);
-  seg(ax+ux*0.012,az+uz*0.012,bx-ux*0.012,bz-uz*0.012,0.022,CEIL-0.006,CEIL-0.004,lampMat(k,mat.led),P);}
-// kitchen: 2.35 m along the run, 56 cm in front of the wall cabinets
-track('kitchen',1.9,4.62,4.25,4.62);
-// hall: 1.5 m down the middle, from in front of the wardrobe end to the entrance
-track('hall',1.1,3.75,1.1,5.25);
-// bedroom: magnetic track Т3 across the room, in the middle between the window wall and the bed foot (0.72 m from the window), from the wardrobe to the desk; a diffused linear module
-// in the middle and swivel spots at the ends (on the wardrobe and on the desk) — spots move if the desk gives way to a wardrobe
-{const P={p:groups.ceil,cast:false},z=0.72;
- seg(4.1,z,6.3,z,0.034,CEIL-0.004,CEIL-0.001,mat.black,P);
- lampHit(seg(4.55,z,5.75,z,0.022,CEIL-0.006,CEIL-0.004,lampMat('bedtrack',mat.led),P),'bedtrack');
- [[4.25,-1],[5.98,1],[6.18,1]].forEach(([x,d])=>{const g=new THREE.Group();g.position.set(x,CEIL-0.004,z);g.rotation.z=d*0.45;groups.ceil.add(g);
-   const b=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.09,20),mat.black);b.position.y=-0.045;g.add(b);
-   const f=new THREE.Mesh(new THREE.CylinderGeometry(0.021,0.021,0.003,20),lampMat('bedtrack',mat.led));f.position.y=-0.091;g.add(f);lampHit(f,'bedtrack');});
- [[5.15,2.45,0.72,0.8,0.12],[6.2,2.1,0.6,1.0,0],[4.2,2.3,0.72,0.45,0]].forEach(([x,y,zz,ni,di])=>{const l=new THREE.PointLight('#ffe9cc',di,3,2);l.position.set(x,y,zz);S.add(l);
+// ST Luce SKYLINE 220. Outer mounting profile and visible slot are separate.
+// Counts/positions are a layout study; check the feed and corners before cutting.
+const LINE={220:'ST657.496.09H',410:'ST657.496.18H',600:'ST657.496.27H'};
+function track(k,ax,az,bx,bz,modules){
+  const P={p:groups.ceil,cast:false},L=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/L,uz=(bz-az)/L;
+  const part=(a,b,w,y1,y2,m)=>seg(ax+ux*a,az+uz*a,ax+ux*b,az+uz*b,w,y1,y2,m,P);
+  part(0,L,0.063,CEIL,CEIL+0.051,mat.black).name='ST046.439.02';
+  lampHit(part(0,L,0.034,CEIL-0.003,CEIL,mat.black),k);
+  const gap=0.003;
+  let at=(L-modules.reduce((sum,mm)=>sum+mm/1000,0)-gap*(modules.length-1))/2;
+  for(const mm of modules){
+    const end=at+mm/1000;
+    const line=part(at,end,0.025,CEIL-0.004,CEIL+0.037,lampMat(k,mat.led));
+    lampHit(line,k).name=LINE[mm];at=end+gap;
+  }
+}
+function magLamp(k,x1,x2,z1,z2,back,side){
+  track(k,x1,z2,x2,z2,back);
+  for(const x of [x1,x2])track(k,x,z1,x,z2,side);
+}
+magLamp('living',1.15,2.35,1.0,1.8,[410,410],[600]);
+magLamp('bed',4.785,5.785,2.098,2.698,[600],[410]);
+track('kitchen',1.9,4.62,4.25,4.62,[600,600,600,220]);
+track('hall',1.1,3.75,1.1,5.25,[600,600]);
+// Paulmann Nova Plus Coin 93881. Recess 45 mm, cutout Ø68, rim Ø78.
+{
+ const P={p:groups.ceil,cast:false},rim=M('#f4f2ee',0.5);
+ for(const x of [5.19,6.22])for(const z of [4.225,5.075]){
+   cyl(x,CEIL+0.0225,z,0.034,0.045,rim,P).name='Paulmann 93881';
+   lampHit(cyl(x,CEIL-0.002,z,0.039,0.004,rim,P),'bath');
+   lampHit(cyl(x,CEIL-0.005,z,0.025,0.003,lampMat('bath',mat.led),P),'bath');
+ }
+}
+// T3: a central diffuser and two adjustable heads for the wardrobe and desk.
+{const z=0.72;
+ track('bedtrack',4.1,z,6.3,z,[600]);
+ for(const [x,d] of [[4.35,-1],[6.05,1]]){
+   const g=new THREE.Group();g.name='ST658.496.07';g.position.set(x,CEIL-0.009,z);g.rotation.z=d*0.45;groups.ceil.add(g);
+   cyl(0,-0.045,0,0.020,0.09,mat.black,{p:g,cast:false});
+   lampHit(cyl(0,-0.091,0,0.016,0.003,lampMat('bedtrack',mat.led),{p:g,cast:false}),'bedtrack');
+ }
+ [[5.2,2.45,0.72,0.8,0.12],[6.2,2.1,0.6,1.0,0],[4.2,2.3,0.72,0.45,0]].forEach(([x,y,zz,ni,di])=>{const l=new THREE.PointLight('#ffe9cc',di,3,2);l.position.set(x,y,zz);S.add(l);
    lampOf('bedtrack').lights.push({l,di,dd:3,ni,nd:3.4,sh:0});});}
 
 // ---------- outdoors (walk mode only)
@@ -964,7 +989,7 @@ function keepInside(){st.cx=clamp(st.cx,B.x0,B.x1);st.cz=clamp(st.cz,B.z0,B.z1);
 
 // ---------- room names, areas, dimensions, furniture sizes, scale bar
 const ROOMS=[['Гостиная','9,69 м²',2.1,2.6],['Спальня','10,96 м²',4.76,0.74],['Кухня','5,99 м²',3.05,4.4],
-  ['Прихожая','4,05 м²',1.1,4.45],['Ванная','4,03 м²',6.23,4.18],['Балкон','3,60 м²',2.4,-1.0],['Высота потолка 2,7 м','от чистого пола',5.25,-1.0]];
+  ['Прихожая','4,05 м²',1.1,4.45],['Ванная','4,03 м²',6.23,4.18],['Балкон','3,60 м²',2.4,-1.0],['От пола до полотна 2,70 м','от плиты 8 см по проекту',5.25,-1.0]];
 const labelEls=ROOMS.map(([n,a])=>{const e=document.createElement('div');e.className='rl';e.innerHTML='<b>'+n+'</b><span>'+a+'</span>';$('labels').appendChild(e);return e;});
 const NS='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
